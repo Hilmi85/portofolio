@@ -24,18 +24,10 @@ function Hero() {
 
                 <div className="flex w-full gap-2 md:w-auto">
                     <a
-                        href="#work"
-                        className="flex flex-1 items-center justify-between gap-6 rounded border border-neutral-900 bg-neutral-900 px-5 py-3 text-sm text-white transition hover:bg-transparent hover:text-neutral-900 md:flex-none"
-                    >
-                        View my work
-                        <span>↗</span>
-                    </a>
-
-                    <a
                         href="https://github.com/SharkMouth"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex flex-1 items-center justify-between gap-6 rounded border border-neutral-300 px-5 py-3 text-sm transition hover:border-neutral-900 hover:bg-neutral-900 hover:text-white md:flex-none"
+                        className="flex flex-1 items-center justify-between gap-6 rounded border border-neutral-900 bg-neutral-900 px-5 py-3 text-sm text-white transition hover:bg-transparent hover:text-neutral-900 md:flex-none"
                     >
                         GitHub
                         <span>↗</span>
