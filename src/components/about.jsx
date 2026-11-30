@@ -12,35 +12,31 @@ function About() {
 
       <div>
         <h2 className="max-w-3xl font-sans text-[clamp(2.5rem,5vw,3.875rem)] font-medium leading-[1.05] tracking-[-0.05em]">
-          A developer who cares about{" "}
+          An Informatics Engineering graduate with experience in{" "}
           <span className="text-neutral-400">
-            how things are built.
+            IT support, service, and production.
           </span>
         </h2>
 
         <div className="mt-14 max-w-3xl space-y-6 text-base leading-7 text-neutral-500">
           <p>
-            I'm a Software Engineering graduate from Telkom University with a
-            broad interest in software development, from frontend and backend
-            to full-stack development. I enjoy building software not only for
-            the end result, but also for the process of understanding how
-            different pieces connect and work together.
+            I'm an Informatics Engineering graduate from Darul Ulum University
+            in Jombang. My work experience spans IT support, customer service
+            and administration, catering service, and production operations.
           </p>
 
           <p>
-            What I find most interesting about software development is the
-            problem-solving behind it. Writing code often means breaking down
-            complex problems, following the logic between components, and
-            figuring out how everything should fit together. For me, that
-            process of thinking deeply and turning ideas into working software
-            is what makes development enjoyable.
+            I've implemented a point-of-sale system, configured devices and
+            applications, and trained employees. I've also handled customer
+            and transaction issues, monitored website stability and security,
+            and supported product preparation and packaging.
           </p>
         </div>
 
-        {/* Selected Highlights */}
+        {/* Education */}
         <div className="mt-20">
           <p className="mb-6 text-xs font-semibold tracking-[0.14em] text-neutral-400">
-            SELECTED HIGHLIGHTS
+            EDUCATION
           </p>
 
           <div className="border-t border-neutral-200">
@@ -48,17 +44,16 @@ function About() {
               <span className="text-xs text-neutral-400">01</span>
 
               <span className="text-xs text-neutral-500">
-                FINAL THESIS
+                BACHELOR'S DEGREE
               </span>
 
               <div>
                 <h3 className="font-sans text-xl font-medium tracking-tight">
-                  Clean Architecture in a Flutter Mobile Application
+                  Darul Ulum University, Jombang
                 </h3>
 
                 <p className="mt-2 text-sm leading-6 text-neutral-500">
-                  Implemented Clean Architecture in a mobile application as
-                  part of my final thesis project.
+                  Informatics Engineering (2026)
                 </p>
               </div>
             </div>
@@ -67,19 +62,41 @@ function About() {
               <span className="text-xs text-neutral-400">02</span>
 
               <span className="text-xs text-neutral-500">
-                TELKOM INDONESIA
+                SENIOR HIGH SCHOOL
               </span>
 
               <div>
                 <h3 className="font-sans text-xl font-medium tracking-tight">
-                  Re-engineering a Legacy Application
+                  SMA Negeri 2 Pasuruan City
                 </h3>
+              </div>
+            </div>
 
-                <p className="mt-2 text-sm leading-6 text-neutral-500">
-                  Re-engineered an existing application from Yii into a
-                  monolithic Laravel application during my internship at
-                  Telkom Indonesia.
-                </p>
+            <div className="grid gap-4 border-b border-neutral-200 py-7 md:grid-cols-[50px_180px_1fr] md:gap-8">
+              <span className="text-xs text-neutral-400">03</span>
+
+              <span className="text-xs text-neutral-500">
+                JUNIOR HIGH SCHOOL
+              </span>
+
+              <div>
+                <h3 className="font-sans text-xl font-medium tracking-tight">
+                  SMP Negeri 4 Pasuruan City
+                </h3>
+              </div>
+            </div>
+
+            <div className="grid gap-4 border-b border-neutral-200 py-7 md:grid-cols-[50px_180px_1fr] md:gap-8">
+              <span className="text-xs text-neutral-400">04</span>
+
+              <span className="text-xs text-neutral-500">
+                ELEMENTARY SCHOOL
+              </span>
+
+              <div>
+                <h3 className="font-sans text-xl font-medium tracking-tight">
+                  SD Negeri Kebonagung
+                </h3>
               </div>
             </div>
           </div>

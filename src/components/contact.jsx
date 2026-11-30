@@ -14,13 +14,23 @@ function Contact() {
         <span className="text-neutral-400">together.</span>
       </h2>
 
-      <a
-        href="mailto:haritsazfa@gmail.com"
-        className="mt-14 inline-block border-b border-neutral-900 pb-2 text-base transition-colors hover:text-neutral-500"
-      >
-        haritsazfa@gmail.com
-        <span className="ml-2">↗</span>
-      </a>
+      <div className="mt-14 flex flex-col items-start gap-5">
+        <a
+          href="mailto:ilhamhilmihilmawan85@gmail.com"
+          className="inline-block border-b border-neutral-900 pb-2 text-base transition-colors hover:text-neutral-500"
+        >
+          ilhamhilmihilmawan85@gmail.com
+          <span className="ml-2">↗</span>
+        </a>
+
+        <a
+          href="tel:0895366247588"
+          className="inline-block border-b border-neutral-900 pb-2 text-base transition-colors hover:text-neutral-500"
+        >
+          0895 3662 47588
+          <span className="ml-2">↗</span>
+        </a>
+      </div>
     </section>
   );
 }

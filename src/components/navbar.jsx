@@ -5,7 +5,7 @@ function Navbar() {
         href="#"
         className="font-sans text-lg font-bold tracking-[-0.04em]"
       >
-        HARITS AZFA<span className="font-normal">.</span>
+        ILHAM HILMI HILMAWAN<span className="font-normal">.</span>
       </a>
 
       <nav className="hidden gap-8 md:flex">

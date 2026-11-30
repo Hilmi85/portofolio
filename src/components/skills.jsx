@@ -1,19 +1,37 @@
 const skills = [
   {
-    category: "Languages",
-    items: ["JavaScript", "PHP", "Dart", "HTML", "CSS"],
+    category: "IT Support",
+    items: [
+      "POS System Implementation",
+      "Device & Application Configuration",
+      "Employee Training",
+    ],
   },
   {
-    category: "Frontend",
-    items: ["React", "Flutter", "Tailwind CSS", "Next.js"],
+    category: "Customer Service",
+    items: [
+      "Customer Support",
+      "Transaction Issue Handling",
+      "Website Stability & Security Monitoring",
+      "Developer Coordination",
+    ],
   },
   {
-    category: "Backend",
-    items: ["Laravel", "Node.js", "Express.js", "REST API"],
+    category: "Service & Production",
+    items: [
+      "Order Preparation",
+      "Event Service Support",
+      "Liquid Product Production",
+      "Chemical Packaging",
+    ],
   },
   {
-    category: "Database & Tools",
-    items: ["MySQL", "PostgreSQL", "Git", "Docker"],
+    category: "Work Style",
+    items: [
+      "Independent Work",
+      "Collaborative Work",
+      "Positive Attitude Toward Challenges",
+    ],
   },
 ];
 
@@ -37,8 +55,8 @@ function Skills() {
           </div>
 
           <p className="max-w-md text-sm leading-6 text-neutral-500 md:text-right">
-            Technologies and tools I use to design, build, and maintain
-            software applications.
+            Capabilities developed through experience in IT support, customer
+            service, catering service, and production operations.
           </p>
         </div>
 

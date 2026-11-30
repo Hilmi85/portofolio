@@ -5,28 +5,17 @@ function Footer() {
 
       <div className="flex gap-6">
         <a
-          href="https://github.com/SharkMouth"
-          target="_blank"
-          rel="noreferrer"
-          className="transition-colors hover:text-neutral-900"
-        >
-          GitHub
-        </a>
-
-        <a
-          href="https://linkedin.com/in/haritsazfa/"
-          target="_blank"
-          rel="noreferrer"
-          className="transition-colors hover:text-neutral-900"
-        >
-          LinkedIn
-        </a>
-
-        <a
-          href="mailto:haritsazfa@gmail.com"
+          href="mailto:ilhamhilmihilmawan85@gmail.com"
           className="transition-colors hover:text-neutral-900"
         >
           Email
+        </a>
+
+        <a
+          href="tel:0895366247588"
+          className="transition-colors hover:text-neutral-900"
+        >
+          Phone
         </a>
       </div>
     </footer>

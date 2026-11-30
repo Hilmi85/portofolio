@@ -1,29 +1,31 @@
 const experiences = [
     {
-        role: "IT Dept Intern — Kerja Praktik",
-        company:
-            "Center of Excellence for Technological Society (CAATIS) — Telkom University",
-        period: "Jun 2025 — Jul 2025",
+        role: "Packing and Service Division",
+        company: "PT Energy Station Indonesia — Pasuruan City",
+        period: "Jun 2020 — Jun 2021",
         description:
-            "Completed a practical work program as part of the IT Department, contributing to a team-based software development project and gaining hands-on experience in web application development and API integration.",
-        tags: ["REST APIs", "Laravel", "PHP", "JavaScript", "CSS", "Flutter", "Dart"],
+            "Worked in the packing and service division of a catering services company, preparing orders and supporting corporate events, weddings, meetings, and graduation ceremonies.",
     },
     {
-        role: "Project Intern",
-        company: "Telkom Indonesia",
-        period: "Jul 2025 — Aug 2025",
+        role: "Technical Support",
+        company: "IT Support (Project Based) — Dili, Timor-Leste",
+        period: "Feb 2024 — Mar 2024",
         description:
-            "Re-engineered an existing application by migrating its architecture from Yii to a Laravel-based monolithic application, contributing to feature development and improving system maintainability.",
-        tags: ["PHP", "Laravel", "JavaScript", "CSS", "Monolithic Architecture"],
+            "Implemented a point-of-sale cashier system in Dili during a one-week assignment. Installed and configured devices and applications, then trained employees to use the system.",
     },
     {
-        role: "IT Dept Intern — MBKM",
-        company:
-            "Center of Excellence for Technological Society (CAATIS) — Telkom University",
-        period: "Aug 2025 — Jan 2026",
+        role: "Admin",
+        company: "YezzTopUp Game — Jombang",
+        period: "Mar 2025 — Apr 2025",
         description:
-            "Participated in a six-month MBKM program within the IT Department, developing a gamification-based mobile application for the final thesis project using Flutter and Clean Architecture.",
-        tags: ["Flutter", "Dart", "Clean Architecture", "REST APIs"],
+            "Handled customer service and transaction issues, monitored website stability and security, and coordinated with developers to maintain service quality and smooth operations.",
+    },
+    {
+        role: "Production Staff",
+        company: "CV Sumber Wangi Kimia — Jombang",
+        period: "May 2026 — Nov 2026",
+        description:
+            "Produced and packaged liquid products, including laundry detergent, dishwashing soap, and vehicle wash soap. Also handled chemical packaging and supported other production operations.",
     },
 ];
 
