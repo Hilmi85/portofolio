@@ -9,7 +9,7 @@ function Hero() {
                 <h1 className="hero-enter hero-enter--1 mt-20 font-sans text-[clamp(4rem,10vw,8rem)] font-medium leading-[0.9] tracking-[-0.07em]">
                     Building things
                     <br />
-                    <span className="text-neutral-400">that matter.</span>
+                    <span className="text-neutral-400">that matter</span>
                 </h1>
             </div>
 

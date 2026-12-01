@@ -63,7 +63,7 @@ function Navbar() {
         onClick={() => setIsMenuOpen(false)}
         className="font-sans text-sm font-bold tracking-[-0.04em] sm:text-base md:text-lg"
       >
-        ILHAM HILMI HILMAWAN<span className="font-normal">.</span>
+        ILHAM HILMI HILMAWAN<span className="font-normal"></span>
       </a>
 
       <nav aria-label="Main navigation" className="hidden gap-7 md:flex">
