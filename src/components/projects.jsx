@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 const projects = [
     {
         number: "01",
+        filter: "Finance",
         category: "FINANCE & OPERATIONS",
         title: "Finance & Operations Management System",
         description:
@@ -11,24 +12,21 @@ const projects = [
         tags: ["Laravel 12", "PHP", "MySQL", "Excel Export"],
         images: [
             {
-                src: "/projects/ta/misi.png",
-                alt: "Mission screen",
+                src: "/projects/finance/login.jpeg",
+                alt: "Finance App login page",
             },
             {
-                src: "/projects/ta/leaderboard.png",
-                alt: "Leaderboard screen",
-            },
-            {
-                src: "/projects/ta/login.png",
-                alt: "Login screen",
+                src: "/projects/finance/admin-dashboard.jpeg",
+                alt: "Finance App admin dashboard",
             },
         ],
-        background: "/projects/ta/tult.jpg",
+        background: "/projects/finance/admin-dashboard.jpeg",
         github: "https://github.com/Hilmi85/app-finance",
     },
 
     {
         number: "02",
+        filter: "HR",
         category: "HR MANAGEMENT SYSTEM",
         title: "Human Resource Management System",
         description:
@@ -37,20 +35,25 @@ const projects = [
         tags: ["Laravel 12", "PHP", "Blade", "Tailwind CSS", "Alpine.js"],
         images: [
             {
-                src: "/projects/telkom/pakta.png",
-                alt: "MyIntegrity Pakta Integritas page",
+                src: "/projects/hr/login.jpeg",
+                alt: "Human ResourceApp sign-in page",
             },
             {
-                src: "/projects/telkom/home.png",
-                alt: "MyIntegrity home page",
+                src: "/projects/hr/dashboard.jpeg",
+                alt: "Human ResourceApp dashboard in dark mode",
+            },
+            {
+                src: "/projects/hr/tasks.jpeg",
+                alt: "Human ResourceApp task board",
             },
         ],
-        background: "/projects/telkom/building.png",
+        background: "/projects/hr/dashboard.jpeg",
         github: "https://github.com/Hilmi85/humanresourcesapp",
     },
 
     {
         number: "03",
+        filter: "Booking",
         category: "BUSINESS RENTAL PLATFORM",
         title: "Quin Salon Rental & Booking System",
         description:
@@ -72,8 +75,19 @@ const projects = [
     },
 ];
 
+const projectFilters = [
+    { label: "All projects", value: "All" },
+    { label: "Finance", value: "Finance" },
+    { label: "HR", value: "HR" },
+    { label: "Booking", value: "Booking" },
+];
+
 function Projects() {
     const [selectedImage, setSelectedImage] = useState(null);
+    const [activeFilter, setActiveFilter] = useState("All");
+    const visibleProjects = activeFilter === "All"
+        ? projects
+        : projects.filter((project) => project.filter === activeFilter);
 
     useEffect(() => {
         const handleKeyDown = (event) => {
@@ -89,6 +103,42 @@ function Projects() {
         };
     }, []);
 
+    useEffect(() => {
+        if (!selectedImage) return;
+
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+
+        return () => {
+            document.body.style.overflow = previousOverflow;
+        };
+    }, [selectedImage]);
+
+    useEffect(() => {
+        const revealItems = document.querySelectorAll(".scroll-reveal");
+
+        if (!("IntersectionObserver" in window)) {
+            revealItems.forEach((item) => item.classList.add("is-visible"));
+            return;
+        }
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
+        );
+
+        revealItems.forEach((item) => observer.observe(item));
+
+        return () => observer.disconnect();
+    }, [activeFilter]);
+
     return (
         <>
             <section
@@ -98,7 +148,7 @@ function Projects() {
                 <div className="mx-auto max-w-7xl">
 
                     {/* SECTION HEADER */}
-                    <div className="mb-16 flex flex-col gap-4 md:mb-20 md:flex-row md:items-end md:justify-between">
+                    <div className="scroll-reveal mb-16 flex flex-col gap-4 md:mb-20 md:flex-row md:items-end md:justify-between">
                         <div>
                             <p className="mb-4 text-xs font-medium uppercase tracking-[0.2em] text-neutral-500">
                                 Selected Work
@@ -116,10 +166,61 @@ function Projects() {
                         </p>
                     </div>
 
+                    <div
+                        className="scroll-reveal mb-10 flex flex-wrap gap-2"
+                        role="group"
+                        aria-label="Filter projects by type"
+                    >
+                        {projectFilters.map((filter) => {
+                            const count = filter.value === "All"
+                                ? projects.length
+                                : projects.filter(
+                                    (project) => project.filter === filter.value
+                                ).length;
+                            const isActive = activeFilter === filter.value;
+
+                            return (
+                                <button
+                                    key={filter.value}
+                                    type="button"
+                                    aria-pressed={isActive}
+                                    onClick={() => setActiveFilter(filter.value)}
+                                    className={`inline-flex items-center gap-3 rounded-full border px-4 py-2.5 text-xs transition duration-300 hover:-translate-y-0.5 ${
+                                        isActive
+                                            ? "border-neutral-900 bg-neutral-900 text-white shadow-lg shadow-neutral-900/10"
+                                            : "border-neutral-300 bg-white/70 text-neutral-600 hover:border-neutral-500 hover:bg-white"
+                                    }`}
+                                >
+                                    {filter.label}
+                                    <span
+                                        className={`font-mono text-[10px] ${
+                                            isActive
+                                                ? "text-white/65"
+                                                : "text-neutral-400"
+                                        }`}
+                                    >
+                                        {String(count).padStart(2, "0")}
+                                    </span>
+                                </button>
+                            );
+                        })}
+                    </div>
+
+                    <p className="sr-only" aria-live="polite">
+                        Showing {visibleProjects.length} of {projects.length} projects
+                    </p>
+
                     {/* PROJECT LIST */}
-                    <div className="space-y-24 md:space-y-32">
-                        {projects.map((project) => (
-                            <article key={project.number}>
+                    <div
+                        key={activeFilter}
+                        className="project-filter-results space-y-24 md:space-y-32"
+                    >
+                        {visibleProjects.map((project, index) => (
+                            <article
+                                key={project.number}
+                                className="scroll-reveal"
+                                style={{ transitionDelay: `${index * 160}ms` }}
+                            >
 
                                 {/* PROJECT META */}
                                 <div className="mb-6 flex items-center justify-between gap-4 text-xs uppercase tracking-[0.12em]">
@@ -145,26 +246,55 @@ function Projects() {
                                 {project.number === "01" ? (
 
                                     /* =================================================
-                                       PROJECT 01 — MOBILE APP
+                                       PROJECT 01 — FINANCE DASHBOARD
                                     ================================================== */
 
-                                    <div className="relative min-h-[420px] overflow-hidden rounded-xl border border-neutral-200 bg-neutral-100 md:min-h-[520px]">
+                                    <div className="relative min-h-[420px] overflow-hidden rounded-xl border border-emerald-900 bg-[#071a20] md:min-h-[560px]">
 
                                         {/* BACKGROUND */}
                                         <img
                                             src={project.background}
                                             alt=""
-                                            className="absolute inset-0 h-full w-full object-cover"
+                                            className="absolute inset-0 h-full w-full scale-110 object-cover opacity-[0.08] blur-[4px] saturate-0"
                                         />
 
                                         {/* OVERLAY */}
-                                        <div className="absolute inset-0 bg-white/50" />
+                                        <div className="absolute inset-0 bg-gradient-to-br from-[#071a20]/95 via-[#0c332f]/90 to-[#172d3e]/95" />
+                                        <div
+                                            className="pointer-events-none absolute inset-0 opacity-40"
+                                            style={{
+                                                backgroundImage:
+                                                    "radial-gradient(circle, rgba(217, 249, 157, 0.8) 1px, transparent 1.5px), repeating-linear-gradient(135deg, rgba(45, 212, 191, 0.12) 0px, rgba(45, 212, 191, 0.12) 1px, transparent 1px, transparent 22px)",
+                                                backgroundSize: "26px 26px, 100% 100%",
+                                            }}
+                                        />
+                                        <div className="pointer-events-none absolute -right-24 -top-48 h-[34rem] w-[34rem] rounded-full border border-lime-200/20" />
+                                        <div className="pointer-events-none absolute -right-5 -top-28 h-[25rem] w-[25rem] rounded-full border border-teal-200/20" />
+                                        <div className="pointer-events-none absolute -bottom-32 -left-20 h-[28rem] w-[28rem] rounded-full bg-teal-400/20 blur-3xl" />
+                                        <div className="pointer-events-none absolute left-8 top-1/2 hidden -translate-y-1/2 text-[8rem] font-black uppercase tracking-tighter text-lime-200/[0.08] md:block xl:text-[11rem]">
+                                            01
+                                        </div>
+                                        <div className="pointer-events-none absolute bottom-0 right-8 hidden h-48 items-end gap-2 opacity-35 md:flex">
+                                            <span className="h-[24%] w-3 rounded-t bg-teal-300" />
+                                            <span className="h-[42%] w-3 rounded-t bg-lime-300" />
+                                            <span className="h-[31%] w-3 rounded-t bg-emerald-300" />
+                                            <span className="h-[68%] w-3 rounded-t bg-teal-200" />
+                                            <span className="h-[52%] w-3 rounded-t bg-lime-200" />
+                                            <span className="h-[88%] w-3 rounded-t bg-emerald-200" />
+                                        </div>
+                                        <div className="absolute left-7 top-6 z-10 hidden items-center gap-2 rounded-full border border-lime-200/25 bg-slate-950/45 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-lime-100 shadow-sm backdrop-blur-md md:inline-flex">
+                                            <span className="h-1.5 w-1.5 rounded-full bg-lime-300" />
+                                            Finance &amp; operations
+                                        </div>
+                                        <div className="absolute left-5 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-lime-200/25 bg-slate-950/65 px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-lime-100 shadow-sm backdrop-blur-md md:hidden">
+                                            <span className="h-1.5 w-1.5 rounded-full bg-lime-300" />
+                                            Swipe to explore · 2 screens
+                                        </div>
 
-                                        {/* MOBILE SCREENSHOTS */}
-                                        <div className="relative flex min-h-[420px] items-center justify-center px-6 py-10 md:min-h-[520px] md:px-12">
-                                            <div className="relative flex w-full max-w-4xl items-center justify-center">
+                                        {/* FINANCE APP SCREENSHOTS */}
+                                        <div className="project-gallery-scroll relative flex min-h-[420px] snap-x snap-mandatory items-center gap-4 overflow-x-auto overscroll-x-contain px-5 pb-8 pt-14 touch-pan-x scroll-smooth md:block md:min-h-[560px] md:overflow-visible md:px-0 md:py-0">
 
-                                                {/* LEFT — MISSION */}
+                                                {/* LOGIN SCREEN */}
                                                 <button
                                                     type="button"
                                                     onClick={() =>
@@ -172,7 +302,7 @@ function Projects() {
                                                             project.images[0]
                                                         )
                                                     }
-                                                    className="group relative z-10 -mr-6 w-[28%] max-w-[210px] -rotate-6 overflow-hidden rounded-2xl bg-white shadow-[0_25px_60px_rgba(0,0,0,0.25)] transition duration-500 hover:z-40 hover:-translate-y-3 hover:scale-[1.03] hover:shadow-[0_35px_80px_rgba(0,0,0,0.35)] md:-mr-10"
+                                                    className="group relative order-2 z-30 mx-0 w-[86%] max-w-[420px] shrink-0 snap-center -rotate-2 overflow-hidden rounded-xl border-[6px] border-emerald-50 bg-emerald-50 shadow-[0_26px_60px_rgba(20,184,166,0.3)] ring-1 ring-lime-200/40 transition duration-500 hover:z-40 hover:-translate-y-2 hover:scale-[1.03] md:order-none md:absolute md:right-[5%] md:top-[7%] md:mx-auto md:w-[35%] md:max-w-none md:snap-none md:rotate-6"
                                                 >
                                                     <img
                                                         src={project.images[0].src}
@@ -187,7 +317,7 @@ function Projects() {
                                                     </div>
                                                 </button>
 
-                                                {/* CENTER — LEADERBOARD */}
+                                                {/* ADMIN DASHBOARD */}
                                                 <button
                                                     type="button"
                                                     onClick={() =>
@@ -195,7 +325,7 @@ function Projects() {
                                                             project.images[1]
                                                         )
                                                     }
-                                                    className="group relative z-30 w-[32%] max-w-[240px] overflow-hidden rounded-2xl bg-white shadow-[0_30px_70px_rgba(0,0,0,0.3)] transition duration-500 hover:z-40 hover:-translate-y-4 hover:scale-[1.04] hover:shadow-[0_40px_90px_rgba(0,0,0,0.4)]"
+                                                    className="group relative order-1 z-20 mx-0 w-[86%] max-w-[420px] shrink-0 snap-center -rotate-1 overflow-hidden rounded-xl border-[6px] border-emerald-50 bg-emerald-50 shadow-[0_32px_75px_rgba(20,184,166,0.25)] ring-1 ring-lime-200/40 transition duration-500 hover:z-40 hover:-translate-y-2 hover:scale-[1.03] md:order-none md:absolute md:left-[7%] md:top-[19%] md:mx-auto md:w-[72%] md:max-w-none md:snap-none md:-rotate-2"
                                                 >
                                                     <img
                                                         src={project.images[1].src}
@@ -210,30 +340,64 @@ function Projects() {
                                                     </div>
                                                 </button>
 
-                                                {/* RIGHT — LOGIN */}
-                                                <button
-                                                    type="button"
-                                                    onClick={() =>
-                                                        setSelectedImage(
-                                                            project.images[2]
-                                                        )
-                                                    }
-                                                    className="group relative z-20 -ml-6 w-[28%] max-w-[210px] rotate-6 overflow-hidden rounded-2xl bg-white shadow-[0_25px_60px_rgba(0,0,0,0.25)] transition duration-500 hover:z-40 hover:-translate-y-3 hover:scale-[1.03] hover:shadow-[0_35px_80px_rgba(0,0,0,0.35)] md:-ml-10"
-                                                >
-                                                    <img
-                                                        src={project.images[2].src}
-                                                        alt={project.images[2].alt}
-                                                        className="block h-auto w-full"
-                                                    />
+                                        </div>
+                                    </div>
 
-                                                    <div className="absolute inset-0 flex items-end justify-center bg-black/0 pb-5 text-white opacity-0 transition duration-300 group-hover:bg-black/25 group-hover:opacity-100">
-                                                        <span className="rounded-full bg-black/70 px-3 py-1.5 text-[10px] tracking-wide backdrop-blur-sm">
-                                                            View fullscreen ↗
-                                                        </span>
-                                                    </div>
-                                                </button>
+                                ) : project.number === "02" ? (
 
-                                            </div>
+                                    /* =================================================
+                                       PROJECT 02 — HR WORKSPACE SCREENSHOTS
+                                    ================================================== */
+
+                                    <div className="relative min-h-[420px] overflow-hidden rounded-xl border border-slate-700 bg-slate-950 md:min-h-[560px]">
+                                        <img
+                                            src={project.background}
+                                            alt=""
+                                            className="absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-[2px]"
+                                        />
+                                        <div className="absolute inset-0 bg-gradient-to-br from-slate-950/90 via-blue-950/75 to-indigo-950/70" />
+                                        <div className="pointer-events-none absolute -right-20 -top-40 h-[28rem] w-[28rem] rounded-full border border-white/10" />
+                                        <div className="pointer-events-none absolute -right-4 -top-24 h-[22rem] w-[22rem] rounded-full border border-white/10" />
+                                        <div className="absolute left-7 top-6 z-10 hidden items-center gap-2 rounded-full border border-cyan-200/25 bg-slate-950/55 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan-100 shadow-sm backdrop-blur-md md:inline-flex">
+                                            <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" />
+                                            People workspace
+                                        </div>
+                                        <div className="absolute left-5 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-cyan-200/25 bg-slate-950/65 px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-cyan-100 shadow-sm backdrop-blur-md md:hidden">
+                                            <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" />
+                                            Swipe to explore · 3 screens
+                                        </div>
+
+                                        <div className="project-gallery-scroll relative flex min-h-[420px] snap-x snap-mandatory items-center gap-4 overflow-x-auto overscroll-x-contain px-5 pb-8 pt-14 touch-pan-x scroll-smooth md:block md:min-h-[560px] md:overflow-visible md:px-0 md:py-0">
+                                            {project.images.map((image, index) => {
+                                                const placements = [
+                                                    "relative order-2 z-30 mx-0 w-[86%] max-w-[420px] shrink-0 snap-center -rotate-2 md:order-none md:absolute md:bottom-[8%] md:left-[4%] md:mx-auto md:w-[38%] md:max-w-none md:snap-none md:-rotate-6",
+                                                    "relative order-1 z-20 mx-0 w-[86%] max-w-[420px] shrink-0 snap-center md:order-none md:absolute md:left-[18%] md:top-[15%] md:mx-auto md:w-[64%] md:max-w-none md:snap-none",
+                                                    "relative order-3 z-30 mx-0 w-[86%] max-w-[420px] shrink-0 snap-center rotate-2 md:order-none md:absolute md:right-[4%] md:top-[8%] md:mx-auto md:w-[42%] md:max-w-none md:snap-none md:rotate-3",
+                                                ];
+
+                                                return (
+                                                    <button
+                                                        key={image.src}
+                                                        type="button"
+                                                        onClick={() =>
+                                                            setSelectedImage(image)
+                                                        }
+                                                        className={`group overflow-hidden rounded-xl border-4 border-white/90 bg-white shadow-[0_28px_70px_rgba(0,0,0,0.4)] transition duration-500 hover:z-40 hover:-translate-y-2 hover:scale-[1.03] ${placements[index]}`}
+                                                    >
+                                                        <img
+                                                            src={image.src}
+                                                            alt={image.alt}
+                                                            className="block h-auto w-full"
+                                                        />
+
+                                                        <div className="absolute inset-0 flex items-end justify-center bg-black/0 pb-5 text-white opacity-0 transition duration-300 group-hover:bg-black/20 group-hover:opacity-100">
+                                                            <span className="rounded-full bg-black/70 px-3 py-1.5 text-[10px] tracking-wide backdrop-blur-sm">
+                                                                View fullscreen ↗
+                                                            </span>
+                                                        </div>
+                                                    </button>
+                                                );
+                                            })}
                                         </div>
                                     </div>
 
@@ -254,10 +418,19 @@ function Projects() {
 
                                         {/* OVERLAY */}
                                         <div className="absolute inset-0 bg-white/50" />
+                                        <div className="absolute left-7 top-6 z-10 hidden items-center gap-2 rounded-full border border-white/70 bg-white/75 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-800 shadow-sm backdrop-blur-md md:inline-flex">
+                                            <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
+                                            Quin Salon · Rental &amp; booking
+                                        </div>
+
+                                        <div className="absolute left-5 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/85 px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-slate-800 shadow-sm backdrop-blur-md md:hidden">
+                                            <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
+                                            Swipe to explore · 2 screens
+                                        </div>
 
                                         {/* DESKTOP SCREENSHOTS */}
-                                        <div className="relative flex min-h-[420px] items-center justify-center px-6 py-12 md:min-h-[520px] md:px-16">
-                                            <div className="relative w-full max-w-5xl">
+                                        <div className="relative flex min-h-[420px] items-center justify-center px-3 pb-8 pt-14 md:min-h-[520px] md:px-16 md:py-12">
+                                            <div className="project-gallery-scroll relative flex w-full max-w-5xl snap-x snap-mandatory items-center gap-4 overflow-x-auto overscroll-x-contain px-2 touch-pan-x scroll-smooth md:block md:overflow-visible md:px-0">
 
                                                 {/* LEFT SCREENSHOT */}
                                                 <button
@@ -267,7 +440,7 @@ function Projects() {
                                                             project.images[0]
                                                         )
                                                     }
-                                                    className="group relative z-10 block w-[72%] overflow-hidden rounded-xl bg-white shadow-[0_25px_70px_rgba(0,0,0,0.25)] transition duration-500 hover:z-40 hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_35px_90px_rgba(0,0,0,0.35)] md:w-[65%]"
+                                                    className="group relative order-1 z-10 block w-[86%] max-w-[420px] shrink-0 snap-center overflow-hidden rounded-2xl border-4 border-white/90 bg-white shadow-[0_25px_70px_rgba(0,0,0,0.25)] transition duration-500 hover:z-40 hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_35px_90px_rgba(0,0,0,0.35)] md:order-none md:w-[65%] md:max-w-none md:snap-none"
                                                 >
                                                     <img
                                                         src={project.images[0].src}
@@ -290,7 +463,7 @@ function Projects() {
                                                             project.images[1]
                                                         )
                                                     }
-                                                    className="group relative z-20 ml-auto -mt-[25%] block w-[68%] overflow-hidden rounded-xl bg-white shadow-[0_25px_70px_rgba(0,0,0,0.25)] transition duration-500 hover:z-40 hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_35px_90px_rgba(0,0,0,0.35)] md:w-[60%]"
+                                                    className="group relative order-2 z-20 mt-0 ml-0 block w-[86%] max-w-[420px] shrink-0 snap-center overflow-hidden rounded-2xl border-4 border-white/90 bg-white shadow-[0_25px_70px_rgba(0,0,0,0.25)] transition duration-500 hover:z-40 hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_35px_90px_rgba(0,0,0,0.35)] md:order-none md:ml-auto md:-mt-[25%] md:w-[60%] md:max-w-none md:snap-none"
                                                 >
                                                     <img
                                                         src={project.images[1].src}
@@ -375,7 +548,10 @@ function Projects() {
 
             {selectedImage && (
                 <div
-                    className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-6 backdrop-blur-sm"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={selectedImage.alt}
+                    className="project-modal-backdrop fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-6 backdrop-blur-sm"
                     onClick={() => setSelectedImage(null)}
                 >
 
@@ -383,7 +559,7 @@ function Projects() {
                     <button
                         type="button"
                         onClick={() => setSelectedImage(null)}
-                        className="absolute right-6 top-6 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-2xl font-light text-white transition hover:bg-white/20"
+                        className="project-modal-close absolute right-6 top-6 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-2xl font-light text-white transition hover:rotate-90 hover:bg-white/20"
                         aria-label="Close fullscreen"
                     >
                         ×
@@ -399,7 +575,7 @@ function Projects() {
                         <img
                             src={selectedImage.src}
                             alt={selectedImage.alt}
-                            className="max-h-[90vh] max-w-[95vw] rounded-lg object-contain shadow-2xl"
+                            className="project-modal-image max-h-[90vh] max-w-[95vw] rounded-lg object-contain shadow-2xl"
                         />
                     </div>
                 </div>

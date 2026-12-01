@@ -33,7 +33,7 @@ function Experience() {
     return (
         <section
             id="experience"
-            className="border-b border-neutral-200 px-5 py-20 md:px-10 md:py-28"
+            className="scroll-reveal border-b border-neutral-200 px-5 py-20 md:px-10 md:py-28"
         >
             <div className="mx-auto max-w-7xl">
 
@@ -60,7 +60,8 @@ function Experience() {
                     {experiences.map((experience, index) => (
                         <article
                             key={`${experience.company}-${experience.period}`}
-                            className="grid gap-8 border-b border-neutral-200 py-10 transition-colors duration-300 hover:bg-neutral-50 md:grid-cols-[120px_1fr_180px] md:gap-12 md:px-4"
+                            className="scroll-reveal grid gap-8 border-b border-neutral-200 py-10 transition duration-300 hover:translate-x-1 hover:bg-neutral-50 md:grid-cols-[120px_1fr_180px] md:gap-12 md:px-4"
+                            style={{ transitionDelay: `${index * 100}ms` }}
                         >
                             {/* NUMBER */}
                             <div className="text-xs text-neutral-400">

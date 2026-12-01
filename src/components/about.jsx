@@ -2,7 +2,7 @@ function About() {
   return (
     <section
       id="about"
-      className="grid gap-10 border-b border-neutral-200 py-24 md:grid-cols-[180px_1fr] md:gap-12"
+      className="scroll-reveal grid gap-10 border-b border-neutral-200 py-24 md:grid-cols-[180px_1fr] md:gap-12"
     >
       {/* Section Label */}
       <div className="flex flex-col gap-2 text-[11px] font-semibold tracking-[0.1em] text-neutral-500">
@@ -40,7 +40,7 @@ function About() {
           </p>
 
           <div className="border-t border-neutral-200">
-            <div className="grid gap-4 border-b border-neutral-200 py-7 md:grid-cols-[50px_180px_1fr] md:gap-8">
+            <div className="scroll-reveal grid gap-4 border-b border-neutral-200 py-7 md:grid-cols-[50px_180px_1fr] md:gap-8">
               <span className="text-xs text-neutral-400">01</span>
 
               <span className="text-xs text-neutral-500">
@@ -58,7 +58,7 @@ function About() {
               </div>
             </div>
 
-            <div className="grid gap-4 border-b border-neutral-200 py-7 md:grid-cols-[50px_180px_1fr] md:gap-8">
+            <div className="scroll-reveal grid gap-4 border-b border-neutral-200 py-7 md:grid-cols-[50px_180px_1fr] md:gap-8">
               <span className="text-xs text-neutral-400">02</span>
 
               <span className="text-xs text-neutral-500">
@@ -72,7 +72,7 @@ function About() {
               </div>
             </div>
 
-            <div className="grid gap-4 border-b border-neutral-200 py-7 md:grid-cols-[50px_180px_1fr] md:gap-8">
+            <div className="scroll-reveal grid gap-4 border-b border-neutral-200 py-7 md:grid-cols-[50px_180px_1fr] md:gap-8">
               <span className="text-xs text-neutral-400">03</span>
 
               <span className="text-xs text-neutral-500">
@@ -86,7 +86,7 @@ function About() {
               </div>
             </div>
 
-            <div className="grid gap-4 border-b border-neutral-200 py-7 md:grid-cols-[50px_180px_1fr] md:gap-8">
+            <div className="scroll-reveal grid gap-4 border-b border-neutral-200 py-7 md:grid-cols-[50px_180px_1fr] md:gap-8">
               <span className="text-xs text-neutral-400">04</span>
 
               <span className="text-xs text-neutral-500">

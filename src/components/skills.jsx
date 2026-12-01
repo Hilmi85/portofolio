@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 const skills = [
   {
     category: "Web Development",
@@ -54,10 +56,17 @@ const skills = [
 ];
 
 function Skills() {
+  const [activeCategory, setActiveCategory] = useState("All");
+  const [hasFilteredSkills, setHasFilteredSkills] = useState(false);
+  const visibleSkills = activeCategory === "All"
+    ? skills
+    : skills.filter((skill) => skill.category === activeCategory);
+  const categories = ["All", ...skills.map((skill) => skill.category)];
+
   return (
     <section
       id="skills"
-      className="border-b border-neutral-200 px-5 py-20 md:px-10 md:py-28"
+      className="scroll-reveal border-b border-neutral-200 px-5 py-20 md:px-10 md:py-28"
     >
       <div className="mx-auto max-w-7xl">
         {/* SECTION HEADER */}
@@ -78,12 +87,48 @@ function Skills() {
           </p>
         </div>
 
+        <div
+          className="mb-8 flex flex-wrap gap-2"
+          role="group"
+          aria-label="Filter skill categories"
+        >
+          {categories.map((category) => {
+            const isActive = activeCategory === category;
+            const itemCount = category === "All"
+              ? skills.reduce((total, skill) => total + skill.items.length, 0)
+              : skills.find((skill) => skill.category === category).items.length;
+
+            return (
+              <button
+                key={category}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => {
+                  setActiveCategory(category);
+                  setHasFilteredSkills(true);
+                }}
+                className={`inline-flex items-center gap-3 rounded-full border px-4 py-2.5 text-xs transition duration-300 hover:-translate-y-0.5 ${
+                  isActive
+                    ? "border-neutral-900 bg-neutral-900 text-white shadow-lg shadow-neutral-900/10"
+                    : "border-neutral-300 bg-white/70 text-neutral-600 hover:border-neutral-500 hover:bg-white"
+                }`}
+              >
+                {category === "All" ? "All skills" : category}
+                <span className={isActive ? "font-mono text-[10px] text-white/65" : "font-mono text-[10px] text-neutral-400"}>
+                  {String(itemCount).padStart(2, "0")}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
         {/* SKILLS LIST */}
         <div className="border-t border-neutral-200">
-          {skills.map((skill) => (
+          {visibleSkills.map((skill, index) => (
             <div
               key={skill.category}
-              className="grid gap-5 border-b border-neutral-200 py-8 md:grid-cols-[180px_1fr] md:gap-12"
+              className={`${hasFilteredSkills ? "skill-filter-enter" : "scroll-reveal"} grid gap-5 border-b border-neutral-200 py-8 md:grid-cols-[180px_1fr] md:gap-12`}
+              style={{ animationDelay: `${index * 80}ms` }}
             >
               {/* CATEGORY */}
               <span className="text-xs uppercase tracking-[0.12em] text-neutral-400">
@@ -95,7 +140,7 @@ function Skills() {
                 {skill.items.map((item) => (
                   <span
                     key={item}
-                    className="rounded-full border border-neutral-300 px-4 py-2 text-xs text-neutral-700 transition-colors duration-200 hover:border-neutral-500 hover:bg-neutral-50"
+                    className="rounded-full border border-neutral-300 px-4 py-2 text-xs text-neutral-700 transition duration-200 hover:-translate-y-0.5 hover:border-neutral-500 hover:bg-neutral-50 hover:shadow-sm"
                   >
                     {item}
                   </span>

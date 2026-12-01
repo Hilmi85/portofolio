@@ -2,7 +2,7 @@ function Contact() {
   return (
     <section
       id="contact"
-      className="border-b border-neutral-200 py-32 md:py-40"
+      className="scroll-reveal border-b border-neutral-200 py-32 md:py-40"
     >
       <p className="text-xs font-semibold tracking-[0.14em] text-neutral-500">
         GET IN TOUCH
@@ -17,7 +17,7 @@ function Contact() {
       <div className="mt-14 flex flex-col items-start gap-5">
         <a
           href="mailto:ilhamhilmihilmawan85@gmail.com"
-          className="inline-block border-b border-neutral-900 pb-2 text-base transition-colors hover:text-neutral-500"
+          className="contact-link group inline-flex items-center border-b border-neutral-900 pb-2 text-base transition-colors hover:text-neutral-500"
         >
           ilhamhilmihilmawan85@gmail.com
           <span className="ml-2">↗</span>
@@ -25,7 +25,7 @@ function Contact() {
 
         <a
           href="tel:0895366247588"
-          className="inline-block border-b border-neutral-900 pb-2 text-base transition-colors hover:text-neutral-500"
+          className="contact-link group inline-flex items-center border-b border-neutral-900 pb-2 text-base transition-colors hover:text-neutral-500"
         >
           0895 3662 47588
           <span className="ml-2">↗</span>
