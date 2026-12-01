@@ -13,8 +13,8 @@ function Hero() {
                 </h1>
             </div>
 
-            <div className="mt-20 flex flex-col items-center justify-between gap-10 md:flex-row md:gap-16">
-                <div className="max-w-xl flex-1">
+            <div className="mt-20 flex flex-col-reverse items-center justify-between gap-10 md:flex-row md:gap-16">
+                <div className="w-full max-w-xl flex-1 md:w-auto">
                     <p className="text-base leading-7 text-neutral-500">
                         Hi, I'm{" "}
                         <strong className="text-neutral-900">Ilham Hilmi Hilmawan</strong>,
@@ -25,18 +25,20 @@ function Hero() {
                     </p>
 
                     <a
-                        href="mailto:ilhamhilmihilmawan85@gmail.com"
+                        href="https://github.com/Hilmi85"
+                        target="_blank"
+                        rel="noreferrer noopener"
                         className="mt-7 inline-flex items-center justify-between gap-6 rounded border border-neutral-900 bg-neutral-900 px-5 py-3 text-sm text-white transition hover:bg-transparent hover:text-neutral-900"
                     >
-                        Email
+                        GitHub
                         <span>↗</span>
                     </a>
                 </div>
 
                 <div className="relative mx-auto w-56 shrink-0 md:mx-0 md:w-[19rem]">
                     <img
-                        src="/images/ilham-hilmi-cutout.png"
-                        alt="Portrait of Ilham Hilmi Hilmawan"
+                        src="/images/ilham-hilmi.png"
+                        alt="Ilham Hilmi Hilmawan in a yellow blazer"
                         className="block h-auto w-full object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.16)]"
                         style={{
                             maskImage: "linear-gradient(to bottom, black 78%, transparent 100%)",

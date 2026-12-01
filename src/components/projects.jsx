@@ -3,12 +3,12 @@ import { useEffect, useState } from "react";
 const projects = [
     {
         number: "01",
-        category: "FINAL THESIS",
-        title: "Gamification Mobile Application",
+        category: "FINANCE & OPERATIONS",
+        title: "Finance & Operations Management System",
         description:
-            "A Flutter-based mobile application for employee performance monitoring, developed with Clean Architecture to improve separation of concerns, maintainability, and scalability.",
-        year: "2026",
-        tags: ["Flutter", "Dart", "Clean Architecture", "REST API"],
+            "A role-based platform for managing organizational finances and operations. It brings budgeting, transactions, accounting journals, project requests, payables and receivables, payroll, loans, and income reporting into one workflow for administrators and staff.",
+        year: "2025",
+        tags: ["Laravel 12", "PHP", "MySQL", "Excel Export"],
         images: [
             {
                 src: "/projects/ta/misi.png",
@@ -24,17 +24,17 @@ const projects = [
             },
         ],
         background: "/projects/ta/tult.jpg",
-        github: "https://github.com/SharkMouth/ta-frontend-flutter",
+        github: "https://github.com/Hilmi85/app-finance",
     },
 
     {
         number: "02",
-        category: "INTERNSHIP · TELKOM INDONESIA",
-        title: "Application Re-engineering",
+        category: "HR MANAGEMENT SYSTEM",
+        title: "Human Resource Management System",
         description:
-            "Re-engineered an existing application from Yii into a Laravel-based monolithic application during my internship at Telkom Indonesia.",
-        year: "2026",
-        tags: ["PHP", "JavaScript", "CSS", "Laravel", "Monolithic"],
+            "A role-based HR platform for managing employee records, departments, and roles alongside attendance, payroll, leave requests, and staff tasks. HR can review workforce activity and approve or reject leave requests from one central workspace.",
+        year: "2025",
+        tags: ["Laravel 12", "PHP", "Blade", "Tailwind CSS", "Alpine.js"],
         images: [
             {
                 src: "/projects/telkom/pakta.png",
@@ -46,17 +46,17 @@ const projects = [
             },
         ],
         background: "/projects/telkom/building.png",
-        github: null,
+        github: "https://github.com/Hilmi85/humanresourcesapp",
     },
 
     {
         number: "03",
-        category: "TEAM PROJECT",
-        title: "StudyIT Bootcamp Platform",
+        category: "BUSINESS RENTAL PLATFORM",
+        title: "Quin Salon Rental & Booking System",
         description:
-            "A full-stack web application for managing IT bootcamp programs, featuring bootcamp creation, editing, and level-based course management.",
-        year: "2024",
-        tags: ["HTML", "CSS", "JavaScript", "Node.js", "Express.js"],
+            "A web platform that makes it easier to browse and rent traditional or carnival outfits, accessories, and makeup services. Customers can build a cart, schedule appointments, and check out, while admins manage inventory, bundles, bookings, orders, payments, and reports.",
+        year: "2026",
+        tags: ["Laravel", "MySQL", "JavaScript", "Vite", "Midtrans"],
         images: [
             {
                 src: "/projects/studyit/manage.png",
@@ -68,10 +68,7 @@ const projects = [
             },
         ],
         background: "/projects/studyit/bg-blue.jpg",
-        github: {
-            frontend: "https://github.com/Aldinorasend/StudyIT",
-            backend: "https://github.com/Aldinorasend/ApiStudyIT",
-        },
+        github: "https://github.com/Hilmi85/prototype-persewaan",
     },
 ];
 
@@ -347,50 +344,11 @@ function Projects() {
                                         GITHUB LINKS
                                     ================================================== */}
 
-                                    {project.number === "03" ? (
-
-                                        /* PROJECT 03 — FRONTEND + BACKEND */
-                                        <div className="flex shrink-0 flex-wrap gap-4 md:justify-end">
-
-                                            <a
-                                                href={project.github.frontend}
-                                                target="_blank"
-                                                rel="noreferrer"
-                                                className="group/link inline-flex items-center gap-3 border-b border-neutral-400 pb-2 text-sm text-neutral-900 transition hover:border-neutral-950"
-                                            >
-                                                <span>
-                                                    Frontend
-                                                </span>
-
-                                                <span className="transition-transform duration-300 group-hover/link:translate-x-1 group-hover/link:-translate-y-1">
-                                                    ↗
-                                                </span>
-                                            </a>
-
-                                            <a
-                                                href={project.github.backend}
-                                                target="_blank"
-                                                rel="noreferrer"
-                                                className="group/link inline-flex items-center gap-3 border-b border-neutral-400 pb-2 text-sm text-neutral-900 transition hover:border-neutral-950"
-                                            >
-                                                <span>
-                                                    Backend
-                                                </span>
-
-                                                <span className="transition-transform duration-300 group-hover/link:translate-x-1 group-hover/link:-translate-y-1">
-                                                    ↗
-                                                </span>
-                                            </a>
-
-                                        </div>
-
-                                    ) : project.github ? (
-
-                                        /* PROJECT 01 — SINGLE GITHUB */
+                                    {project.github ? (
                                         <a
                                             href={project.github}
                                             target="_blank"
-                                            rel="noreferrer"
+                                            rel="noreferrer noopener"
                                             className="group/link inline-flex shrink-0 items-center gap-3 border-b border-neutral-400 pb-2 text-sm text-neutral-900 transition hover:border-neutral-950"
                                         >
                                             <span>

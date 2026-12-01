@@ -1,36 +1,54 @@
 const skills = [
   {
+    category: "Web Development",
+    items: [
+      "Laravel",
+      "PHP",
+      "JavaScript",
+      "Blade",
+      "Tailwind CSS",
+      "Alpine.js",
+      "Vite",
+    ],
+  },
+  {
+    category: "Data & Integrations",
+    items: [
+      "MySQL",
+      "Midtrans Payments",
+      "Excel Reporting",
+    ],
+  },
+  {
     category: "IT Support",
     items: [
       "POS System Implementation",
-      "Device & Application Configuration",
-      "Employee Training",
+      "Device & Application Setup",
+      "User Training",
     ],
   },
   {
     category: "Customer Service",
     items: [
       "Customer Support",
-      "Transaction Issue Handling",
-      "Website Stability & Security Monitoring",
+      "Transaction Troubleshooting",
+      "Website Monitoring",
       "Developer Coordination",
     ],
   },
   {
-    category: "Service & Production",
+    category: "Operations",
     items: [
       "Order Preparation",
-      "Event Service Support",
-      "Liquid Product Production",
-      "Chemical Packaging",
+      "Catering & Event Support",
+      "Product Production & Packaging",
     ],
   },
   {
     category: "Work Style",
     items: [
       "Independent Work",
-      "Collaborative Work",
-      "Positive Attitude Toward Challenges",
+      "Team Collaboration",
     ],
   },
 ];
@@ -55,8 +73,8 @@ function Skills() {
           </div>
 
           <p className="max-w-md text-sm leading-6 text-neutral-500 md:text-right">
-            Capabilities developed through experience in IT support, customer
-            service, catering service, and production operations.
+            Technical tools and practical capabilities developed through
+            software projects, IT support, customer service, and operations.
           </p>
         </div>
 
