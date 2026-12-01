@@ -54,23 +54,26 @@ const projects = [
     {
         number: "03",
         filter: "Booking",
-        category: "BUSINESS RENTAL PLATFORM",
+        category: "FASHION RENTAL & MAKEUP BOOKING PLATFORM",
         title: "Quin Salon Rental & Booking System",
         description:
-            "A web platform that makes it easier to browse and rent traditional or carnival outfits, accessories, and makeup services. Customers can build a cart, schedule appointments, and check out, while admins manage inventory, bundles, bookings, orders, payments, and reports.",
+            "A web-based rental and makeup service platform for Quin Salon, covering traditional and carnival outfits, accessories, and makeup appointments. Customers can browse the catalog, build a cart, and check out, while admins manage categories, items, bundles, orders, bookings, payments, and reports. Makeup appointments include scheduling by date, time, location, and party size, with digital payments through Midtrans.",
         year: "2026",
         tags: ["Laravel", "MySQL", "JavaScript", "Vite", "Midtrans"],
         images: [
             {
-                src: "/projects/studyit/manage.png",
-                alt: "StudyIT bootcamp management page",
+                src: "/projects/quin-salon/customer-home.jpeg",
+                alt: "Quin Salon customer homepage with rental catalog navigation",
             },
             {
-                src: "/projects/studyit/edit.png",
-                alt: "StudyIT bootcamp editor page",
+                src: "/projects/quin-salon/admin-dashboard.jpeg",
+                alt: "Quin Salon administrator dashboard for orders, bookings, and inventory",
+            },
+            {
+                src: "/projects/quin-salon/admin-login.jpeg",
+                alt: "Quin Salon administrator sign-in page",
             },
         ],
-        background: "/projects/studyit/bg-blue.jpg",
         github: "https://github.com/Hilmi85/prototype-persewaan",
     },
 ];
@@ -401,10 +404,71 @@ function Projects() {
                                         </div>
                                     </div>
 
+                                ) : project.number === "03" ? (
+
+                                    /* =================================================
+                                       PROJECT 03 — QUIN SALON SCREENSHOTS
+                                    ================================================== */
+
+                                    <div className="relative min-h-[420px] overflow-hidden rounded-2xl border border-emerald-950 bg-[#082e2a] md:min-h-[560px]">
+                                        <div
+                                            aria-hidden="true"
+                                            className="pointer-events-none absolute inset-0 opacity-45"
+                                            style={{
+                                                backgroundImage:
+                                                    "radial-gradient(circle, rgba(167, 243, 208, 0.42) 1px, transparent 1.5px), repeating-linear-gradient(135deg, rgba(45, 212, 191, 0.13) 0px, rgba(45, 212, 191, 0.13) 1px, transparent 1px, transparent 24px)",
+                                                backgroundSize: "26px 26px, 100% 100%",
+                                            }}
+                                        />
+                                        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-40 h-[32rem] w-[32rem] rounded-full border border-emerald-100/20" />
+                                        <div aria-hidden="true" className="pointer-events-none absolute -right-4 -top-20 h-[23rem] w-[23rem] rounded-full border border-teal-100/20" />
+                                        <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 -left-20 h-[28rem] w-[28rem] rounded-full bg-emerald-400/20 blur-3xl" />
+
+                                        <div className="absolute left-7 top-6 z-10 hidden items-center gap-2 rounded-full border border-emerald-100/25 bg-slate-950/50 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-emerald-50 shadow-sm backdrop-blur-md md:inline-flex">
+                                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
+                                            Quin Salon · Rental &amp; beauty
+                                        </div>
+                                        <div className="absolute left-5 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-emerald-100/25 bg-slate-950/65 px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-emerald-50 shadow-sm backdrop-blur-md md:hidden">
+                                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
+                                            Swipe to explore · 3 screens
+                                        </div>
+
+                                        <div className="project-gallery-scroll relative flex min-h-[420px] snap-x snap-mandatory items-center gap-4 overflow-x-auto overscroll-x-contain px-5 pb-8 pt-14 touch-pan-x scroll-smooth md:block md:min-h-[560px] md:overflow-visible md:px-0 md:py-0">
+                                            {project.images.map((image, index) => {
+                                                const placements = [
+                                                    "relative order-1 z-40 mx-0 w-[86%] max-w-[420px] shrink-0 snap-center -rotate-1 md:order-none md:absolute md:left-[5%] md:top-[20%] md:w-[60%] md:max-w-none md:snap-none md:-rotate-2",
+                                                    "relative order-2 z-30 mx-0 w-[86%] max-w-[420px] shrink-0 snap-center rotate-1 md:order-none md:absolute md:right-[6%] md:top-[7%] md:w-[47%] md:max-w-none md:snap-none md:rotate-2",
+                                                    "relative order-3 z-20 mx-0 w-[86%] max-w-[420px] shrink-0 snap-center -rotate-1 md:order-none md:absolute md:right-[5%] md:top-[56%] md:w-[30%] md:max-w-none md:snap-none md:rotate-1",
+                                                ];
+
+                                                return (
+                                                    <button
+                                                        key={image.src}
+                                                        type="button"
+                                                        onClick={() => setSelectedImage(image)}
+                                                        className={"group overflow-hidden rounded-xl border-4 border-white/90 bg-white shadow-[0_28px_70px_rgba(0,0,0,0.38)] transition duration-500 hover:z-40 hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_35px_90px_rgba(0,0,0,0.48)] " + placements[index]}
+                                                    >
+                                                        <img
+                                                            src={image.src}
+                                                            alt={image.alt}
+                                                            className="block h-auto w-full"
+                                                        />
+
+                                                        <div className="absolute inset-0 flex items-end justify-center bg-black/0 pb-5 text-white opacity-0 transition duration-300 group-hover:bg-black/20 group-hover:opacity-100">
+                                                            <span className="rounded-full bg-black/70 px-3 py-1.5 text-[10px] tracking-wide backdrop-blur-sm">
+                                                                View fullscreen
+                                                            </span>
+                                                        </div>
+                                                    </button>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+
                                 ) : (
 
                                     /* =================================================
-                                       PROJECT 02 & 03 — DESKTOP WEB APP
+                                       OTHER PROJECT SCREENSHOTS
                                     ================================================== */
 
                                     <div className="relative min-h-[420px] overflow-hidden rounded-xl border border-neutral-200 bg-neutral-100 md:min-h-[520px]">
