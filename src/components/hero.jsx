@@ -39,11 +39,14 @@ function Hero() {
                     <img
                         src="/images/ilham-hilmi.png"
                         alt="Ilham Hilmi Hilmawan in a yellow blazer"
-                        className="block h-auto w-full object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.16)]"
+                        className="block h-auto w-full object-contain"
                         style={{
-                            maskImage: "linear-gradient(to bottom, black 78%, transparent 100%)",
+                            maskImage:
+                                "linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%), linear-gradient(to bottom, black 78%, transparent 100%)",
+                            maskComposite: "intersect",
                             WebkitMaskImage:
-                                "linear-gradient(to bottom, black 78%, transparent 100%)",
+                                "linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%), linear-gradient(to bottom, black 78%, transparent 100%)",
+                            WebkitMaskComposite: "source-in",
                         }}
                     />
                 </div>

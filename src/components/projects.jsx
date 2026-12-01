@@ -74,7 +74,6 @@ const projects = [
                 alt: "Quin Salon administrator sign-in page",
             },
         ],
-        github: "https://github.com/Hilmi85/prototype-persewaan",
     },
 ];
 
@@ -586,7 +585,7 @@ function Projects() {
                                             href={project.github}
                                             target="_blank"
                                             rel="noreferrer noopener"
-                                            className="group/link inline-flex shrink-0 items-center gap-3 border-b border-neutral-400 pb-2 text-sm text-neutral-900 transition hover:border-neutral-950"
+                                            className="group/link hidden shrink-0 items-center gap-3 border-b border-neutral-400 pb-2 text-sm text-neutral-900 transition hover:border-neutral-950 md:inline-flex"
                                         >
                                             <span>
                                                 View on GitHub
