@@ -17,7 +17,7 @@ const skills = [
     category: "Data & Integrations",
     items: [
       "MySQL",
-      "Midtrans Payments",
+      "Midtrans Payment Integration",
       "Excel Reporting",
     ],
   },
@@ -25,7 +25,7 @@ const skills = [
     category: "IT Support",
     items: [
       "POS System Implementation",
-      "Device & Application Setup",
+      "Device and Application Configuration",
       "User Training",
     ],
   },
@@ -42,8 +42,8 @@ const skills = [
     category: "Operations",
     items: [
       "Order Preparation",
-      "Catering & Event Support",
-      "Product Production & Packaging",
+      "Catering and Event Support",
+      "Product Manufacturing and Packaging",
     ],
   },
   {

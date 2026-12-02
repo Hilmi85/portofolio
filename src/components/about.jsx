@@ -14,20 +14,20 @@ function About() {
         <h2 className="max-w-3xl font-sans text-[clamp(2.5rem,5vw,3.875rem)] font-medium leading-[1.05] tracking-[-0.05em]">
           An Informatics Engineering graduate with experience in{" "}
           <span className="text-neutral-400">
-            IT support, service, and production.
+            IT support, customer service, and production operations.
           </span>
         </h2>
 
         <div className="mt-14 max-w-3xl space-y-6 text-base leading-7 text-neutral-500">
           <p>
             I'm an Informatics Engineering graduate from Darul Ulum University
-            in Jombang. My work experience spans IT support, customer service
-            and administration, catering service, and production operations.
+            in Jombang. My experience includes IT support, customer service,
+            administrative support, catering, and production operations.
           </p>
 
           <p>
             I've implemented a point-of-sale system, configured devices and
-            applications, and trained employees. I've also handled customer
+            applications, and trained employees. I've also resolved customer
             and transaction issues, monitored website stability and security,
             and supported product preparation and packaging.
           </p>
@@ -67,7 +67,7 @@ function About() {
 
               <div>
                 <h3 className="font-sans text-xl font-medium tracking-tight">
-                  SMA Negeri 2 Pasuruan City
+                  SMA Negeri 2 Pasuruan
                 </h3>
               </div>
             </div>
@@ -81,7 +81,7 @@ function About() {
 
               <div>
                 <h3 className="font-sans text-xl font-medium tracking-tight">
-                  SMP Negeri 4 Pasuruan City
+                  SMP Negeri 4 Pasuruan
                 </h3>
               </div>
             </div>

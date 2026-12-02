@@ -7,17 +7,17 @@ const projects = [
         category: "FINANCE & OPERATIONS",
         title: "Finance & Operations Management System",
         description:
-            "A role-based platform for managing organizational finances and operations. It brings budgeting, transactions, accounting journals, project requests, payables and receivables, payroll, loans, and income reporting into one workflow for administrators and staff.",
+            "A role-based system for managing an organization's finances and operations. It brings budgeting, transactions, journal entries, project requests, accounts payable and receivable, payroll, loans, and income reporting into a single workflow for administrators and staff.",
         year: "2025",
         tags: ["Laravel 12", "PHP", "MySQL", "Excel Export"],
         images: [
             {
                 src: "/projects/finance/login.jpeg",
-                alt: "Finance App login page",
+                alt: "Finance App sign-in page",
             },
             {
                 src: "/projects/finance/admin-dashboard.jpeg",
-                alt: "Finance App admin dashboard",
+                alt: "Finance App administrator dashboard",
             },
         ],
         background: "/projects/finance/admin-dashboard.jpeg",
@@ -30,21 +30,21 @@ const projects = [
         category: "HR MANAGEMENT SYSTEM",
         title: "Human Resource Management System",
         description:
-            "A role-based HR platform for managing employee records, departments, and roles alongside attendance, payroll, leave requests, and staff tasks. HR can review workforce activity and approve or reject leave requests from one central workspace.",
+            "A role-based HR system for managing employee records, departments, and roles, as well as attendance, payroll, leave requests, and staff tasks. HR staff can monitor team activity and approve or reject leave requests from a central workspace.",
         year: "2025",
         tags: ["Laravel 12", "PHP", "Blade", "Tailwind CSS", "Alpine.js"],
         images: [
             {
                 src: "/projects/hr/login.jpeg",
-                alt: "Human ResourceApp sign-in page",
+                alt: "Human Resources App sign-in page",
             },
             {
                 src: "/projects/hr/dashboard.jpeg",
-                alt: "Human ResourceApp dashboard in dark mode",
+                alt: "Human Resources App dashboard in dark mode",
             },
             {
                 src: "/projects/hr/tasks.jpeg",
-                alt: "Human ResourceApp task board",
+                alt: "Human Resources App task board",
             },
         ],
         background: "/projects/hr/dashboard.jpeg",
@@ -54,10 +54,10 @@ const projects = [
     {
         number: "03",
         filter: "Booking",
-        category: "FASHION RENTAL & MAKEUP BOOKING PLATFORM",
+        category: "COSTUME RENTAL & MAKEUP BOOKING PLATFORM",
         title: "Quin Salon Rental & Booking System",
         description:
-            "A web-based rental and makeup service platform for Quin Salon, covering traditional and carnival outfits, accessories, and makeup appointments. Customers can browse the catalog, build a cart, and check out, while admins manage categories, items, bundles, orders, bookings, payments, and reports. Makeup appointments include scheduling by date, time, location, and party size, with digital payments through Midtrans.",
+            "Quin Salon is a web platform for renting traditional and carnival outfits and accessories, as well as booking makeup services. Customers can browse the catalog, add items to a cart, and check out. Administrators manage categories, items, bundles, orders, bookings, payments, and reports. Customers can book makeup services by selecting a date, time, location, and number of people, then pay through Midtrans.",
         year: "2026",
         tags: ["Laravel", "MySQL", "JavaScript", "Vite", "Midtrans"],
         images: [
@@ -314,7 +314,7 @@ function Projects() {
 
                                                     <div className="absolute inset-0 flex items-end justify-center bg-black/0 pb-5 text-white opacity-0 transition duration-300 group-hover:bg-black/25 group-hover:opacity-100">
                                                         <span className="rounded-full bg-black/70 px-3 py-1.5 text-[10px] tracking-wide backdrop-blur-sm">
-                                                            View fullscreen ↗
+                                                            View full-size image ↗
                                                         </span>
                                                     </div>
                                                 </button>
@@ -337,7 +337,7 @@ function Projects() {
 
                                                     <div className="absolute inset-0 flex items-end justify-center bg-black/0 pb-5 text-white opacity-0 transition duration-300 group-hover:bg-black/25 group-hover:opacity-100">
                                                         <span className="rounded-full bg-black/70 px-3 py-1.5 text-[10px] tracking-wide backdrop-blur-sm">
-                                                            View fullscreen ↗
+                                                            View full-size image ↗
                                                         </span>
                                                     </div>
                                                 </button>
@@ -394,7 +394,7 @@ function Projects() {
 
                                                         <div className="absolute inset-0 flex items-end justify-center bg-black/0 pb-5 text-white opacity-0 transition duration-300 group-hover:bg-black/20 group-hover:opacity-100">
                                                             <span className="rounded-full bg-black/70 px-3 py-1.5 text-[10px] tracking-wide backdrop-blur-sm">
-                                                                View fullscreen ↗
+                                                                View full-size image ↗
                                                             </span>
                                                         </div>
                                                     </button>
@@ -425,7 +425,7 @@ function Projects() {
 
                                         <div className="absolute left-7 top-6 z-10 hidden items-center gap-2 rounded-full border border-emerald-100/25 bg-slate-950/50 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-emerald-50 shadow-sm backdrop-blur-md md:inline-flex">
                                             <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
-                                            Quin Salon · Rental &amp; beauty
+                                            Quin Salon · Rentals &amp; Makeup Services
                                         </div>
                                         <div className="absolute left-5 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-emerald-100/25 bg-slate-950/65 px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-emerald-50 shadow-sm backdrop-blur-md md:hidden">
                                             <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
@@ -455,7 +455,7 @@ function Projects() {
 
                                                         <div className="absolute inset-0 flex items-end justify-center bg-black/0 pb-5 text-white opacity-0 transition duration-300 group-hover:bg-black/20 group-hover:opacity-100">
                                                             <span className="rounded-full bg-black/70 px-3 py-1.5 text-[10px] tracking-wide backdrop-blur-sm">
-                                                                View fullscreen
+                                                                View full-size image
                                                             </span>
                                                         </div>
                                                     </button>
@@ -483,7 +483,7 @@ function Projects() {
                                         <div className="absolute inset-0 bg-white/50" />
                                         <div className="absolute left-7 top-6 z-10 hidden items-center gap-2 rounded-full border border-white/70 bg-white/75 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-800 shadow-sm backdrop-blur-md md:inline-flex">
                                             <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
-                                            Quin Salon · Rental &amp; booking
+                                            Quin Salon · Rentals &amp; Bookings
                                         </div>
 
                                         <div className="absolute left-5 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/85 px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-slate-800 shadow-sm backdrop-blur-md md:hidden">
@@ -513,7 +513,7 @@ function Projects() {
 
                                                     <div className="absolute inset-0 flex items-end justify-center bg-black/0 pb-5 text-white opacity-0 transition duration-300 group-hover:bg-black/20 group-hover:opacity-100">
                                                         <span className="rounded-full bg-black/70 px-3 py-1.5 text-[10px] tracking-wide backdrop-blur-sm">
-                                                            View fullscreen ↗
+                                                            View full-size image ↗
                                                         </span>
                                                     </div>
                                                 </button>
@@ -536,7 +536,7 @@ function Projects() {
 
                                                     <div className="absolute inset-0 flex items-end justify-center bg-black/0 pb-5 text-white opacity-0 transition duration-300 group-hover:bg-black/20 group-hover:opacity-100">
                                                         <span className="rounded-full bg-black/70 px-3 py-1.5 text-[10px] tracking-wide backdrop-blur-sm">
-                                                            View fullscreen ↗
+                                                            View full-size image ↗
                                                         </span>
                                                     </div>
                                                 </button>
@@ -623,7 +623,7 @@ function Projects() {
                         type="button"
                         onClick={() => setSelectedImage(null)}
                         className="project-modal-close absolute right-6 top-6 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-2xl font-light text-white transition hover:rotate-90 hover:bg-white/20"
-                        aria-label="Close fullscreen"
+                        aria-label="Close image viewer"
                     >
                         ×
                     </button>

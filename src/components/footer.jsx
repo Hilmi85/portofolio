@@ -1,7 +1,7 @@
 function Footer() {
   return (
     <footer className="scroll-reveal flex flex-col justify-between gap-5 py-8 text-xs text-neutral-500 md:flex-row">
-      <span></span>
+      <span>Designed and developed by Ilham Hilmi Hilmawan.</span>
 
       <div className="flex gap-6">
         <a
