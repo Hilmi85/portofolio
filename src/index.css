@@ -249,3 +249,11 @@ body {
   background: #f7f7f5;
   color: #171717;
 }
+
+@media (max-width: 767px) {
+  .project-quin-motif {
+    opacity: 0.38 !important;
+    background-size: 300px 300px !important;
+    background-position: center top !important;
+  }
+}

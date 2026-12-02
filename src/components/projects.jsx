@@ -412,23 +412,23 @@ function Projects() {
                                     <div className="relative min-h-[420px] overflow-hidden rounded-2xl border border-emerald-950 bg-[#082e2a] md:min-h-[560px]">
                                         <div
                                             aria-hidden="true"
-                                            className="pointer-events-none absolute inset-0 opacity-45"
+                                            className="project-quin-motif pointer-events-none absolute inset-0 opacity-[0.3]"
                                             style={{
                                                 backgroundImage:
-                                                    "radial-gradient(circle, rgba(167, 243, 208, 0.42) 1px, transparent 1.5px), repeating-linear-gradient(135deg, rgba(45, 212, 191, 0.13) 0px, rgba(45, 212, 191, 0.13) 1px, transparent 1px, transparent 24px)",
-                                                backgroundSize: "26px 26px, 100% 100%",
+                                                    'url("/projects/quin-salon/motif-pattern.svg")',
+                                                backgroundSize: "420px 420px",
                                             }}
                                         />
-                                        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-40 h-[32rem] w-[32rem] rounded-full border border-emerald-100/20" />
-                                        <div aria-hidden="true" className="pointer-events-none absolute -right-4 -top-20 h-[23rem] w-[23rem] rounded-full border border-teal-100/20" />
-                                        <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 -left-20 h-[28rem] w-[28rem] rounded-full bg-emerald-400/20 blur-3xl" />
+                                        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-40 h-[32rem] w-[32rem] rounded-full border border-emerald-100/10" />
+                                        <div aria-hidden="true" className="pointer-events-none absolute -right-4 -top-20 h-[23rem] w-[23rem] rounded-full border border-[#D5BD91]/15" />
+                                        <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 -left-20 h-[28rem] w-[28rem] rounded-full bg-emerald-400/8 blur-3xl" />
 
-                                        <div className="absolute left-7 top-6 z-10 hidden items-center gap-2 rounded-full border border-emerald-100/25 bg-slate-950/50 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-emerald-50 shadow-sm backdrop-blur-md md:inline-flex">
-                                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
+                                        <div className="absolute left-7 top-6 z-10 hidden items-center gap-2 rounded-full border border-[#D5BD91]/30 bg-slate-950/50 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#F5EBDD] shadow-sm backdrop-blur-md md:inline-flex">
+                                            <span className="h-1.5 w-1.5 rounded-full bg-[#D5BD91]" />
                                             Quin Salon · Rentals &amp; Makeup Services
                                         </div>
-                                        <div className="absolute left-5 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-emerald-100/25 bg-slate-950/65 px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-emerald-50 shadow-sm backdrop-blur-md md:hidden">
-                                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
+                                        <div className="absolute left-5 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-[#D5BD91]/30 bg-slate-950/65 px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#F5EBDD] shadow-sm backdrop-blur-md md:hidden">
+                                            <span className="h-1.5 w-1.5 rounded-full bg-[#D5BD91]" />
                                             Swipe to explore · 3 screens
                                         </div>
 

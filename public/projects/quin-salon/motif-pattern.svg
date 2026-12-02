@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" fill="none">
+  <defs>
+    <pattern id="parang" width="92" height="92" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+      <path d="M-24 46C-2 18 17 18 39 46s41 28 63 0 41-28 63 0" stroke="#D5BD91" stroke-opacity=".16" stroke-width=".8"/>
+      <path d="M-24 54C-2 26 17 26 39 54s41 28 63 0 41-28 63 0" stroke="#D5BD91" stroke-opacity=".1" stroke-width=".65"/>
+    </pattern>
+    <g id="kawung" stroke="#D5BD91" stroke-opacity=".42" stroke-width="1">
+      <ellipse cy="-10" ry="10" rx="5.5"/>
+      <ellipse cy="10" ry="10" rx="5.5"/>
+      <ellipse cx="-10" rx="10" ry="5.5"/>
+      <ellipse cx="10" rx="10" ry="5.5"/>
+      <circle r="2.2" fill="#D5BD91" fill-opacity=".42" stroke="none"/>
+    </g>
+  </defs>
+
+  <rect width="420" height="420" fill="url(#parang)"/>
+
+  <g id="gunungan" transform="translate(318 48)" stroke="#D5BD91" stroke-opacity=".42" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M34 0C24 20 8 34 7 55 6 78 20 96 34 106 48 96 62 78 61 55 60 34 44 20 34 0Z"/>
+    <path d="M34 15V92M24 55c-5-10-9-15-14-19m34 19c5-10 9-15 14-19M20 76c5-7 9-11 14-14 5 3 9 7 14 14M24 87h20"/>
+    <circle cx="34" cy="49" r="3"/>
+  </g>
+
+  <g transform="translate(78 92)"><use href="#kawung"/></g>
+  <g transform="translate(260 285) scale(1.35)"><use href="#kawung"/></g>
+  <g transform="translate(115 315)" stroke="#D5BD91" stroke-opacity=".38" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-42 44c25-9 33-24 44-42 9-15 24-23 42-27"/>
+    <path d="M-15 30c-1-12-7-18-17-21 1 11 7 18 17 21Zm15-27C-1-9-7-15-18-17-16-6-10 1 0 3Zm17-17c2-12-2-20-11-26-4 11 0 20 11 26Zm-3 29c9-9 19-11 29-8-7 10-16 13-29 8Z"/>
+    <circle cx="3" cy="1" r="3"/>
+  </g>
+</svg>
