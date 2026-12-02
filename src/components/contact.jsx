@@ -19,15 +19,27 @@ function Contact() {
           href="mailto:ilhamhilmihilmawan85@gmail.com"
           className="contact-link group inline-flex items-center border-b border-neutral-900 pb-2 text-base transition-colors hover:text-neutral-500"
         >
-          ilhamhilmihilmawan85@gmail.com
+          Email
           <span className="ml-2">↗</span>
         </a>
 
         <a
-          href="tel:0895366247588"
+          href="https://www.instagram.com/ilhamhilmih/"
+          target="_blank"
+          rel="noreferrer noopener"
           className="contact-link group inline-flex items-center border-b border-neutral-900 pb-2 text-base transition-colors hover:text-neutral-500"
         >
-          0895 3662 47588
+          Instagram
+          <span className="ml-2">↗</span>
+        </a>
+
+        <a
+          href="https://wa.me/62895366247588"
+          target="_blank"
+          rel="noreferrer noopener"
+          className="contact-link group inline-flex items-center border-b border-neutral-900 pb-2 text-base transition-colors hover:text-neutral-500"
+        >
+          WhatsApp
           <span className="ml-2">↗</span>
         </a>
       </div>
