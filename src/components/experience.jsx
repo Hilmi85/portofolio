@@ -2,35 +2,35 @@ const experiences = [
     {
         role: "Packing and Service Staff",
         company: "PT Energy Station Indonesia — Pasuruan, Indonesia",
-        period: "Jun 2020 — Jun 2021",
+        period: "June 2020 — June 2021",
         description:
             "Prepared orders and supported catering services for corporate events, weddings, meetings, and graduation ceremonies as part of the packing and service team.",
     },
     {
         role: "Technical Support (Project-Based)",
         company: "Dili, Timor-Leste",
-        period: "Feb 2024 — Mar 2024",
+        period: "February 2024 — March 2024",
         description:
             "Implemented a point-of-sale (POS) system during a one-week assignment in Dili. Configured the devices and applications, then trained employees to use the system.",
     },
     {
         role: "Administrator",
         company: "YezzTopUp Game — Jombang, Indonesia",
-        period: "Mar 2025 — Apr 2025",
+        period: "March 2025 — April 2025",
         description:
             "Resolved customer service and transaction issues, monitored website stability and security, and worked with developers to maintain service quality and smooth operations.",
     },
     {
         role: "Web Developer Intern",
         company: "PT Vipayment Digital Solution",
-        period: "May 11 – June 11, 2025",
+        period: "May 2025 — June 2025",
         description:
             "Developed a finance management website as an internship assignment, turning day-to-day financial operations into clear, organized digital workflows. Built features for budgeting, transactions, accounting records, and reporting for administrators and staff. Strengthened my full-stack development and problem-solving skills while creating software for practical business needs.",
     },
     {
         role: "Production Staff",
         company: "CV Sumber Wangi Kimia — Jombang, Indonesia",
-        period: "May 2026 — Nov 2026",
+        period: "May 2026 — November 2026",
         description:
             "Produced and packaged liquid products such as laundry detergent, dishwashing liquid, and car wash soap. The role also involved packaging other chemicals and supporting daily production operations.",
     },
@@ -57,8 +57,8 @@ function Experience() {
                     </div>
 
                     <p className="max-w-md text-sm leading-6 text-neutral-500 md:text-right">
-                        Experience across IT support, customer service, catering,
-                        and production operations.
+                        Experience across web development, IT support, customer
+                        service, catering, and production operations.
                     </p>
                 </div>
 

@@ -14,7 +14,7 @@ function About() {
         <h2 className="max-w-3xl font-sans text-[clamp(2.5rem,5vw,3.875rem)] font-medium leading-[1.05] tracking-[-0.05em]">
           An Informatics Engineering graduate with experience in{" "}
           <span className="text-neutral-400">
-            IT support, customer service, and production operations.
+            web development, IT support, customer service, and production operations.
           </span>
         </h2>
 
@@ -22,7 +22,9 @@ function About() {
           <p>
             I'm an Informatics Engineering graduate from Darul Ulum University
             in Jombang. My experience includes IT support, customer service,
-            administrative support, catering, and production operations.
+            administrative support, catering, and production operations. I also
+            completed a web development internship at PT Vipayment Digital
+            Solution, where I developed a finance management website.
           </p>
 
           <p>

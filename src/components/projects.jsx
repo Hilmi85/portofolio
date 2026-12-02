@@ -7,7 +7,7 @@ const projects = [
         category: "FINANCE & OPERATIONS",
         title: "Finance & Operations Management System",
         description:
-            "A role-based system for managing an organization's finances and operations. It brings budgeting, transactions, journal entries, project requests, accounts payable and receivable, payroll, loans, and income reporting into a single workflow for administrators and staff.",
+            "Developed during my internship at PT Vipayment Digital Solution, this role-based system manages an organization's finances and operations. It brings budgeting, transactions, journal entries, project requests, accounts payable and receivable, payroll, loans, and income reporting into a single workflow for administrators and staff.",
         year: "2025",
         tags: ["Laravel 12", "PHP", "MySQL", "Excel Export"],
         images: [

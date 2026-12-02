@@ -19,9 +19,10 @@ function Hero() {
                         Hi, I'm{" "}
                         <strong className="text-neutral-900">Ilham Hilmi Hilmawan</strong>,
                         an Informatics Engineering graduate from Darul Ulum University in
-                        Jombang. My experience includes IT support, customer service, and
-                        production operations. I work well independently and as part of a
-                        team, and I approach challenges with a positive attitude.
+                        Jombang. My experience includes web development, IT support,
+                        customer service, and production operations. I work well
+                        independently and as part of a team, and I approach challenges
+                        with a positive attitude.
                     </p>
 
                     <a
