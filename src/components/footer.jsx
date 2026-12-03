@@ -1,6 +1,6 @@
 function Footer() {
   return (
-    <footer className="scroll-reveal flex flex-col justify-between gap-5 py-8 text-xs text-neutral-500 md:flex-row">
+    <footer className="scroll-reveal flex flex-col-reverse justify-between gap-5 py-8 text-xs text-neutral-500 md:flex-row">
       <span>Designed and developed by Ilham Hilmi Hilmawan.</span>
 
       <div className="flex items-center gap-2">
