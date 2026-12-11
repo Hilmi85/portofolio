@@ -256,4 +256,10 @@ body {
     background-size: 300px 300px !important;
     background-position: center top !important;
   }
+
+  .project-desa-motif {
+    opacity: 0.42 !important;
+    background-size: 300px 300px !important;
+    background-position: center top !important;
+  }
 }

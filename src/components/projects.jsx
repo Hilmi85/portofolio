@@ -75,6 +75,34 @@ const projects = [
             },
         ],
     },
+
+    {
+        number: "04",
+        filter: "Village",
+        category: "VILLAGE INFORMATION SYSTEM",
+        title: "Village Information System — Desa Pandanwangi",
+        description:
+            "A complete digital home for Desa Pandanwangi — a warm, welcoming village portal paired with a full-featured editorial panel. Citizens can follow the latest news, announcements, agendas, galleries, public documents, and village potential, while the village team curates every page, category, and incoming message from one calm, well-organized dashboard. It turns everyday village information into an open, modern, and genuinely approachable experience.",
+        year: "2026",
+        tags: ["Laravel", "PHP", "MySQL", "Tailwind CSS", "Blade"],
+        highlights: [
+            "Public portal for village profile, news, agenda, and galleries",
+            "Transparent publishing for documents and village potential",
+            "Editorial panel for pages, categories, albums, and media",
+            "Citizen message inbox with site-wide search",
+        ],
+        images: [
+            {
+                src: "/projects/sistem-informasi-desa/dashboard.jpeg",
+                alt: "Desa Pandanwangi public homepage with village news, agenda, and services",
+            },
+            {
+                src: "/projects/sistem-informasi-desa/admin.jpeg",
+                alt: "Desa Pandanwangi admin panel dashboard with content summaries",
+            },
+        ],
+        background: "/projects/sistem-informasi-desa/dashboard.jpeg",
+    },
 ];
 
 const projectFilters = [
@@ -82,6 +110,7 @@ const projectFilters = [
     { label: "Finance", value: "Finance" },
     { label: "HR", value: "HR" },
     { label: "Booking", value: "Booking" },
+    { label: "Village", value: "Village" },
 ];
 
 function Projects() {
@@ -464,6 +493,76 @@ function Projects() {
                                         </div>
                                     </div>
 
+                                ) : project.number === "04" ? (
+
+                                    /* =================================================
+                                       PROJECT 04 — DESA PANDANWANGI (VILLAGE PORTAL)
+                                    ================================================== */
+
+                                    <div className="relative min-h-[420px] overflow-hidden rounded-2xl border border-[#14532d]/20 bg-[#f6f1e4] shadow-[0_25px_60px_rgba(20,83,45,0.08)] md:min-h-[560px]">
+                                        <div
+                                            aria-hidden="true"
+                                            className="project-desa-motif pointer-events-none absolute inset-0 opacity-[0.55]"
+                                            style={{
+                                                backgroundImage:
+                                                    'url("/projects/sistem-informasi-desa/motif-pattern.svg")',
+                                                backgroundSize: "420px 420px",
+                                            }}
+                                        />
+                                        <div aria-hidden="true" className="pointer-events-none absolute -right-28 -top-36 h-[30rem] w-[30rem] rounded-full border border-[#14532d]/10" />
+                                        <div aria-hidden="true" className="pointer-events-none absolute -right-6 -top-16 h-[20rem] w-[20rem] rounded-full border border-[#b45309]/15" />
+                                        <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-24 h-[26rem] w-[26rem] rounded-full bg-[#d9c49a]/45 blur-3xl" />
+
+                                        <div className="pointer-events-none absolute left-6 top-1/2 hidden -translate-y-1/2 text-[8rem] font-black uppercase tracking-tighter text-[#14532d]/[0.06] md:block xl:text-[11rem]">
+                                            04
+                                        </div>
+
+                                        <div className="absolute left-7 top-6 z-10 hidden items-center gap-2 rounded-full border border-[#14532d]/20 bg-white/80 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#14532d] shadow-sm backdrop-blur-md md:inline-flex">
+                                            <span className="h-1.5 w-1.5 rounded-full bg-[#b45309]" />
+                                            Desa Pandanwangi · Portal &amp; Panel Admin
+                                        </div>
+                                        <div className="absolute left-5 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-[#14532d]/20 bg-white/90 px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#14532d] shadow-sm backdrop-blur-md md:hidden">
+                                            <span className="h-1.5 w-1.5 rounded-full bg-[#b45309]" />
+                                            Swipe to explore · 2 screens
+                                        </div>
+
+                                        <div className="project-gallery-scroll relative flex min-h-[420px] snap-x snap-mandatory items-center gap-4 overflow-x-auto overscroll-x-contain px-5 pb-8 pt-14 touch-pan-x scroll-smooth md:block md:min-h-[560px] md:overflow-visible md:px-0 md:py-0">
+                                            {project.images.map((image, index) => {
+                                                const placements = [
+                                                    "relative order-1 z-20 mx-0 w-[86%] max-w-[420px] shrink-0 snap-center -rotate-1 md:order-none md:absolute md:left-[6%] md:top-[19%] md:w-[72%] md:max-w-none md:snap-none md:-rotate-1",
+                                                    "relative order-2 z-30 mx-0 w-[86%] max-w-[420px] shrink-0 snap-center rotate-1 md:order-none md:absolute md:right-[5%] md:top-[8%] md:w-[38%] md:max-w-none md:snap-none md:rotate-2",
+                                                ];
+
+                                                return (
+                                                    <button
+                                                        key={image.src}
+                                                        type="button"
+                                                        onClick={() => setSelectedImage(image)}
+                                                        className={`group overflow-hidden rounded-xl border-[5px] border-white bg-white shadow-[0_28px_70px_rgba(20,83,45,0.28)] ring-1 ring-[#14532d]/10 transition duration-500 hover:z-40 hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_35px_90px_rgba(20,83,45,0.34)] ${placements[index]}`}
+                                                    >
+                                                        <img
+                                                            src={image.src}
+                                                            alt={image.alt}
+                                                            className="block h-auto w-full"
+                                                        />
+
+                                                        <div className="absolute inset-0 flex items-end justify-center bg-black/0 pb-5 text-white opacity-0 transition duration-300 group-hover:bg-black/20 group-hover:opacity-100">
+                                                            <span className="rounded-full bg-black/70 px-3 py-1.5 text-[10px] tracking-wide backdrop-blur-sm">
+                                                                View full-size image ↗
+                                                            </span>
+                                                        </div>
+                                                    </button>
+                                                );
+                                            })}
+                                        </div>
+
+                                        <div aria-hidden="true" className="pointer-events-none absolute bottom-6 right-7 hidden items-center gap-2 md:flex">
+                                            <span className="h-[3px] w-10 rounded-full bg-[#14532d]/25" />
+                                            <span className="h-[3px] w-6 rounded-full bg-[#b45309]/35" />
+                                            <span className="h-[3px] w-3 rounded-full bg-[#14532d]/20" />
+                                        </div>
+                                    </div>
+
                                 ) : (
 
                                     /* =================================================
@@ -562,6 +661,21 @@ function Projects() {
                                         <p className="mt-4 max-w-2xl text-sm leading-6 text-neutral-500 md:text-base">
                                             {project.description}
                                         </p>
+
+                                        {/* HIGHLIGHTS */}
+                                        {project.highlights ? (
+                                            <ul className="mt-6 grid max-w-2xl gap-2 sm:grid-cols-2">
+                                                {project.highlights.map((highlight) => (
+                                                    <li
+                                                        key={highlight}
+                                                        className="flex items-start gap-2.5 rounded-lg border border-emerald-900/10 bg-white/70 px-3.5 py-2.5 text-[12px] leading-5 text-neutral-600"
+                                                    >
+                                                        <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-700" />
+                                                        <span>{highlight}</span>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        ) : null}
 
                                         {/* TAGS */}
                                         <div className="mt-6 flex flex-wrap gap-2">

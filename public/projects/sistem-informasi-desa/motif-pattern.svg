@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" fill="none">
+  <defs>
+    <pattern id="anyaman" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 0h16v16H0zM16 16h16v16H16z" fill="#14532d" fill-opacity=".045"/>
+      <path d="M0 16 16 0m0 0 16 16M0 32l16-16 16 16" stroke="#14532d" stroke-opacity=".07" stroke-width=".8"/>
+    </pattern>
+
+    <g id="padi">
+      <path d="M6 46C10 32 18 20 34 8" stroke="#14532d" stroke-opacity=".2" stroke-width=".9" stroke-linecap="round"/>
+      <g stroke="#14532d" stroke-opacity=".24" stroke-width=".8">
+        <ellipse cx="16" cy="31" rx="2.2" ry="4.6" transform="rotate(-38 16 31)"/>
+        <ellipse cx="22" cy="24" rx="2.1" ry="4.4" transform="rotate(-36 22 24)"/>
+        <ellipse cx="28" cy="17" rx="2" ry="4.2" transform="rotate(-34 28 17)"/>
+        <ellipse cx="10" cy="37" rx="1.9" ry="4" transform="rotate(-44 10 37)"/>
+        <ellipse cx="12" cy="26" rx="1.8" ry="3.8" transform="rotate(-62 12 26)"/>
+        <ellipse cx="19" cy="19" rx="1.8" ry="3.8" transform="rotate(-62 19 19)"/>
+        <ellipse cx="25" cy="12" rx="1.7" ry="3.6" transform="rotate(-62 25 12)"/>
+      </g>
+    </g>
+  </defs>
+
+  <rect width="420" height="420" fill="url(#anyaman)"/>
+
+  <g stroke="#14532d" stroke-opacity=".08" stroke-width="1.1" fill="none">
+    <path d="M-20 120C70 80 150 160 250 120S390 60 450 110"/>
+    <path d="M-20 152C70 112 150 192 250 152S390 92 450 142"/>
+    <path d="M-20 184C70 144 150 224 250 184S390 124 450 174"/>
+  </g>
+
+  <use href="#padi" transform="translate(58 66)"/>
+  <use href="#padi" transform="translate(258 152) scale(1.1)"/>
+  <use href="#padi" transform="translate(96 292) rotate(-8)"/>
+  <use href="#padi" transform="translate(318 300) scale(.9) rotate(6)"/>
+
+  <circle cx="352" cy="76" r="46" stroke="#b45309" stroke-opacity=".1"/>
+  <circle cx="352" cy="76" r="30" fill="#b45309" fill-opacity=".035"/>
+</svg>
