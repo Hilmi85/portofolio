@@ -1,61 +1,61 @@
-# Portofolio
+<div align="center">
+  <img src="./public/images/ilham-hilmi.png" width="150" alt="Ilham Hilmi Hilmawan wearing a yellow blazer" />
 
-Project website portofolio ini dibuat menggunakan React, Vite, dan Tailwind CSS.
+  <h1>ILHAM HILMI HILMAWAN</h1>
+  <p><strong>BUILDING THINGS THAT MATTER</strong></p>
+  <p>Web development · IT support · customer service · production operations</p>
+  <p>⌖ Surabaya &amp; Surrounding Areas</p>
 
-## Catatan khusus: langkah menjalankan project
+  <p>
+    <a href="https://github.com/Hilmi85">GitHub</a> ·
+    <a href="mailto:ilhamhilmihilmawan85@gmail.com">Email</a> ·
+    <a href="https://www.instagram.com/ilhamhilmih/">Instagram</a> ·
+    <a href="https://wa.me/62895366247588">WhatsApp</a>
+  </p>
 
-### Persiapan
+  <p>
+    <img src="https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19" />
+    <img src="https://img.shields.io/badge/Vite-8-20232A?style=flat-square&logo=vite&logoColor=646CFF" alt="Vite 8" />
+    <img src="https://img.shields.io/badge/Tailwind_CSS-4-20232A?style=flat-square&logo=tailwindcss&logoColor=06B6D4" alt="Tailwind CSS 4" />
+    <img src="https://img.shields.io/badge/PHP-Laravel-20232A?style=flat-square&logo=laravel&logoColor=FF2D20" alt="PHP and Laravel" />
+    <img src="https://img.shields.io/badge/MySQL-Database-20232A?style=flat-square&logo=mysql&logoColor=4479A1" alt="MySQL" />
+  </p>
+</div>
 
-- Pasang Node.js versi `20.19` atau lebih baru dalam seri 20.x, atau versi `22.12` ke atas.
-- Buka Terminal, PowerShell, atau terminal di VS Code.
-- Pastikan terminal berada di folder project ini, yaitu `C:\laragon\www\portofolio`.
+---
 
-> Laragon hanya menjadi lokasi folder project. Untuk menjalankannya, gunakan Node.js dan npm; tidak perlu menyalakan Apache atau membuka `index.html` secara langsung.
+## About
 
-### Jalankan dalam mode pengembangan
+I am an Informatics Engineering graduate from Darul Ulum University in Jombang. My background spans web development, IT support, customer service, and production operations. I enjoy building practical, maintainable software with clear and thoughtful interfaces.
 
-1. Buka terminal di folder project. Jika terminal belum berada di folder tersebut, jalankan:
+## Selected Work
 
-   ```powershell
-   cd C:\laragon\www\portofolio
-   ```
+**Finance & Operations Management System**
 
-2. Pasang dependency project:
+A role-based workspace for budgeting, transactions, payroll, and operational reporting.
 
-   ```powershell
-   npm ci
-   ```
+**Human Resource Management System**
 
-3. Jalankan server pengembangan:
+An integrated HR workspace for employee records, attendance, payroll, leave requests, and team tasks.
 
-   ```powershell
-   npm run dev
-   ```
+**Quin Salon Rental & Booking System**
 
-4. Buka alamat yang ditampilkan di terminal, biasanya <http://localhost:5173>.
+A platform for renting outfits and accessories, booking makeup services, and completing payments through Midtrans.
 
-5. Untuk menghentikan server, kembali ke terminal lalu tekan `Ctrl+C`.
+**Village Information System — Desa Pandanwangi**
 
-Jalankan `npm ci` satu kali setelah mengambil atau menyalin project, lalu gunakan `npm run dev` setiap kali ingin mengerjakannya. Jika dependency berubah, jalankan ulang `npm ci`.
+A public village portal paired with an editorial panel for publishing news, agendas, galleries, documents, and village information.
 
-### Membuat dan melihat versi produksi
+**Aura — Social Media Application**
 
-Untuk membuat file siap deploy, jalankan:
+A responsive social application for sharing posts, managing profiles, and discovering community content.
 
-```powershell
-npm run build
-```
+## Toolbox
 
-Hasil build disimpan di folder `dist`. Untuk melihat hasil build secara lokal, jalankan:
+Laravel · PHP · JavaScript · React · Vite · Tailwind CSS · MySQL · Alpine.js · Blade
 
-```powershell
-npm run preview
-```
+---
 
-Lalu buka alamat yang muncul di terminal (biasanya <http://localhost:4173>). Perintah preview ini untuk pengecekan lokal; proses deploy bergantung pada layanan hosting yang digunakan.
-
-## Perintah yang tersedia
-
-| Perintah      | Kegunaan                                                 |
-| ------------- | -------------------------------------------------------- |
-| `npm run dev` | Menjalankan project; buka alamat yang tampil di terminal |
+<div align="center">
+  <sub>Designed and developed by Ilham Hilmi Hilmawan.</sub>
+</div>
