@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Navbar from "./components/navbar";
 import Hero from "./components/hero";
 import About from "./components/about";
@@ -8,8 +8,86 @@ import Skills from "./components/skills";
 import Contact from "./components/contact";
 import Footer from "./components/footer";
 
+function CursorSpotlight() {
+    const spotlightRef = useRef(null);
+
+    useEffect(() => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        const isMotionSuppressedSurface = (target) =>
+            target instanceof Element &&
+            Boolean(target.closest(".project-image-tilt, .project-modal-image, [data-project-visual], .skills-tile"));
+
+        let frameId = 0;
+        let pointerX = 0;
+        let pointerY = 0;
+
+        const hideSpotlight = () => {
+            if (frameId) {
+                window.cancelAnimationFrame(frameId);
+                frameId = 0;
+            }
+
+            if (spotlightRef.current) {
+                spotlightRef.current.dataset.active = "false";
+            }
+        };
+
+        const scheduleSpotlight = (x, y) => {
+            pointerX = x;
+            pointerY = y;
+            if (frameId) return;
+
+            frameId = window.requestAnimationFrame(() => {
+                frameId = 0;
+                const spotlight = spotlightRef.current;
+                if (!spotlight) return;
+
+                spotlight.style.setProperty(
+                    "transform",
+                    `translate3d(${pointerX}px, ${pointerY}px, 0)`
+                );
+                spotlight.dataset.active = "true";
+            });
+        };
+
+        const updateSpotlight = (event) => {
+            if (event.pointerType === "touch") return;
+            if (isMotionSuppressedSurface(event.target)) {
+                hideSpotlight();
+                return;
+            }
+            scheduleSpotlight(event.clientX, event.clientY);
+        };
+
+        const handlePointerOut = (event) => {
+            if (event.pointerType !== "touch" && !event.relatedTarget) hideSpotlight();
+        };
+
+        window.addEventListener("pointermove", updateSpotlight, { passive: true });
+        window.addEventListener("pointerout", handlePointerOut);
+        window.addEventListener("blur", hideSpotlight);
+
+        return () => {
+            window.removeEventListener("pointermove", updateSpotlight);
+            window.removeEventListener("pointerout", handlePointerOut);
+            window.removeEventListener("blur", hideSpotlight);
+            if (frameId) window.cancelAnimationFrame(frameId);
+        };
+    }, []);
+
+    return (
+        <div
+            ref={spotlightRef}
+            aria-hidden="true"
+            data-active="false"
+            className="site-cursor-spotlight"
+        />
+    );
+}
+
 function ScrollProgress() {
-    const [progress, setProgress] = useState(0);
+    const progressRef = useRef(null);
 
     useEffect(() => {
         let frameId = 0;
@@ -21,11 +99,14 @@ function ScrollProgress() {
                 frameId = 0;
                 const scrollableHeight =
                     document.documentElement.scrollHeight - window.innerHeight;
-                const nextProgress = scrollableHeight > 0
+                const progress = scrollableHeight > 0
                     ? window.scrollY / scrollableHeight
                     : 0;
 
-                setProgress(Math.min(1, Math.max(0, nextProgress)));
+                progressRef.current?.style.setProperty(
+                    "transform",
+                    `scaleX(${Math.min(1, Math.max(0, progress))})`
+                );
             });
         };
 
@@ -48,22 +129,41 @@ function ScrollProgress() {
     return (
         <div
             aria-hidden="true"
-            className="pointer-events-none fixed inset-x-0 top-0 z-[100] h-[3px] bg-neutral-200/70"
+            className="scroll-progress-track pointer-events-none fixed inset-x-0 top-0 z-[100] h-[3px]"
         >
             <div
-                className="scroll-progress-fill h-full origin-left bg-neutral-900"
-                style={{ transform: `scaleX(${progress})` }}
+                ref={progressRef}
+                className="scroll-progress-fill h-full origin-left"
             />
         </div>
     );
 }
 
 function App() {
+    const [theme, setTheme] = useState(
+        () => document.documentElement.dataset.theme || "light"
+    );
+
+    useEffect(() => {
+        document.documentElement.dataset.theme = theme;
+        try {
+            window.localStorage.setItem("portfolio-theme", theme);
+        } catch {
+            // The selected theme still applies for the current session.
+        }
+    }, [theme]);
+
     return (
         <>
+            <CursorSpotlight />
             <ScrollProgress />
             <div className="mx-auto w-[calc(100%-32px)] max-w-[1200px] md:w-[calc(100%-48px)]">
-                <Navbar />
+                <Navbar
+                    theme={theme}
+                    onToggleTheme={() =>
+                        setTheme((currentTheme) => currentTheme === "dark" ? "light" : "dark")
+                    }
+                />
 
                 <main>
                     <Hero />

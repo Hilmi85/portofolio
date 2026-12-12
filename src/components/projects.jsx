@@ -10,6 +10,7 @@ const projects = [
             "Developed during my internship at PT Vipayment Digital Solution, this role-based system manages an organization's finances and operations. It brings budgeting, transactions, journal entries, project requests, accounts payable and receivable, payroll, loans, and income reporting into a single workflow for administrators and staff.",
         year: "2025",
         tags: ["Laravel 12", "PHP", "MySQL", "Excel Export"],
+        showGithub: false,
         images: [
             {
                 src: "/projects/finance/login.jpeg",
@@ -33,6 +34,7 @@ const projects = [
             "A role-based HR system for managing employee records, departments, and roles, as well as attendance, payroll, leave requests, and staff tasks. HR staff can monitor team activity and approve or reject leave requests from a central workspace.",
         year: "2025",
         tags: ["Laravel 12", "PHP", "Blade", "Tailwind CSS", "Alpine.js"],
+        showGithub: false,
         images: [
             {
                 src: "/projects/hr/login.jpeg",
@@ -85,12 +87,6 @@ const projects = [
             "A complete digital home for Desa Pandanwangi — a warm, welcoming village portal paired with a full-featured editorial panel. Citizens can follow the latest news, announcements, agendas, galleries, public documents, and village potential, while the village team curates every page, category, and incoming message from one calm, well-organized dashboard. It turns everyday village information into an open, modern, and genuinely approachable experience.",
         year: "2026",
         tags: ["Laravel", "PHP", "MySQL", "Tailwind CSS", "Blade"],
-        highlights: [
-            "Public portal for village profile, news, agenda, and galleries",
-            "Transparent publishing for documents and village potential",
-            "Editorial panel for pages, categories, albums, and media",
-            "Citizen message inbox with site-wide search",
-        ],
         images: [
             {
                 src: "/projects/sistem-informasi-desa/dashboard.jpeg",
@@ -103,6 +99,31 @@ const projects = [
         ],
         background: "/projects/sistem-informasi-desa/dashboard.jpeg",
     },
+
+    {
+        number: "05",
+        filter: "Aura",
+        category: "SOCIAL MEDIA APPLICATION",
+        title: "Aura — Social Media Application",
+        description:
+            "Aura is a responsive social media application built with Laravel Blade and a REST API. Users can share posts, interact with the community, manage their profiles, and discover content on desktop or mobile.",
+        year: "2026",
+        tags: ["Laravel Blade", "JWT Auth", "JavaScript", "Tailwind CSS", "Vite", "MySQL"],
+        images: [
+            {
+                src: "/projects/aura/login-light.webp",
+                alt: "Aura sign-in screen in light mode",
+            },
+            {
+                src: "/projects/aura/feed-dark.webp",
+                alt: "Aura social feed in dark mode",
+            },
+            {
+                src: "/projects/aura/login-dark.webp",
+                alt: "Aura sign-in screen in dark mode",
+            },
+        ],
+    },
 ];
 
 const projectFilters = [
@@ -111,19 +132,43 @@ const projectFilters = [
     { label: "HR", value: "HR" },
     { label: "Booking", value: "Booking" },
     { label: "Village", value: "Village" },
+    { label: "Aura", value: "Aura" },
 ];
 
 function Projects() {
     const [selectedImage, setSelectedImage] = useState(null);
+    const [isModalClosing, setIsModalClosing] = useState(false);
     const [activeFilter, setActiveFilter] = useState("All");
     const visibleProjects = activeFilter === "All"
         ? projects
         : projects.filter((project) => project.filter === activeFilter);
 
+    const openImage = (image) => {
+        setIsModalClosing(false);
+        setSelectedImage(image);
+    };
+
+    const closeImage = () => {
+        if (!selectedImage) return;
+        setIsModalClosing(true);
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            window.setTimeout(() => {
+                setSelectedImage(null);
+                setIsModalClosing(false);
+            }, 0);
+        }
+    };
+
     useEffect(() => {
         const handleKeyDown = (event) => {
             if (event.key === "Escape") {
-                setSelectedImage(null);
+                if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                    setSelectedImage(null);
+                    setIsModalClosing(false);
+                } else {
+                    setIsModalClosing(true);
+                }
             }
         };
 
@@ -146,7 +191,7 @@ function Projects() {
     }, [selectedImage]);
 
     useEffect(() => {
-        const revealItems = document.querySelectorAll(".scroll-reveal");
+        const revealItems = document.querySelectorAll(".scroll-reveal, .text-reveal");
 
         if (!("IntersectionObserver" in window)) {
             revealItems.forEach((item) => item.classList.add("is-visible"));
@@ -198,7 +243,7 @@ function Projects() {
                     </div>
 
                     <div
-                        className="scroll-reveal mb-10 flex flex-wrap gap-2"
+                        className="project-filter-list scroll-reveal mb-10 flex flex-wrap gap-2"
                         role="group"
                         aria-label="Filter projects by type"
                     >
@@ -216,7 +261,7 @@ function Projects() {
                                     type="button"
                                     aria-pressed={isActive}
                                     onClick={() => setActiveFilter(filter.value)}
-                                    className={`inline-flex items-center gap-3 rounded-full border px-4 py-2.5 text-xs transition duration-300 hover:-translate-y-0.5 ${
+                                    className={`project-filter-button inline-flex items-center gap-3 rounded-full border px-4 py-2.5 text-xs transition duration-300 hover:-translate-y-0.5 ${
                                         isActive
                                             ? "border-neutral-900 bg-neutral-900 text-white shadow-lg shadow-neutral-900/10"
                                             : "border-neutral-300 bg-white/70 text-neutral-600 hover:border-neutral-500 hover:bg-white"
@@ -244,13 +289,13 @@ function Projects() {
                     {/* PROJECT LIST */}
                     <div
                         key={activeFilter}
-                        className="project-filter-results space-y-24 md:space-y-32"
+                        className="space-y-24 md:space-y-32"
                     >
                         {visibleProjects.map((project, index) => (
                             <article
                                 key={project.number}
                                 className="scroll-reveal"
-                                style={{ transitionDelay: `${index * 160}ms` }}
+                                style={{ "--reveal-delay": `${index * 90}ms` }}
                             >
 
                                 {/* PROJECT META */}
@@ -280,7 +325,7 @@ function Projects() {
                                        PROJECT 01 — FINANCE DASHBOARD
                                     ================================================== */
 
-                                    <div className="relative min-h-[420px] overflow-hidden rounded-xl border border-emerald-900 bg-[#071a20] md:min-h-[560px]">
+                                    <div data-project-visual="true" className="relative min-h-[420px] overflow-hidden rounded-xl border border-emerald-900 bg-[#071a20] md:min-h-[560px]">
 
                                         {/* BACKGROUND */}
                                         <img
@@ -328,12 +373,8 @@ function Projects() {
                                                 {/* LOGIN SCREEN */}
                                                 <button
                                                     type="button"
-                                                    onClick={() =>
-                                                        setSelectedImage(
-                                                            project.images[0]
-                                                        )
-                                                    }
-                                                    className="group relative order-2 z-30 mx-0 w-[86%] max-w-[420px] shrink-0 snap-center -rotate-2 overflow-hidden rounded-xl border-[6px] border-emerald-50 bg-emerald-50 shadow-[0_26px_60px_rgba(20,184,166,0.3)] ring-1 ring-lime-200/40 transition duration-500 hover:z-40 hover:-translate-y-2 hover:scale-[1.03] md:order-none md:absolute md:right-[5%] md:top-[7%] md:mx-auto md:w-[35%] md:max-w-none md:snap-none md:rotate-6"
+                                                    onClick={() => openImage(project.images[0])}
+                                                    className="project-image-tilt group relative order-2 z-30 mx-0 w-[86%] max-w-[420px] shrink-0 snap-center -rotate-2 overflow-hidden rounded-xl border-[6px] border-emerald-50 bg-emerald-50 shadow-[0_26px_60px_rgba(20,184,166,0.3)] ring-1 ring-lime-200/40 transition duration-500 hover:z-40 hover:-translate-y-2 hover:scale-[1.03] md:order-none md:absolute md:right-[5%] md:top-[7%] md:mx-auto md:w-[35%] md:max-w-none md:snap-none md:rotate-6"
                                                 >
                                                     <img
                                                         src={project.images[0].src}
@@ -351,12 +392,8 @@ function Projects() {
                                                 {/* ADMIN DASHBOARD */}
                                                 <button
                                                     type="button"
-                                                    onClick={() =>
-                                                        setSelectedImage(
-                                                            project.images[1]
-                                                        )
-                                                    }
-                                                    className="group relative order-1 z-20 mx-0 w-[86%] max-w-[420px] shrink-0 snap-center -rotate-1 overflow-hidden rounded-xl border-[6px] border-emerald-50 bg-emerald-50 shadow-[0_32px_75px_rgba(20,184,166,0.25)] ring-1 ring-lime-200/40 transition duration-500 hover:z-40 hover:-translate-y-2 hover:scale-[1.03] md:order-none md:absolute md:left-[7%] md:top-[19%] md:mx-auto md:w-[72%] md:max-w-none md:snap-none md:-rotate-2"
+                                                    onClick={() => openImage(project.images[1])}
+                                                    className="project-image-tilt group relative order-1 z-20 mx-0 w-[86%] max-w-[420px] shrink-0 snap-center -rotate-1 overflow-hidden rounded-xl border-[6px] border-emerald-50 bg-emerald-50 shadow-[0_32px_75px_rgba(20,184,166,0.25)] ring-1 ring-lime-200/40 transition duration-500 hover:z-40 hover:-translate-y-2 hover:scale-[1.03] md:order-none md:absolute md:left-[7%] md:top-[19%] md:mx-auto md:w-[72%] md:max-w-none md:snap-none md:-rotate-2"
                                                 >
                                                     <img
                                                         src={project.images[1].src}
@@ -380,7 +417,7 @@ function Projects() {
                                        PROJECT 02 — HR WORKSPACE SCREENSHOTS
                                     ================================================== */
 
-                                    <div className="relative min-h-[420px] overflow-hidden rounded-xl border border-slate-700 bg-slate-950 md:min-h-[560px]">
+                                    <div data-project-visual="true" className="relative min-h-[420px] overflow-hidden rounded-xl border border-slate-700 bg-slate-950 md:min-h-[560px]">
                                         <img
                                             src={project.background}
                                             alt=""
@@ -411,9 +448,9 @@ function Projects() {
                                                         key={image.src}
                                                         type="button"
                                                         onClick={() =>
-                                                            setSelectedImage(image)
+                                                            openImage(image)
                                                         }
-                                                        className={`group overflow-hidden rounded-xl border-4 border-white/90 bg-white shadow-[0_28px_70px_rgba(0,0,0,0.4)] transition duration-500 hover:z-40 hover:-translate-y-2 hover:scale-[1.03] ${placements[index]}`}
+                                                        className={`project-image-tilt group overflow-hidden rounded-xl border-4 border-white/90 bg-white shadow-[0_28px_70px_rgba(0,0,0,0.4)] transition duration-500 hover:z-40 hover:-translate-y-2 hover:scale-[1.03] ${placements[index]}`}
                                                     >
                                                         <img
                                                             src={image.src}
@@ -438,7 +475,7 @@ function Projects() {
                                        PROJECT 03 — QUIN SALON SCREENSHOTS
                                     ================================================== */
 
-                                    <div className="relative min-h-[420px] overflow-hidden rounded-2xl border border-emerald-950 bg-[#082e2a] md:min-h-[560px]">
+                                    <div data-project-visual="true" className="relative min-h-[420px] overflow-hidden rounded-2xl border border-emerald-950 bg-[#082e2a] md:min-h-[560px]">
                                         <div
                                             aria-hidden="true"
                                             className="project-quin-motif pointer-events-none absolute inset-0 opacity-[0.3]"
@@ -473,8 +510,8 @@ function Projects() {
                                                     <button
                                                         key={image.src}
                                                         type="button"
-                                                        onClick={() => setSelectedImage(image)}
-                                                        className={"group overflow-hidden rounded-xl border-4 border-white/90 bg-white shadow-[0_28px_70px_rgba(0,0,0,0.38)] transition duration-500 hover:z-40 hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_35px_90px_rgba(0,0,0,0.48)] " + placements[index]}
+                                                        onClick={() => openImage(image)}
+                                                        className={"project-image-tilt group overflow-hidden rounded-xl border-4 border-white/90 bg-white shadow-[0_28px_70px_rgba(0,0,0,0.38)] transition duration-500 hover:z-40 hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_35px_90px_rgba(0,0,0,0.48)] " + placements[index]}
                                                     >
                                                         <img
                                                             src={image.src}
@@ -499,7 +536,7 @@ function Projects() {
                                        PROJECT 04 — DESA PANDANWANGI (VILLAGE PORTAL)
                                     ================================================== */
 
-                                    <div className="relative min-h-[420px] overflow-hidden rounded-2xl border border-[#14532d]/20 bg-[#f6f1e4] shadow-[0_25px_60px_rgba(20,83,45,0.08)] md:min-h-[560px]">
+                                    <div data-project-visual="true" className="relative min-h-[420px] overflow-hidden rounded-2xl border border-[#14532d]/20 bg-[#f6f1e4] shadow-[0_25px_60px_rgba(20,83,45,0.08)] md:min-h-[560px]">
                                         <div
                                             aria-hidden="true"
                                             className="project-desa-motif pointer-events-none absolute inset-0 opacity-[0.55]"
@@ -517,11 +554,11 @@ function Projects() {
                                             04
                                         </div>
 
-                                        <div className="absolute left-7 top-6 z-10 hidden items-center gap-2 rounded-full border border-[#14532d]/20 bg-white/80 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#14532d] shadow-sm backdrop-blur-md md:inline-flex">
+                                        <div className="absolute left-7 top-6 z-10 hidden items-center gap-2 rounded-full border border-[#f5e7c4]/20 bg-[#102d20]/70 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#f5e7c4] shadow-sm backdrop-blur-md md:inline-flex">
                                             <span className="h-1.5 w-1.5 rounded-full bg-[#b45309]" />
                                             Desa Pandanwangi · Portal &amp; Panel Admin
                                         </div>
-                                        <div className="absolute left-5 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-[#14532d]/20 bg-white/90 px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#14532d] shadow-sm backdrop-blur-md md:hidden">
+                                        <div className="absolute left-5 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-[#f5e7c4]/20 bg-[#102d20]/70 px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#f5e7c4] shadow-sm backdrop-blur-md md:hidden">
                                             <span className="h-1.5 w-1.5 rounded-full bg-[#b45309]" />
                                             Swipe to explore · 2 screens
                                         </div>
@@ -537,8 +574,8 @@ function Projects() {
                                                     <button
                                                         key={image.src}
                                                         type="button"
-                                                        onClick={() => setSelectedImage(image)}
-                                                        className={`group overflow-hidden rounded-xl border-[5px] border-white bg-white shadow-[0_28px_70px_rgba(20,83,45,0.28)] ring-1 ring-[#14532d]/10 transition duration-500 hover:z-40 hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_35px_90px_rgba(20,83,45,0.34)] ${placements[index]}`}
+                                                        onClick={() => openImage(image)}
+                                                        className={`project-image-tilt group overflow-hidden rounded-xl border-[5px] border-white bg-white shadow-[0_28px_70px_rgba(20,83,45,0.28)] ring-1 ring-[#14532d]/10 transition duration-500 hover:z-40 hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_35px_90px_rgba(20,83,45,0.34)] ${placements[index]}`}
                                                     >
                                                         <img
                                                             src={image.src}
@@ -563,13 +600,80 @@ function Projects() {
                                         </div>
                                     </div>
 
+                                ) : project.number === "05" ? (
+
+                                    /* PROJECT 05 — AURA SOCIAL EXPERIENCE */
+
+                                    <div data-project-visual="true" className="relative min-h-[680px] overflow-hidden rounded-2xl border border-[#373832] bg-[#10110f] shadow-[0_28px_80px_rgba(0,0,0,0.35)] md:min-h-[660px]">
+                                        <div
+                                            aria-hidden="true"
+                                            className="pointer-events-none absolute inset-0 opacity-70"
+                                            style={{
+                                                backgroundImage:
+                                                    "radial-gradient(circle at 50% 48%, rgba(8, 167, 160, 0.14), transparent 40%), radial-gradient(circle, rgba(241, 239, 220, 0.28) 1px, transparent 1.5px)",
+                                                backgroundSize: "auto, 28px 28px",
+                                            }}
+                                        />
+                                        <div aria-hidden="true" className="pointer-events-none absolute -left-28 -top-44 h-[34rem] w-[34rem] rounded-full border border-[#f1efdc]/10" />
+                                        <div aria-hidden="true" className="pointer-events-none absolute -left-12 -top-28 h-[25rem] w-[25rem] rounded-full border border-[#f1efdc]/10" />
+                                        <div aria-hidden="true" className="pointer-events-none absolute -bottom-36 -right-20 h-[30rem] w-[30rem] rounded-full bg-[#08a7a0]/10 blur-3xl" />
+                                        <div aria-hidden="true" className="pointer-events-none absolute right-8 top-1/2 hidden -translate-y-1/2 text-[10rem] font-black tracking-[-0.12em] text-[#f1efdc]/[0.05] md:block xl:text-[15rem]">
+                                            aura
+                                        </div>
+
+                                        <div className="absolute left-6 top-5 z-10 hidden items-center gap-2 rounded-full border border-[#f1efdc]/15 bg-[#10110f]/75 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#f1efdc] shadow-sm backdrop-blur-md md:inline-flex">
+                                            <span className="h-1.5 w-1.5 rounded-full bg-[#08a7a0] shadow-[0_0_12px_rgba(8,167,160,0.65)]" />
+                                            Aura · Community, in your rhythm
+                                        </div>
+                                        <div className="absolute left-4 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-[#f1efdc]/15 bg-[#10110f]/80 px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#f1efdc] shadow-sm backdrop-blur-md md:hidden">
+                                            <span className="h-1.5 w-1.5 rounded-full bg-[#08a7a0]" />
+                                            Swipe to explore · 3 screens
+                                        </div>
+
+                                        <div className="project-gallery-scroll relative flex min-h-[680px] snap-x snap-mandatory items-center gap-4 overflow-x-auto overscroll-x-contain px-5 pb-8 pt-16 touch-pan-x scroll-smooth md:block md:min-h-[660px] md:overflow-visible md:px-0 md:py-0">
+                                            {project.images.map((image, index) => {
+                                                const placements = [
+                                                    "relative order-1 z-10 mx-0 w-[76%] max-w-[270px] shrink-0 snap-center -rotate-2 md:order-none md:absolute md:left-[12%] md:top-[7%] md:w-[23%] md:max-w-none md:snap-none md:-rotate-3",
+                                                    "relative order-2 z-30 mx-0 w-[76%] max-w-[270px] shrink-0 snap-center md:order-none md:absolute md:left-[38.5%] md:top-[11%] md:w-[23%] md:max-w-none md:snap-none md:rotate-1",
+                                                    "relative order-3 z-20 mx-0 w-[76%] max-w-[270px] shrink-0 snap-center rotate-2 md:order-none md:absolute md:right-[12%] md:top-[7%] md:w-[23%] md:max-w-none md:snap-none md:rotate-3",
+                                                ];
+
+                                                return (
+                                                    <button
+                                                        key={image.src}
+                                                        type="button"
+                                                        onClick={() => openImage(image)}
+                                                        className={`project-image-tilt group overflow-hidden rounded-[2.7rem] border-[5px] border-[#34352f] bg-[#090c0b] p-[3px] shadow-[0_30px_70px_rgba(0,0,0,0.55)] ring-1 ring-[#f1efdc]/10 transition duration-500 hover:z-40 hover:-translate-y-2 hover:scale-[1.025] hover:shadow-[0_34px_80px_rgba(8,167,160,0.18)] ${placements[index]}`}
+                                                    >
+                                                        <img
+                                                            src={image.src}
+                                                            alt={image.alt}
+                                                            className="block h-auto w-full rounded-[2.25rem]"
+                                                        />
+                                                        <span className="absolute inset-x-4 bottom-5 rounded-full border border-white/10 bg-black/75 px-3 py-2 text-[10px] font-medium tracking-wide text-white/90 opacity-0 backdrop-blur-md transition duration-300 group-hover:opacity-100">
+                                                            View full-size image ↗
+                                                        </span>
+                                                    </button>
+                                                );
+                                            })}
+                                        </div>
+
+                                        <div aria-hidden="true" className="pointer-events-none absolute bottom-5 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-[9px] font-medium uppercase tracking-[0.2em] text-[#f1efdc]/45 md:flex">
+                                            <span>01 · Light</span>
+                                            <span className="h-px w-7 bg-[#f1efdc]/20" />
+                                            <span>02 · Feed</span>
+                                            <span className="h-px w-7 bg-[#f1efdc]/20" />
+                                            <span>03 · Dark</span>
+                                        </div>
+                                    </div>
+
                                 ) : (
 
                                     /* =================================================
                                        OTHER PROJECT SCREENSHOTS
                                     ================================================== */
 
-                                    <div className="relative min-h-[420px] overflow-hidden rounded-xl border border-neutral-200 bg-neutral-100 md:min-h-[520px]">
+                                    <div data-project-visual="true" className="relative min-h-[420px] overflow-hidden rounded-xl border border-neutral-200 bg-neutral-100 md:min-h-[520px]">
 
                                         {/* BACKGROUND */}
                                         <img
@@ -597,12 +701,8 @@ function Projects() {
                                                 {/* LEFT SCREENSHOT */}
                                                 <button
                                                     type="button"
-                                                    onClick={() =>
-                                                        setSelectedImage(
-                                                            project.images[0]
-                                                        )
-                                                    }
-                                                    className="group relative order-1 z-10 block w-[86%] max-w-[420px] shrink-0 snap-center overflow-hidden rounded-2xl border-4 border-white/90 bg-white shadow-[0_25px_70px_rgba(0,0,0,0.25)] transition duration-500 hover:z-40 hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_35px_90px_rgba(0,0,0,0.35)] md:order-none md:w-[65%] md:max-w-none md:snap-none"
+                                                    onClick={() => openImage(project.images[0])}
+                                                    className="project-image-tilt group relative order-1 z-10 block w-[86%] max-w-[420px] shrink-0 snap-center overflow-hidden rounded-2xl border-4 border-white/90 bg-white shadow-[0_25px_70px_rgba(0,0,0,0.25)] transition duration-500 hover:z-40 hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_35px_90px_rgba(0,0,0,0.35)] md:order-none md:w-[65%] md:max-w-none md:snap-none"
                                                 >
                                                     <img
                                                         src={project.images[0].src}
@@ -620,12 +720,8 @@ function Projects() {
                                                 {/* RIGHT SCREENSHOT */}
                                                 <button
                                                     type="button"
-                                                    onClick={() =>
-                                                        setSelectedImage(
-                                                            project.images[1]
-                                                        )
-                                                    }
-                                                    className="group relative order-2 z-20 mt-0 ml-0 block w-[86%] max-w-[420px] shrink-0 snap-center overflow-hidden rounded-2xl border-4 border-white/90 bg-white shadow-[0_25px_70px_rgba(0,0,0,0.25)] transition duration-500 hover:z-40 hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_35px_90px_rgba(0,0,0,0.35)] md:order-none md:ml-auto md:-mt-[25%] md:w-[60%] md:max-w-none md:snap-none"
+                                                    onClick={() => openImage(project.images[1])}
+                                                    className="project-image-tilt group relative order-2 z-20 mt-0 ml-0 block w-[86%] max-w-[420px] shrink-0 snap-center overflow-hidden rounded-2xl border-4 border-white/90 bg-white shadow-[0_25px_70px_rgba(0,0,0,0.25)] transition duration-500 hover:z-40 hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_35px_90px_rgba(0,0,0,0.35)] md:order-none md:ml-auto md:-mt-[25%] md:w-[60%] md:max-w-none md:snap-none"
                                                 >
                                                     <img
                                                         src={project.images[1].src}
@@ -662,21 +758,6 @@ function Projects() {
                                             {project.description}
                                         </p>
 
-                                        {/* HIGHLIGHTS */}
-                                        {project.highlights ? (
-                                            <ul className="mt-6 grid max-w-2xl gap-2 sm:grid-cols-2">
-                                                {project.highlights.map((highlight) => (
-                                                    <li
-                                                        key={highlight}
-                                                        className="flex items-start gap-2.5 rounded-lg border border-emerald-900/10 bg-white/70 px-3.5 py-2.5 text-[12px] leading-5 text-neutral-600"
-                                                    >
-                                                        <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-700" />
-                                                        <span>{highlight}</span>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        ) : null}
-
                                         {/* TAGS */}
                                         <div className="mt-6 flex flex-wrap gap-2">
                                             {project.tags.map((tag) => (
@@ -694,7 +775,7 @@ function Projects() {
                                         GITHUB LINKS
                                     ================================================== */}
 
-                                    {project.github ? (
+                                    {project.github && project.showGithub !== false ? (
                                         <a
                                             href={project.github}
                                             target="_blank"
@@ -728,14 +809,27 @@ function Projects() {
                     role="dialog"
                     aria-modal="true"
                     aria-label={selectedImage.alt}
-                    className="project-modal-backdrop fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-6 backdrop-blur-sm"
-                    onClick={() => setSelectedImage(null)}
+                    data-state={isModalClosing ? "closing" : "open"}
+                    className="project-modal-backdrop fixed inset-0 z-[100] flex items-center justify-center p-6 backdrop-blur-sm"
+                    onClick={closeImage}
+                    onAnimationEnd={(event) => {
+                        if (
+                            event.target === event.currentTarget &&
+                            event.animationName === "project-modal-fade-out"
+                        ) {
+                            setSelectedImage(null);
+                            setIsModalClosing(false);
+                        }
+                    }}
                 >
 
                     {/* CLOSE BUTTON */}
                     <button
                         type="button"
-                        onClick={() => setSelectedImage(null)}
+                        onClick={(event) => {
+                            event.stopPropagation();
+                            closeImage();
+                        }}
                         className="project-modal-close absolute right-6 top-6 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-2xl font-light text-white transition hover:rotate-90 hover:bg-white/20"
                         aria-label="Close image viewer"
                     >

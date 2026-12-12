@@ -1,3 +1,5 @@
+import { useEffect, useRef } from "react";
+
 const experiences = [
     {
         role: "Packing and Service Staff",
@@ -37,10 +39,38 @@ const experiences = [
 ];
 
 function Experience() {
+    const experienceRef = useRef(null);
+
+    useEffect(() => {
+        const timeline = experienceRef.current;
+        const rows = timeline?.querySelectorAll(".experience-row");
+        if (!timeline || !rows?.length) return;
+        const revealItems = [timeline, ...rows];
+
+        if (!("IntersectionObserver" in window)) {
+            revealItems.forEach((item) => item.classList.add("is-visible"));
+            return;
+        }
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+                });
+            },
+            { threshold: 0.12, rootMargin: "0px 0px -36px 0px" }
+        );
+
+        revealItems.forEach((item) => observer.observe(item));
+        return () => observer.disconnect();
+    }, []);
+
     return (
         <section
             id="experience"
-            className="scroll-reveal border-b border-neutral-200 px-5 py-20 md:px-10 md:py-28"
+            className="border-b border-neutral-200 px-5 py-20 md:px-10 md:py-28"
         >
             <div className="mx-auto max-w-7xl">
 
@@ -51,7 +81,7 @@ function Experience() {
                             Career
                         </p>
 
-                        <h2 className="text-4xl font-medium tracking-tight text-neutral-950 md:text-6xl">
+                        <h2 className="text-reveal text-4xl font-medium tracking-tight text-neutral-950 md:text-6xl">
                             Experience
                         </h2>
                     </div>
@@ -63,20 +93,20 @@ function Experience() {
                 </div>
 
                 {/* EXPERIENCE LIST */}
-                <div className="border-t border-neutral-200">
+                <div ref={experienceRef} className="experience-timeline border-t border-neutral-200">
                     {experiences.map((experience, index) => (
                         <article
                             key={`${experience.company}-${experience.period}`}
-                            className="scroll-reveal grid gap-8 border-b border-neutral-200 py-10 transition duration-300 hover:translate-x-1 hover:bg-neutral-50 md:grid-cols-[120px_1fr_180px] md:gap-12 md:px-4"
-                            style={{ transitionDelay: `${index * 100}ms` }}
+                            className="experience-row grid grid-cols-[36px_1fr] gap-5 border-b border-neutral-200 py-9 md:grid-cols-[120px_1fr_180px] md:gap-12 md:px-4"
+                            style={{ "--row-delay": `${index * 90}ms` }}
                         >
                             {/* NUMBER */}
-                            <div className="text-xs text-neutral-400">
+                            <div className="experience-row__marker text-xs text-neutral-400">
                                 {String(index + 1).padStart(2, "0")}
                             </div>
 
                             {/* MAIN CONTENT */}
-                            <div>
+                            <div className="experience-row__content">
                                 <h3 className="text-2xl font-medium tracking-[-0.03em] text-neutral-950 md:text-3xl">
                                     {experience.role}
                                 </h3>
@@ -105,7 +135,7 @@ function Experience() {
                             </div>
 
                             {/* PERIOD */}
-                            <div className="text-xs text-neutral-400 md:text-right">
+                            <div className="experience-row__period text-xs text-neutral-400 md:text-right">
                                 {experience.period}
                             </div>
                         </article>
