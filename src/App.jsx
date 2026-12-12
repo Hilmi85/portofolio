@@ -20,9 +20,6 @@ function CursorSpotlight() {
 
         let frameId = 0;
         let touchHideTimer = 0;
-        let touchStartX = 0;
-        let touchStartY = 0;
-        let touchMoved = false;
         let pointerX = 0;
         let pointerY = 0;
 
@@ -60,8 +57,10 @@ function CursorSpotlight() {
         };
 
         const updateSpotlight = (event) => {
-            const isTouchScroll = event.pointerType === "touch" && touchMoved;
-            if (isMotionSuppressedSurface(event.target) && !isTouchScroll) {
+            if (
+                event.pointerType !== "touch" &&
+                isMotionSuppressedSurface(event.target)
+            ) {
                 hideSpotlight();
                 return;
             }
@@ -75,26 +74,12 @@ function CursorSpotlight() {
         };
 
         const handleTouchStart = (event) => {
-            const touch = event.touches[0];
-            if (!touch) return;
-            touchStartX = touch.clientX;
-            touchStartY = touch.clientY;
-            touchMoved = false;
             updateTouchSpotlight(event);
         };
 
         const updateTouchSpotlight = (event) => {
             const touch = event.touches[0] ?? event.changedTouches[0];
             if (!touch) return;
-            touchMoved = touchMoved || Math.hypot(
-                touch.clientX - touchStartX,
-                touch.clientY - touchStartY
-            ) > 5;
-
-            if (isMotionSuppressedSurface(event.target) && !touchMoved) {
-                hideSpotlight();
-                return;
-            }
 
             if (touchHideTimer) {
                 window.clearTimeout(touchHideTimer);
@@ -113,7 +98,6 @@ function CursorSpotlight() {
         };
 
         const handleTouchEnd = () => {
-            touchMoved = false;
             scheduleTouchHide();
         };
 
@@ -125,20 +109,17 @@ function CursorSpotlight() {
 
             const spotlightIsVisible =
                 spotlightRef.current?.dataset.active === "true" || frameId !== 0;
-            touchMoved = false;
             if (spotlightIsVisible) scheduleTouchHide();
         };
 
         const handlePointerUp = (event) => {
             if (event.pointerType !== "touch") return;
-            touchMoved = false;
             scheduleTouchHide();
         };
 
         const handleTouchCancel = () => {
             const spotlightIsVisible =
                 spotlightRef.current?.dataset.active === "true" || frameId !== 0;
-            touchMoved = false;
             if (spotlightIsVisible) {
                 scheduleTouchHide();
             } else {
