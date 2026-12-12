@@ -135,6 +135,11 @@ const projectFilters = [
     { label: "Aura", value: "Aura" },
 ];
 
+const getProjectCount = (filterValue) =>
+    filterValue === "All"
+        ? projects.length
+        : projects.filter((project) => project.filter === filterValue).length;
+
 function Projects() {
     const [selectedImage, setSelectedImage] = useState(null);
     const [isModalClosing, setIsModalClosing] = useState(false);
@@ -248,11 +253,7 @@ function Projects() {
                         aria-label="Filter projects by type"
                     >
                         {projectFilters.map((filter) => {
-                            const count = filter.value === "All"
-                                ? projects.length
-                                : projects.filter(
-                                    (project) => project.filter === filter.value
-                                ).length;
+                            const count = getProjectCount(filter.value);
                             const isActive = activeFilter === filter.value;
 
                             return (
@@ -261,20 +262,10 @@ function Projects() {
                                     type="button"
                                     aria-pressed={isActive}
                                     onClick={() => setActiveFilter(filter.value)}
-                                    className={`project-filter-button inline-flex items-center gap-3 rounded-full border px-4 py-2.5 text-xs transition duration-300 hover:-translate-y-0.5 ${
-                                        isActive
-                                            ? "border-neutral-900 bg-neutral-900 text-white shadow-lg shadow-neutral-900/10"
-                                            : "border-neutral-300 bg-white/70 text-neutral-600 hover:border-neutral-500 hover:bg-white"
-                                    }`}
+                                    className="project-filter-button inline-flex items-center gap-2 text-xs"
                                 >
                                     {filter.label}
-                                    <span
-                                        className={`font-mono text-[10px] ${
-                                            isActive
-                                                ? "text-white/65"
-                                                : "text-neutral-400"
-                                        }`}
-                                    >
+                                    <span className="font-mono text-[10px]">
                                         {String(count).padStart(2, "0")}
                                     </span>
                                 </button>
