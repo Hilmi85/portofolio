@@ -104,22 +104,46 @@ function CursorSpotlight() {
             scheduleSpotlight(touch.clientX, touch.clientY);
         };
 
-        const handleTouchEnd = () => {
-            touchMoved = false;
+        const scheduleTouchHide = () => {
             if (touchHideTimer) window.clearTimeout(touchHideTimer);
             touchHideTimer = window.setTimeout(() => {
                 touchHideTimer = 0;
                 hideSpotlight();
-            }, 620);
+            }, 1800);
+        };
+
+        const handleTouchEnd = () => {
+            touchMoved = false;
+            scheduleTouchHide();
         };
 
         const handlePointerCancel = (event) => {
-            if (event.pointerType !== "touch") hideSpotlight();
+            if (event.pointerType !== "touch") {
+                hideSpotlight();
+                return;
+            }
+
+            const spotlightIsVisible =
+                spotlightRef.current?.dataset.active === "true" || frameId !== 0;
+            touchMoved = false;
+            if (spotlightIsVisible) scheduleTouchHide();
+        };
+
+        const handlePointerUp = (event) => {
+            if (event.pointerType !== "touch") return;
+            touchMoved = false;
+            scheduleTouchHide();
         };
 
         const handleTouchCancel = () => {
+            const spotlightIsVisible =
+                spotlightRef.current?.dataset.active === "true" || frameId !== 0;
             touchMoved = false;
-            hideSpotlight();
+            if (spotlightIsVisible) {
+                scheduleTouchHide();
+            } else {
+                hideSpotlight();
+            }
         };
 
         const handlePointerOut = (event) => {
@@ -128,6 +152,7 @@ function CursorSpotlight() {
 
         window.addEventListener("pointermove", updateSpotlight, { passive: true });
         window.addEventListener("pointercancel", handlePointerCancel);
+        window.addEventListener("pointerup", handlePointerUp, { passive: true });
         window.addEventListener("pointerout", handlePointerOut);
         window.addEventListener("blur", hideSpotlight);
         window.addEventListener("touchstart", handleTouchStart, { passive: true });
@@ -138,6 +163,7 @@ function CursorSpotlight() {
         return () => {
             window.removeEventListener("pointermove", updateSpotlight);
             window.removeEventListener("pointercancel", handlePointerCancel);
+            window.removeEventListener("pointerup", handlePointerUp);
             window.removeEventListener("pointerout", handlePointerOut);
             window.removeEventListener("blur", hideSpotlight);
             window.removeEventListener("touchstart", handleTouchStart);
