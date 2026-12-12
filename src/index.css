@@ -227,6 +227,11 @@ html[data-theme="dark"] [class~="focus-visible:outline-neutral-900"]:focus-visib
 }
 
 @media (max-width: 767px) {
+  .project-gallery-scroll .project-image-tilt {
+    width: 94%;
+    max-width: 460px;
+  }
+
   .project-filter-list {
     max-width: 100%;
     flex-wrap: nowrap;
