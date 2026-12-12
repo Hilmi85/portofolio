@@ -20,6 +20,9 @@ function CursorSpotlight() {
 
         let frameId = 0;
         let touchHideTimer = 0;
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let touchMoved = false;
         let pointerX = 0;
         let pointerY = 0;
 
@@ -57,18 +60,38 @@ function CursorSpotlight() {
         };
 
         const updateSpotlight = (event) => {
-            if (event.pointerType === "touch") return;
-            if (isMotionSuppressedSurface(event.target)) {
+            const isTouchScroll = event.pointerType === "touch" && touchMoved;
+            if (isMotionSuppressedSurface(event.target) && !isTouchScroll) {
                 hideSpotlight();
                 return;
             }
+
+            if (event.pointerType === "touch" && touchHideTimer) {
+                window.clearTimeout(touchHideTimer);
+                touchHideTimer = 0;
+            }
+
             scheduleSpotlight(event.clientX, event.clientY);
+        };
+
+        const handleTouchStart = (event) => {
+            const touch = event.touches[0];
+            if (!touch) return;
+            touchStartX = touch.clientX;
+            touchStartY = touch.clientY;
+            touchMoved = false;
+            updateTouchSpotlight(event);
         };
 
         const updateTouchSpotlight = (event) => {
             const touch = event.touches[0] ?? event.changedTouches[0];
             if (!touch) return;
-            if (isMotionSuppressedSurface(event.target)) {
+            touchMoved = touchMoved || Math.hypot(
+                touch.clientX - touchStartX,
+                touch.clientY - touchStartY
+            ) > 5;
+
+            if (isMotionSuppressedSurface(event.target) && !touchMoved) {
                 hideSpotlight();
                 return;
             }
@@ -82,6 +105,7 @@ function CursorSpotlight() {
         };
 
         const handleTouchEnd = () => {
+            touchMoved = false;
             if (touchHideTimer) window.clearTimeout(touchHideTimer);
             touchHideTimer = window.setTimeout(() => {
                 touchHideTimer = 0;
@@ -93,6 +117,11 @@ function CursorSpotlight() {
             if (event.pointerType !== "touch") hideSpotlight();
         };
 
+        const handleTouchCancel = () => {
+            touchMoved = false;
+            hideSpotlight();
+        };
+
         const handlePointerOut = (event) => {
             if (event.pointerType !== "touch" && !event.relatedTarget) hideSpotlight();
         };
@@ -101,20 +130,20 @@ function CursorSpotlight() {
         window.addEventListener("pointercancel", handlePointerCancel);
         window.addEventListener("pointerout", handlePointerOut);
         window.addEventListener("blur", hideSpotlight);
-        window.addEventListener("touchstart", updateTouchSpotlight, { passive: true });
+        window.addEventListener("touchstart", handleTouchStart, { passive: true });
         window.addEventListener("touchmove", updateTouchSpotlight, { passive: true });
         window.addEventListener("touchend", handleTouchEnd, { passive: true });
-        window.addEventListener("touchcancel", hideSpotlight, { passive: true });
+        window.addEventListener("touchcancel", handleTouchCancel, { passive: true });
 
         return () => {
             window.removeEventListener("pointermove", updateSpotlight);
             window.removeEventListener("pointercancel", handlePointerCancel);
             window.removeEventListener("pointerout", handlePointerOut);
             window.removeEventListener("blur", hideSpotlight);
-            window.removeEventListener("touchstart", updateTouchSpotlight);
+            window.removeEventListener("touchstart", handleTouchStart);
             window.removeEventListener("touchmove", updateTouchSpotlight);
             window.removeEventListener("touchend", handleTouchEnd);
-            window.removeEventListener("touchcancel", hideSpotlight);
+            window.removeEventListener("touchcancel", handleTouchCancel);
             if (touchHideTimer) window.clearTimeout(touchHideTimer);
             if (frameId) window.cancelAnimationFrame(frameId);
         };

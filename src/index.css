@@ -93,11 +93,15 @@ body {
   }
 
   :root:not([data-theme="dark"]) .site-cursor-spotlight {
+    top: -170px;
+    left: -170px;
+    width: 340px;
+    height: 340px;
     background: radial-gradient(
       circle at center,
-      rgb(8 167 160 / 30%),
-      rgb(8 167 160 / 14%) 42%,
-      transparent 72%
+      rgb(0 170 110 / 44%),
+      rgb(0 170 110 / 22%) 45%,
+      transparent 76%
     );
   }
 }
