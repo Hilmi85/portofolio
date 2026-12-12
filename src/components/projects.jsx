@@ -595,7 +595,7 @@ function Projects() {
 
                                     /* PROJECT 05 — AURA SOCIAL EXPERIENCE */
 
-                                    <div data-project-visual="true" className="relative min-h-[680px] overflow-hidden rounded-2xl border border-[#373832] bg-[#10110f] shadow-[0_28px_80px_rgba(0,0,0,0.35)] md:min-h-[660px]">
+                                    <div data-project-visual="true" className="relative min-h-[500px] overflow-hidden rounded-2xl border border-[#373832] bg-[#10110f] shadow-[0_28px_80px_rgba(0,0,0,0.35)] md:min-h-[660px]">
                                         <div
                                             aria-hidden="true"
                                             className="pointer-events-none absolute inset-0 opacity-70"
@@ -621,7 +621,7 @@ function Projects() {
                                             Swipe to explore · 3 screens
                                         </div>
 
-                                        <div className="project-gallery-scroll relative flex min-h-[680px] snap-x snap-mandatory items-center gap-4 overflow-x-auto overscroll-x-contain px-5 pb-8 pt-16 touch-pan-x scroll-smooth md:block md:min-h-[660px] md:overflow-visible md:px-0 md:py-0">
+                                        <div className="project-aura-gallery project-gallery-scroll relative flex min-h-[500px] snap-x snap-mandatory items-center gap-4 overflow-x-auto overscroll-x-contain px-5 pb-8 pt-16 touch-pan-x scroll-smooth md:block md:min-h-[660px] md:overflow-visible md:px-0 md:py-0">
                                             {project.images.map((image, index) => {
                                                 const placements = [
                                                     "relative order-1 z-10 mx-0 w-[76%] max-w-[270px] shrink-0 snap-center -rotate-2 md:order-none md:absolute md:left-[12%] md:top-[7%] md:w-[23%] md:max-w-none md:snap-none md:-rotate-3",

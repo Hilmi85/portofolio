@@ -57,27 +57,31 @@ function CursorSpotlight() {
         };
 
         const updateSpotlight = (event) => {
+            if (event.pointerType === "touch") return;
+            if (isMotionSuppressedSurface(event.target)) {
+                hideSpotlight();
+                return;
+            }
+            scheduleSpotlight(event.clientX, event.clientY);
+        };
+
+        const updateTouchSpotlight = (event) => {
+            const touch = event.touches[0] ?? event.changedTouches[0];
+            if (!touch) return;
             if (isMotionSuppressedSurface(event.target)) {
                 hideSpotlight();
                 return;
             }
 
-            if (event.pointerType === "touch" && touchHideTimer) {
+            if (touchHideTimer) {
                 window.clearTimeout(touchHideTimer);
                 touchHideTimer = 0;
             }
 
-            scheduleSpotlight(event.clientX, event.clientY);
+            scheduleSpotlight(touch.clientX, touch.clientY);
         };
 
-        const handlePointerDown = (event) => {
-            if (event.pointerType !== "touch") return;
-            updateSpotlight(event);
-        };
-
-        const handlePointerUp = (event) => {
-            if (event.pointerType !== "touch") return;
-
+        const handleTouchEnd = () => {
             if (touchHideTimer) window.clearTimeout(touchHideTimer);
             touchHideTimer = window.setTimeout(() => {
                 touchHideTimer = 0;
@@ -85,24 +89,32 @@ function CursorSpotlight() {
             }, 620);
         };
 
+        const handlePointerCancel = (event) => {
+            if (event.pointerType !== "touch") hideSpotlight();
+        };
+
         const handlePointerOut = (event) => {
             if (event.pointerType !== "touch" && !event.relatedTarget) hideSpotlight();
         };
 
         window.addEventListener("pointermove", updateSpotlight, { passive: true });
-        window.addEventListener("pointerdown", handlePointerDown, { passive: true });
-        window.addEventListener("pointerup", handlePointerUp, { passive: true });
-        window.addEventListener("pointercancel", hideSpotlight);
+        window.addEventListener("pointercancel", handlePointerCancel);
         window.addEventListener("pointerout", handlePointerOut);
         window.addEventListener("blur", hideSpotlight);
+        window.addEventListener("touchstart", updateTouchSpotlight, { passive: true });
+        window.addEventListener("touchmove", updateTouchSpotlight, { passive: true });
+        window.addEventListener("touchend", handleTouchEnd, { passive: true });
+        window.addEventListener("touchcancel", hideSpotlight, { passive: true });
 
         return () => {
             window.removeEventListener("pointermove", updateSpotlight);
-            window.removeEventListener("pointerdown", handlePointerDown);
-            window.removeEventListener("pointerup", handlePointerUp);
-            window.removeEventListener("pointercancel", hideSpotlight);
+            window.removeEventListener("pointercancel", handlePointerCancel);
             window.removeEventListener("pointerout", handlePointerOut);
             window.removeEventListener("blur", hideSpotlight);
+            window.removeEventListener("touchstart", updateTouchSpotlight);
+            window.removeEventListener("touchmove", updateTouchSpotlight);
+            window.removeEventListener("touchend", handleTouchEnd);
+            window.removeEventListener("touchcancel", hideSpotlight);
             if (touchHideTimer) window.clearTimeout(touchHideTimer);
             if (frameId) window.cancelAnimationFrame(frameId);
         };
