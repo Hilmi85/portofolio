@@ -15,6 +15,8 @@
   --theme-action-text: #ffffff;
   --theme-card-bg: #ffffff;
   --theme-accent: #078984;
+  --touch-trail-color: #008f5d;
+  --touch-trail-glow: rgb(0 170 110 / 42%);
   --theme-modal-backdrop: rgb(23 23 23 / 88%);
   --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-enter-duration: 680ms;
@@ -36,6 +38,8 @@
   --theme-action-text: #10110f;
   --theme-card-bg: #191a18;
   --theme-accent: #1dc3ba;
+  --touch-trail-color: #5eead4;
+  --touch-trail-glow: rgb(94 234 212 / 44%);
   --theme-modal-backdrop: rgb(0 0 0 / 94%);
 }
 
@@ -84,6 +88,57 @@ body {
   opacity: 1;
 }
 
+.touch-scroll-trail {
+  position: fixed;
+  z-index: 45;
+  inset: 0;
+  display: none;
+  width: 100vw;
+  height: 100vh;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 360ms ease;
+}
+
+.touch-scroll-trail[data-visible="true"] {
+  opacity: 1;
+}
+
+.touch-scroll-trail__glow,
+.touch-scroll-trail__line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.touch-scroll-trail__glow {
+  stroke: var(--touch-trail-glow);
+  stroke-width: 12;
+  filter: blur(5px);
+}
+
+.touch-scroll-trail__line {
+  stroke: var(--touch-trail-color);
+  stroke-width: 2.5;
+}
+
+.touch-scroll-trail__point {
+  fill: var(--touch-trail-color);
+  filter: drop-shadow(0 0 6px var(--touch-trail-glow));
+}
+
+@media (max-width: 767px) and (pointer: coarse) {
+  .site-cursor-spotlight {
+    display: none;
+  }
+
+  .touch-scroll-trail {
+    display: block;
+    height: 100dvh;
+  }
+}
+
 @media (pointer: coarse) {
   .site-cursor-spotlight {
     top: -150px;
@@ -107,8 +162,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-cursor-spotlight {
+  .site-cursor-spotlight,
+  .touch-scroll-trail {
     display: none;
+    transition: none;
   }
 }
 
