@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import Navbar from "./components/navbar";
 import Hero from "./components/hero";
 import About from "./components/about";
@@ -263,6 +264,7 @@ function ScrollProgress() {
 }
 
 function App() {
+    const themeTransitionTimeoutRef = useRef(0);
     const [theme, setTheme] = useState(
         () => document.documentElement.dataset.theme || "light"
     );
@@ -276,6 +278,59 @@ function App() {
         }
     }, [theme]);
 
+    useEffect(() => () => {
+        if (themeTransitionTimeoutRef.current) {
+            window.clearTimeout(themeTransitionTimeoutRef.current);
+        }
+    }, []);
+
+    const toggleTheme = (event) => {
+        const nextTheme = theme === "dark" ? "light" : "dark";
+        const root = document.documentElement;
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const bounds = event.currentTarget.getBoundingClientRect();
+        const usePointerPosition = event.detail > 0;
+        const x = usePointerPosition ? event.clientX : bounds.left + bounds.width / 2;
+        const y = usePointerPosition ? event.clientY : bounds.top + bounds.height / 2;
+        const radius = Math.hypot(
+            Math.max(x, window.innerWidth - x),
+            Math.max(y, window.innerHeight - y)
+        );
+
+        const applyTheme = () => {
+            flushSync(() => {
+                root.dataset.theme = nextTheme;
+                setTheme(nextTheme);
+            });
+        };
+
+        if (!reduceMotion && typeof document.startViewTransition === "function") {
+            root.style.setProperty("--theme-transition-x", `${x}px`);
+            root.style.setProperty("--theme-transition-y", `${y}px`);
+            root.style.setProperty("--theme-transition-radius", `${radius}px`);
+
+            const transition = document.startViewTransition(applyTheme);
+            const clearTransitionPoint = () => {
+                root.style.removeProperty("--theme-transition-x");
+                root.style.removeProperty("--theme-transition-y");
+                root.style.removeProperty("--theme-transition-radius");
+            };
+            transition.finished.then(clearTransitionPoint, clearTransitionPoint);
+            return;
+        }
+
+        if (!reduceMotion) {
+            root.classList.add("theme-transitioning");
+            window.clearTimeout(themeTransitionTimeoutRef.current);
+            themeTransitionTimeoutRef.current = window.setTimeout(() => {
+                root.classList.remove("theme-transitioning");
+                themeTransitionTimeoutRef.current = 0;
+            }, 580);
+        }
+
+        applyTheme();
+    };
+
     return (
         <>
             <CursorSpotlight />
@@ -284,9 +339,7 @@ function App() {
             <div className="mx-auto w-[calc(100%-32px)] max-w-[1200px] md:w-[calc(100%-48px)]">
                 <Navbar
                     theme={theme}
-                    onToggleTheme={() =>
-                        setTheme((currentTheme) => currentTheme === "dark" ? "light" : "dark")
-                    }
+                    onToggleTheme={toggleTheme}
                 />
 
                 <main>

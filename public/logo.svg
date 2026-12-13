@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="Ilham Hilmi Hilmawan">
+  <title>Ilham Hilmi Hilmawan</title>
+  <style>
+    .logo-field { fill: #171916; }
+    .logo-glyph { stroke: #f1efdc; }
+
+    @media (prefers-color-scheme: dark) {
+      .logo-field { fill: #f1efdc; }
+      .logo-glyph { stroke: #171916; }
+    }
+  </style>
+  <rect class="logo-field" width="40" height="40" rx="10" />
+  <g class="logo-glyph" fill="none" stroke-width="4.2">
+    <path d="M14 9.8v20.4" />
+    <path d="M26 9.8v20.4" />
+    <path d="M14 20h12" />
+  </g>
+</svg>

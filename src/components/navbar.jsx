@@ -58,6 +58,9 @@ function Navbar({ theme, onToggleTheme }) {
 
   return (
     <header className="site-navbar sticky top-0 z-50 flex h-[72px] items-center gap-3 border-b border-neutral-200 px-3 backdrop-blur-md md:h-[88px] md:px-6 lg:relative">
+      {/*
+        Logo sebelumnya (wordmark teks) — sengaja tidak dihapus agar bisa
+        dipakai kembali kapan saja. Hapus tanda komentar untuk mengaktifkannya.
       <a
         href="#"
         onClick={() => setIsMenuOpen(false)}
@@ -66,6 +69,22 @@ function Navbar({ theme, onToggleTheme }) {
         className="min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap font-sans text-xs font-bold leading-none tracking-[-0.04em] max-[360px]:text-[11px] sm:flex-none sm:text-base md:text-lg"
       >
         ILHAM HILMI HILMAWAN<span className="font-normal"></span>
+      </a>
+      */}
+
+      <a
+        href="#"
+        onClick={() => setIsMenuOpen(false)}
+        aria-label="Ilham Hilmi Hilmawan — home"
+        title="Ilham Hilmi Hilmawan"
+        className="flex min-w-0 flex-1 flex-col justify-center sm:flex-none"
+      >
+        <span className="truncate text-[13px] font-semibold leading-none tracking-[-0.02em] text-neutral-950 sm:text-[14px] md:text-[15px]">
+          ILHAM HILMI HILMAWAN
+        </span>
+        {/* <span className="mt-[6px] truncate text-[8px] font-medium uppercase leading-none tracking-[0.3em] text-neutral-500 md:text-[9px]">
+          Hilmawan
+        </span> */}
       </a>
 
       <nav aria-label="Main navigation" className="hidden gap-7 md:flex md:flex-1 md:justify-center lg:absolute lg:left-1/2 lg:flex-none lg:-translate-x-1/2">
