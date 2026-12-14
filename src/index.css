@@ -887,37 +887,6 @@ html[data-theme="dark"] [class~="focus-visible:outline-neutral-900"]:focus-visib
 }
 
 @media (max-width: 767px) {
-  .education-row,
-  .experience-row {
-    opacity: 0.18;
-    filter: blur(4px);
-    transform: translate3d(8px, 12px, 0) scale(0.992);
-    transition-duration: 620ms, 620ms, 620ms;
-  }
-
-  .education-row.is-visible,
-  .experience-row.is-visible {
-    opacity: 1;
-    filter: blur(0);
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-
-  .education-row:nth-child(2) { transition-delay: 50ms; }
-  .education-row:nth-child(3) { transition-delay: 100ms; }
-  .education-row:nth-child(4) { transition-delay: 150ms; }
-
-  .experience-row {
-    transition-delay:
-      var(--row-delay-mobile, var(--row-delay, 0ms)),
-      var(--row-delay-mobile, var(--row-delay, 0ms)),
-      var(--row-delay-mobile, var(--row-delay, 0ms));
-  }
-
-  .education-timeline::after,
-  .experience-timeline::after {
-    filter: drop-shadow(0 0 4px var(--timeline-glow)) drop-shadow(0 0 9px var(--timeline-glow));
-  }
-
   .experience-timeline::before,
   .experience-timeline::after {
     left: 15px;
@@ -926,17 +895,6 @@ html[data-theme="dark"] [class~="focus-visible:outline-neutral-900"]:focus-visib
   .experience-row__marker {
     width: 32px;
     height: 32px;
-  }
-
-  .education-row__index,
-  .experience-row__marker {
-    transition-duration: 320ms, 320ms, 380ms, 460ms;
-  }
-
-  .education-row.is-visible .education-row__index,
-  .experience-row.is-visible .experience-row__marker {
-    transform: scale(1.04);
-    animation-duration: 680ms;
   }
 }
 

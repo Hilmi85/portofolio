@@ -9,6 +9,7 @@ function useScrollTimeline(timelineRef, rowSelector) {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+    const isCompactViewport = window.matchMedia("(max-width: 767px)").matches;
     let observer = null;
 
     if (prefersReducedMotion || !("IntersectionObserver" in window)) {
@@ -22,7 +23,10 @@ function useScrollTimeline(timelineRef, rowSelector) {
             observer.unobserve(entry.target);
           });
         },
-        { threshold: 0.12, rootMargin: "0px 0px -36px 0px" }
+        {
+          threshold: isCompactViewport ? 0.06 : 0.12,
+          rootMargin: isCompactViewport ? "0px 0px -16px 0px" : "0px 0px -36px 0px",
+        }
       );
 
       rows.forEach((row) => observer.observe(row));
@@ -35,7 +39,8 @@ function useScrollTimeline(timelineRef, rowSelector) {
       frameId = window.requestAnimationFrame(() => {
         frameId = 0;
         const bounds = timeline.getBoundingClientRect();
-        const triggerLine = window.innerHeight * 0.65;
+        const viewportHeight = window.visualViewport?.height || window.innerHeight;
+        const triggerLine = viewportHeight * 0.65;
         const progress = Math.min(
           1,
           Math.max(0, (triggerLine - bounds.top) / Math.max(bounds.height, 1))
@@ -50,6 +55,7 @@ function useScrollTimeline(timelineRef, rowSelector) {
       updateProgress();
       window.addEventListener("scroll", updateProgress, { passive: true });
       window.addEventListener("resize", updateProgress, { passive: true });
+      window.visualViewport?.addEventListener("resize", updateProgress, { passive: true });
 
       const resizeObserver = "ResizeObserver" in window
         ? new ResizeObserver(updateProgress)
@@ -61,6 +67,7 @@ function useScrollTimeline(timelineRef, rowSelector) {
         resizeObserver?.disconnect();
         window.removeEventListener("scroll", updateProgress);
         window.removeEventListener("resize", updateProgress);
+        window.visualViewport?.removeEventListener("resize", updateProgress);
         if (frameId) window.cancelAnimationFrame(frameId);
       };
     }

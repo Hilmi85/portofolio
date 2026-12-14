@@ -74,10 +74,7 @@ function Experience() {
                         <article
                             key={`${experience.company}-${experience.period}`}
                             className="experience-row grid grid-cols-[36px_1fr] gap-5 border-b border-neutral-200 py-9 md:grid-cols-[120px_1fr_180px] md:gap-12 md:px-4"
-                            style={{
-                                "--row-delay": `${index * 80}ms`,
-                                "--row-delay-mobile": `${index * 55}ms`,
-                            }}
+                            style={{ "--row-delay": `${index * 80}ms` }}
                         >
                             {/* NUMBER */}
                             <div className="experience-row__marker font-mono text-xs text-neutral-400">
