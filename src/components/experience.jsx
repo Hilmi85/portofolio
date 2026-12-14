@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
+import useScrollTimeline from "../hooks/useScrollTimeline";
 
 const experiences = [
     {
@@ -40,32 +41,7 @@ const experiences = [
 
 function Experience() {
     const experienceRef = useRef(null);
-
-    useEffect(() => {
-        const timeline = experienceRef.current;
-        const rows = timeline?.querySelectorAll(".experience-row");
-        if (!timeline || !rows?.length) return;
-        const revealItems = [timeline, ...rows];
-
-        if (!("IntersectionObserver" in window)) {
-            revealItems.forEach((item) => item.classList.add("is-visible"));
-            return;
-        }
-
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (!entry.isIntersecting) return;
-                    entry.target.classList.add("is-visible");
-                    observer.unobserve(entry.target);
-                });
-            },
-            { threshold: 0.12, rootMargin: "0px 0px -36px 0px" }
-        );
-
-        revealItems.forEach((item) => observer.observe(item));
-        return () => observer.disconnect();
-    }, []);
+    useScrollTimeline(experienceRef, ".experience-row");
 
     return (
         <section
@@ -77,7 +53,7 @@ function Experience() {
                 {/* SECTION HEADER */}
                 <div className="mb-16 flex flex-col gap-4 md:mb-20 md:flex-row md:items-end md:justify-between">
                     <div>
-                        <p className="mb-4 text-xs font-medium uppercase tracking-[0.2em] text-neutral-500">
+                        <p className="mb-4 font-mono text-xs font-medium uppercase tracking-[0.2em] text-neutral-500">
                             Career
                         </p>
 
@@ -98,10 +74,10 @@ function Experience() {
                         <article
                             key={`${experience.company}-${experience.period}`}
                             className="experience-row grid grid-cols-[36px_1fr] gap-5 border-b border-neutral-200 py-9 md:grid-cols-[120px_1fr_180px] md:gap-12 md:px-4"
-                            style={{ "--row-delay": `${index * 90}ms` }}
+                            style={{ "--row-delay": `${index * 80}ms` }}
                         >
                             {/* NUMBER */}
-                            <div className="experience-row__marker text-xs text-neutral-400">
+                            <div className="experience-row__marker font-mono text-xs text-neutral-400">
                                 {String(index + 1).padStart(2, "0")}
                             </div>
 
@@ -135,7 +111,7 @@ function Experience() {
                             </div>
 
                             {/* PERIOD */}
-                            <div className="experience-row__period text-xs text-neutral-400 md:text-right">
+                            <div className="experience-row__period font-mono text-xs text-neutral-400 md:text-right">
                                 {experience.period}
                             </div>
                         </article>

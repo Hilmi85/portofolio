@@ -79,11 +79,11 @@ function Hero() {
     return (
         <section ref={heroRef} className="hero-section flex min-h-[650px] flex-col justify-between border-b border-neutral-200 py-28">
             <div>
-                <p className="hero-enter text-xs font-semibold tracking-[0.14em] text-neutral-500">
+                <p className="hero-enter font-mono text-xs font-semibold tracking-[0.14em] text-neutral-500">
                     INFORMATICS ENGINEERING GRADUATE
                 </p>
 
-                <h1 className="hero-title-parallax mt-20 font-sans text-[clamp(4rem,10vw,8rem)] font-medium leading-[0.9] tracking-[-0.07em]">
+                <h1 className="hero-title-parallax mt-20 font-display text-[clamp(4rem,10vw,8rem)] font-medium leading-[0.9] tracking-[-0.07em]">
                     <span className="hero-title-line">
                         <span className="hero-title-line__inner">Building things</span>
                     </span>

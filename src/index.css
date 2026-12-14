@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+}
+
 :root {
   color-scheme: light;
   --theme-page: #f7f7f5;
@@ -15,6 +21,8 @@
   --theme-action-text: #ffffff;
   --theme-card-bg: #ffffff;
   --theme-accent: #078984;
+  --timeline-accent: #007f77;
+  --timeline-glow: rgb(0 193 174 / 82%);
   --touch-trail-color: #008f5d;
   --touch-trail-glow: rgb(0 170 110 / 42%);
   --theme-modal-backdrop: rgb(23 23 23 / 88%);
@@ -38,6 +46,8 @@
   --theme-action-text: #10110f;
   --theme-card-bg: #191a18;
   --theme-accent: #1dc3ba;
+  --timeline-accent: #66ffe6;
+  --timeline-glow: rgb(102 255 230 / 90%);
   --touch-trail-color: #5eead4;
   --touch-trail-glow: rgb(94 234 212 / 44%);
   --theme-modal-backdrop: rgb(0 0 0 / 94%);
@@ -61,7 +71,14 @@ body {
   min-width: 320px;
   background: var(--theme-page);
   color: var(--theme-text);
+  font-family: var(--font-sans);
   transition: background-color 320ms ease, color 320ms ease;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
 }
 
 .site-cursor-spotlight {
@@ -687,33 +704,56 @@ html[data-theme="dark"] [class~="focus-visible:outline-neutral-900"]:focus-visib
 /* Editorial timeline details for the personal story. */
 .education-timeline,
 .experience-timeline {
+  --timeline-progress: 0;
   position: relative;
   isolation: isolate;
 }
 
-.education-timeline::before {
+.education-timeline::before,
+.experience-timeline::before {
   position: absolute;
+  z-index: -1;
   top: 0;
   bottom: 0;
-  left: 15px;
-  width: 1px;
-  background: linear-gradient(180deg, var(--theme-accent), var(--theme-border) 85%);
+  width: 2px;
+  background: var(--theme-border);
   content: "";
-  opacity: 0.6;
-  transform: scaleY(0);
-  transform-origin: top;
-  transition: transform 820ms var(--motion-ease-out);
+  opacity: 0.45;
 }
 
-.education-timeline.is-visible::before {
-  transform: scaleY(1);
+.education-timeline::after,
+.experience-timeline::after {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  content: "";
+  opacity: 1;
+  transform: scaleY(var(--timeline-progress));
+  transform-origin: top;
+  transition: transform 140ms linear;
+  filter: drop-shadow(0 0 7px var(--timeline-glow)) drop-shadow(0 0 15px var(--timeline-glow));
+  background: var(--timeline-accent);
+}
+
+.education-timeline::before {
+  left: 15px;
+}
+
+.education-timeline::after {
+  left: 15px;
 }
 
 .education-row {
   position: relative;
-  opacity: 0.84;
-  transform: translateY(9px);
-  transition: opacity 580ms ease, transform 580ms var(--motion-ease-out);
+  opacity: 0.12;
+  filter: blur(6px);
+  transform: translate3d(22px, 24px, 0) scale(0.985);
+  transition:
+    opacity 760ms ease,
+    filter 760ms ease,
+    transform 760ms var(--motion-ease-out);
 }
 
 .education-row:nth-child(2) { transition-delay: 80ms; }
@@ -722,7 +762,8 @@ html[data-theme="dark"] [class~="focus-visible:outline-neutral-900"]:focus-visib
 
 .education-row.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  filter: blur(0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .education-row__level,
@@ -749,15 +790,29 @@ html[data-theme="dark"] [class~="focus-visible:outline-neutral-900"]:focus-visib
   border: 1px solid var(--theme-border);
   border-radius: 50%;
   background: var(--theme-page);
-  transform: scale(0.84);
-  transition: border-color 280ms ease, color 280ms ease, box-shadow 280ms ease, transform 280ms var(--motion-ease-out);
+  transform: scale(0.62);
+  transition: border-color 420ms ease, color 420ms ease, box-shadow 520ms ease, transform 620ms var(--motion-ease-out);
 }
 
 .education-row.is-visible .education-row__index {
-  border-color: var(--theme-accent);
-  color: var(--theme-accent);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--theme-accent) 10%, transparent);
-  transform: scale(1);
+  border-color: var(--timeline-accent);
+  color: var(--timeline-accent);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--timeline-accent) 20%, transparent), 0 0 20px var(--timeline-glow);
+  transform: scale(1.08);
+  animation: timeline-marker-glow 900ms var(--motion-ease-out) both;
+}
+
+@keyframes timeline-marker-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--timeline-accent) 20%, transparent), 0 0 20px var(--timeline-glow);
+  }
+
+  45% {
+    box-shadow:
+      0 0 0 11px color-mix(in srgb, var(--timeline-accent) 30%, transparent),
+      0 0 28px var(--timeline-glow);
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -766,8 +821,8 @@ html[data-theme="dark"] [class~="focus-visible:outline-neutral-900"]:focus-visib
   }
 
   .education-row:hover .education-row__index {
-    border-color: var(--theme-accent);
-    color: var(--theme-accent);
+    border-color: var(--timeline-accent);
+    color: var(--timeline-accent);
     transform: scale(1.08);
   }
 }
@@ -800,38 +855,29 @@ html[data-theme="dark"] [class~="focus-visible:outline-neutral-900"]:focus-visib
 
 /* Experience timeline: a calm spine with a marker for each role. */
 .experience-timeline::before {
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  bottom: 0;
   left: 17px;
-  width: 1px;
-  background: linear-gradient(180deg, var(--theme-accent), var(--theme-border) 82%);
-  content: "";
-  opacity: 0.55;
-  transform: scaleY(0);
-  transform-origin: top;
-  transition: transform 820ms var(--motion-ease-out);
 }
 
-.experience-timeline.is-visible::before {
-  transform: scaleY(1);
+.experience-timeline::after {
+  left: 17px;
 }
 
 .experience-row {
   position: relative;
-  opacity: 0.78;
-  transform: translateY(10px);
+  opacity: 0.12;
+  filter: blur(6px);
+  transform: translate3d(22px, 24px, 0) scale(0.985);
   transition:
-    opacity 600ms ease,
-    transform 600ms var(--motion-ease-out),
-    background-color 300ms ease;
-  transition-delay: var(--row-delay, 0ms), var(--row-delay, 0ms), 0ms;
+    opacity 760ms ease,
+    filter 760ms ease,
+    transform 760ms var(--motion-ease-out);
+  transition-delay: var(--row-delay, 0ms), var(--row-delay, 0ms), var(--row-delay, 0ms);
 }
 
 .experience-row.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  filter: blur(0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .experience-row__marker {
@@ -844,15 +890,16 @@ html[data-theme="dark"] [class~="focus-visible:outline-neutral-900"]:focus-visib
   border: 1px solid var(--theme-border);
   border-radius: 50%;
   background: var(--theme-page);
-  transform: scale(0.85);
-  transition: border-color 280ms ease, color 280ms ease, box-shadow 280ms ease, transform 280ms var(--motion-ease-out);
+  transform: scale(0.62);
+  transition: border-color 420ms ease, color 420ms ease, box-shadow 520ms ease, transform 620ms var(--motion-ease-out);
 }
 
 .experience-row.is-visible .experience-row__marker {
-  border-color: var(--theme-accent);
-  color: var(--theme-accent);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--theme-accent) 10%, transparent);
-  transform: scale(1);
+  border-color: var(--timeline-accent);
+  color: var(--timeline-accent);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--timeline-accent) 20%, transparent), 0 0 20px var(--timeline-glow);
+  transform: scale(1.08);
+  animation: timeline-marker-glow 900ms var(--motion-ease-out) both;
 }
 
 .experience-row__content {
@@ -866,12 +913,19 @@ html[data-theme="dark"] [class~="focus-visible:outline-neutral-900"]:focus-visib
 
 @media (hover: hover) and (pointer: fine) {
   .experience-row:hover {
-    background-color: color-mix(in srgb, var(--theme-surface-soft) 62%, transparent);
+    translate: 3px 0;
+  }
+
+  .experience-row:hover .experience-row__marker {
+    border-color: var(--timeline-accent);
+    color: var(--timeline-accent);
+    transform: scale(1.08);
   }
 }
 
 @media (min-width: 768px) {
-  .experience-timeline::before { left: 34px; }
+  .experience-timeline::before,
+  .experience-timeline::after { left: 34px; }
 
   .experience-row__period {
     grid-column: 3;
@@ -1004,7 +1058,7 @@ html[data-theme="dark"] [class~="focus-visible:outline-neutral-900"]:focus-visib
   align-items: center;
   gap: 0.8rem;
   color: currentColor;
-  font: 600 9px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 600 9px/1 var(--font-mono);
   letter-spacing: 0.14em;
   opacity: 0.58;
 }
@@ -1231,7 +1285,9 @@ html[data-theme="dark"] .skills-tile--5 {
   .text-reveal,
   .text-reveal.is-visible,
   .education-timeline::before,
+  .education-timeline::after,
   .experience-timeline::before,
+  .experience-timeline::after,
   .education-row__institution,
   .education-row__detail,
   .education-row,
@@ -1254,6 +1310,8 @@ html[data-theme="dark"] .skills-tile--5 {
   .experience-row__marker {
     box-shadow: none;
     transform: none;
+    animation: none;
+    transition: none;
   }
 
   .text-reveal {
@@ -1268,12 +1326,15 @@ html[data-theme="dark"] .skills-tile--5 {
     translate: none;
   }
 
-  .education-row:hover {
+  .education-row:hover,
+  .experience-row:hover {
     translate: none;
   }
 
   .education-row:hover .education-row__index,
+  .experience-row:hover .experience-row__marker,
   .education-row:hover,
+  .experience-row:hover,
   .skills-tile:hover,
   .skills-tile:focus-visible,
   .skill-chip:hover,

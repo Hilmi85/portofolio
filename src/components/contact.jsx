@@ -33,11 +33,11 @@ function Contact() {
       id="contact"
       className="border-b border-neutral-200 py-32 md:py-40"
     >
-      <p className="text-xs font-semibold tracking-[0.14em] text-neutral-500">
+      <p className="font-mono text-xs font-semibold tracking-[0.14em] text-neutral-500">
         GET IN TOUCH
       </p>
 
-      <h2 className="contact-heading mt-12 font-sans text-[clamp(3rem,8vw,6.25rem)] font-medium leading-[0.95] tracking-[-0.06em]">
+      <h2 className="contact-heading mt-12 font-display text-[clamp(3rem,8vw,6.25rem)] font-medium leading-[0.95] tracking-[-0.06em]">
         <span className="contact-reveal-item">Let's build something</span>
         <span className="contact-reveal-item text-neutral-400" style={{ "--contact-delay": "100ms" }}>
           together.

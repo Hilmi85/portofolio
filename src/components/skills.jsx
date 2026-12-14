@@ -321,7 +321,7 @@ function Skills() {
       <div ref={gridRef} className="mx-auto max-w-7xl">
         <div className="mb-12 flex flex-col gap-4 md:mb-16 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="mb-4 text-xs font-medium uppercase tracking-[0.2em] text-neutral-500">
+            <p className="mb-4 font-mono text-xs font-medium uppercase tracking-[0.2em] text-neutral-500">
               Expertise / 06 disciplines
             </p>
             <h2 className="text-reveal text-4xl font-medium tracking-tight text-neutral-950 md:text-6xl">
@@ -348,7 +348,7 @@ function Skills() {
             >
               <div className="skills-tile__glow" aria-hidden="true" />
               <div className="skills-tile__content">
-                <div className="skills-tile__eyebrow">
+                <div className="skills-tile__eyebrow font-mono">
                   <span>{String(index + 1).padStart(2, "0")} / DISCIPLINE</span>
                   <span className="skills-tile__rule" aria-hidden="true" />
                 </div>

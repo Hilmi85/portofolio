@@ -231,7 +231,7 @@ function Projects() {
                     {/* SECTION HEADER */}
                     <div className="scroll-reveal mb-16 flex flex-col gap-4 md:mb-20 md:flex-row md:items-end md:justify-between">
                         <div>
-                            <p className="mb-4 text-xs font-medium uppercase tracking-[0.2em] text-neutral-500">
+                            <p className="mb-4 font-mono text-xs font-medium uppercase tracking-[0.2em] text-neutral-500">
                                 Selected Work
                             </p>
 
@@ -290,7 +290,7 @@ function Projects() {
                             >
 
                                 {/* PROJECT META */}
-                                <div className="mb-6 flex items-center justify-between gap-4 text-xs uppercase tracking-[0.12em]">
+                                <div className="mb-6 flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.12em]">
                                     <div className="flex items-center gap-4">
                                         <span className="text-neutral-400">
                                             {project.number}
