@@ -359,7 +359,7 @@ function Projects() {
                                         </div>
 
                                         {/* FINANCE APP SCREENSHOTS */}
-                                        <div className="project-gallery-scroll relative flex min-h-[420px] snap-x snap-mandatory items-center gap-4 overflow-x-auto overscroll-x-contain px-5 pb-8 pt-14 touch-pan-x scroll-smooth md:block md:min-h-[560px] md:overflow-visible md:px-0 md:py-0">
+                                        <div className="project-gallery-scroll relative flex min-h-[420px] snap-x snap-mandatory items-center gap-4 overflow-x-auto overscroll-x-contain px-5 pb-8 pt-14 touch-auto scroll-smooth md:block md:min-h-[560px] md:overflow-visible md:px-0 md:py-0">
 
                                                 {/* LOGIN SCREEN */}
                                                 <button
@@ -426,7 +426,7 @@ function Projects() {
                                             Swipe to explore · 3 screens
                                         </div>
 
-                                        <div className="project-gallery-scroll relative flex min-h-[420px] snap-x snap-mandatory items-center gap-4 overflow-x-auto overscroll-x-contain px-5 pb-8 pt-14 touch-pan-x scroll-smooth md:block md:min-h-[560px] md:overflow-visible md:px-0 md:py-0">
+                                        <div className="project-gallery-scroll relative flex min-h-[420px] snap-x snap-mandatory items-center gap-4 overflow-x-auto overscroll-x-contain px-5 pb-8 pt-14 touch-auto scroll-smooth md:block md:min-h-[560px] md:overflow-visible md:px-0 md:py-0">
                                             {project.images.map((image, index) => {
                                                 const placements = [
                                                     "relative order-2 z-30 mx-0 w-[86%] max-w-[420px] shrink-0 snap-center -rotate-2 md:order-none md:absolute md:bottom-[8%] md:left-[4%] md:mx-auto md:w-[38%] md:max-w-none md:snap-none md:-rotate-6",
@@ -489,7 +489,7 @@ function Projects() {
                                             Swipe to explore · 3 screens
                                         </div>
 
-                                        <div className="project-gallery-scroll relative flex min-h-[420px] snap-x snap-mandatory items-center gap-4 overflow-x-auto overscroll-x-contain px-5 pb-8 pt-14 touch-pan-x scroll-smooth md:block md:min-h-[560px] md:overflow-visible md:px-0 md:py-0">
+                                        <div className="project-gallery-scroll relative flex min-h-[420px] snap-x snap-mandatory items-center gap-4 overflow-x-auto overscroll-x-contain px-5 pb-8 pt-14 touch-auto scroll-smooth md:block md:min-h-[560px] md:overflow-visible md:px-0 md:py-0">
                                             {project.images.map((image, index) => {
                                                 const placements = [
                                                     "relative order-1 z-40 mx-0 w-[86%] max-w-[420px] shrink-0 snap-center -rotate-1 md:order-none md:absolute md:left-[5%] md:top-[20%] md:w-[60%] md:max-w-none md:snap-none md:-rotate-2",
@@ -554,7 +554,7 @@ function Projects() {
                                             Swipe to explore · 2 screens
                                         </div>
 
-                                        <div className="project-gallery-scroll relative flex min-h-[420px] snap-x snap-mandatory items-center gap-4 overflow-x-auto overscroll-x-contain px-5 pb-8 pt-14 touch-pan-x scroll-smooth md:block md:min-h-[560px] md:overflow-visible md:px-0 md:py-0">
+                                        <div className="project-gallery-scroll relative flex min-h-[420px] snap-x snap-mandatory items-center gap-4 overflow-x-auto overscroll-x-contain px-5 pb-8 pt-14 touch-auto scroll-smooth md:block md:min-h-[560px] md:overflow-visible md:px-0 md:py-0">
                                             {project.images.map((image, index) => {
                                                 const placements = [
                                                     "relative order-1 z-20 mx-0 w-[86%] max-w-[420px] shrink-0 snap-center -rotate-1 md:order-none md:absolute md:left-[6%] md:top-[19%] md:w-[72%] md:max-w-none md:snap-none md:-rotate-1",
@@ -621,7 +621,7 @@ function Projects() {
                                             Swipe to explore · 3 screens
                                         </div>
 
-                                        <div className="project-aura-gallery project-gallery-scroll relative flex min-h-[500px] snap-x snap-mandatory items-center gap-4 overflow-x-auto overscroll-x-contain px-5 pb-8 pt-16 touch-pan-x scroll-smooth md:block md:min-h-[660px] md:overflow-visible md:px-0 md:py-0">
+                                        <div className="project-aura-gallery project-gallery-scroll relative flex min-h-[500px] snap-x snap-mandatory items-center gap-4 overflow-x-auto overscroll-x-contain px-5 pb-8 pt-16 touch-auto scroll-smooth md:block md:min-h-[660px] md:overflow-visible md:px-0 md:py-0">
                                             {project.images.map((image, index) => {
                                                 const placements = [
                                                     "relative order-1 z-10 mx-0 w-[76%] max-w-[270px] shrink-0 snap-center -rotate-2 md:order-none md:absolute md:left-[12%] md:top-[7%] md:w-[23%] md:max-w-none md:snap-none md:-rotate-3",
@@ -687,7 +687,7 @@ function Projects() {
 
                                         {/* DESKTOP SCREENSHOTS */}
                                         <div className="relative flex min-h-[420px] items-center justify-center px-3 pb-8 pt-14 md:min-h-[520px] md:px-16 md:py-12">
-                                            <div className="project-gallery-scroll relative flex w-full max-w-5xl snap-x snap-mandatory items-center gap-4 overflow-x-auto overscroll-x-contain px-2 touch-pan-x scroll-smooth md:block md:overflow-visible md:px-0">
+                                            <div className="project-gallery-scroll relative flex w-full max-w-5xl snap-x snap-mandatory items-center gap-4 overflow-x-auto overscroll-x-contain px-2 touch-auto scroll-smooth md:block md:overflow-visible md:px-0">
 
                                                 {/* LEFT SCREENSHOT */}
                                                 <button
