@@ -15,15 +15,30 @@ function CursorSpotlight() {
     useEffect(() => {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-        const isMotionSuppressedSurface = (target) =>
-            target instanceof Element &&
-            Boolean(target.closest(".project-image-tilt, .project-modal-image, [data-project-visual], .skills-tile"));
+        const isMotionSuppressedSurface = (target, x, y, includeProjectCards = false) => {
+            const surface = Number.isFinite(x) && Number.isFinite(y)
+                ? document.elementFromPoint(x, y) || target
+                : target;
+            const suppressedSurfaces = includeProjectCards
+                ? "#projects article, .project-image-tilt, .project-modal-image, [data-project-visual], .skills-tile"
+                : ".project-image-tilt, .project-modal-image, [data-project-visual], .skills-tile";
+
+            return surface instanceof Element && Boolean(
+                surface.closest(suppressedSurfaces)
+            );
+        };
 
         let frameId = 0;
+        let hideTimer = 0;
         let pointerX = 0;
         let pointerY = 0;
 
         const hideSpotlight = () => {
+            if (hideTimer) {
+                window.clearTimeout(hideTimer);
+                hideTimer = 0;
+            }
+
             if (frameId) {
                 window.cancelAnimationFrame(frameId);
                 frameId = 0;
@@ -54,25 +69,55 @@ function CursorSpotlight() {
 
         const updateSpotlight = (event) => {
             if (event.pointerType === "touch") return;
-            if (isMotionSuppressedSurface(event.target)) {
+            if (isMotionSuppressedSurface(event.target, event.clientX, event.clientY, true)) {
                 hideSpotlight();
                 return;
             }
             scheduleSpotlight(event.clientX, event.clientY);
         };
 
+        const updateTouchSpotlight = (event) => {
+            const touch = event.touches[0];
+            if (!touch) return;
+            if (isMotionSuppressedSurface(event.target, touch.clientX, touch.clientY, true)) {
+                hideSpotlight();
+                return;
+            }
+
+            if (hideTimer) {
+                window.clearTimeout(hideTimer);
+                hideTimer = 0;
+            }
+            scheduleSpotlight(touch.clientX, touch.clientY);
+        };
+
+        const handleTouchEnd = () => {
+            if (hideTimer) window.clearTimeout(hideTimer);
+            hideTimer = window.setTimeout(hideSpotlight, 260);
+        };
+
         const handlePointerOut = (event) => {
+            if (event.pointerType === "touch") return;
             if (!event.relatedTarget) hideSpotlight();
         };
 
         window.addEventListener("pointermove", updateSpotlight, { passive: true });
         window.addEventListener("pointerout", handlePointerOut);
+        window.addEventListener("touchstart", updateTouchSpotlight, { passive: true });
+        window.addEventListener("touchmove", updateTouchSpotlight, { passive: true });
+        window.addEventListener("touchend", handleTouchEnd, { passive: true });
+        window.addEventListener("touchcancel", handleTouchEnd, { passive: true });
         window.addEventListener("blur", hideSpotlight);
 
         return () => {
             window.removeEventListener("pointermove", updateSpotlight);
             window.removeEventListener("pointerout", handlePointerOut);
+            window.removeEventListener("touchstart", updateTouchSpotlight);
+            window.removeEventListener("touchmove", updateTouchSpotlight);
+            window.removeEventListener("touchend", handleTouchEnd);
+            window.removeEventListener("touchcancel", handleTouchEnd);
             window.removeEventListener("blur", hideSpotlight);
+            if (hideTimer) window.clearTimeout(hideTimer);
             if (frameId) window.cancelAnimationFrame(frameId);
         };
     }, []);
@@ -84,129 +129,6 @@ function CursorSpotlight() {
             data-active="false"
             className="site-cursor-spotlight"
         />
-    );
-}
-
-function TouchScrollTrail() {
-    const svgRef = useRef(null);
-    const glowPathRef = useRef(null);
-    const linePathRef = useRef(null);
-    const endPointRef = useRef(null);
-
-    useEffect(() => {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-        let points = [];
-        let frameId = 0;
-        let hideTimer = 0;
-        let clearTimer = 0;
-
-        const updateViewBox = () => {
-            svgRef.current?.setAttribute(
-                "viewBox",
-                `0 0 ${window.innerWidth} ${window.innerHeight}`
-            );
-        };
-
-        const renderPath = () => {
-            frameId = 0;
-            if (points.length < 2) return;
-
-            const path = points
-                .map(({ x, y }, index) => `${index === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`)
-                .join(" ");
-            glowPathRef.current?.setAttribute("d", path);
-            linePathRef.current?.setAttribute("d", path);
-            const lastPoint = points[points.length - 1];
-            endPointRef.current?.setAttribute("cx", lastPoint.x.toFixed(1));
-            endPointRef.current?.setAttribute("cy", lastPoint.y.toFixed(1));
-            svgRef.current?.setAttribute("data-visible", "true");
-        };
-
-        const scheduleRender = () => {
-            if (frameId) return;
-            frameId = window.requestAnimationFrame(renderPath);
-        };
-
-        const clearTrail = () => {
-            if (hideTimer) {
-                window.clearTimeout(hideTimer);
-                hideTimer = 0;
-            }
-            if (clearTimer) {
-                window.clearTimeout(clearTimer);
-                clearTimer = 0;
-            }
-            points = [];
-            svgRef.current?.setAttribute("data-visible", "false");
-            glowPathRef.current?.removeAttribute("d");
-            linePathRef.current?.removeAttribute("d");
-        };
-
-        const handleTouchStart = (event) => {
-            const touch = event.touches[0];
-            if (!touch) return;
-            clearTrail();
-            points = [{ x: touch.clientX, y: touch.clientY }];
-        };
-
-        const handleTouchMove = (event) => {
-            const touch = event.touches[0];
-            if (!touch) return;
-
-            const point = { x: touch.clientX, y: touch.clientY };
-            const lastPoint = points[points.length - 1];
-            if (lastPoint && Math.hypot(point.x - lastPoint.x, point.y - lastPoint.y) < 2) return;
-
-            points.push(point);
-            if (points.length > 56) points.shift();
-            scheduleRender();
-        };
-
-        const handleTouchEnd = () => {
-            if (hideTimer) window.clearTimeout(hideTimer);
-            if (clearTimer) window.clearTimeout(clearTimer);
-            hideTimer = window.setTimeout(() => {
-                hideTimer = 0;
-                svgRef.current?.setAttribute("data-visible", "false");
-                clearTimer = window.setTimeout(clearTrail, 420);
-            }, 900);
-        };
-
-        updateViewBox();
-        window.addEventListener("resize", updateViewBox, { passive: true });
-        window.visualViewport?.addEventListener("resize", updateViewBox, { passive: true });
-        window.addEventListener("touchstart", handleTouchStart, { passive: true });
-        window.addEventListener("touchmove", handleTouchMove, { passive: true });
-        window.addEventListener("touchend", handleTouchEnd, { passive: true });
-        window.addEventListener("touchcancel", handleTouchEnd, { passive: true });
-
-        return () => {
-            window.removeEventListener("resize", updateViewBox);
-            window.visualViewport?.removeEventListener("resize", updateViewBox);
-            window.removeEventListener("touchstart", handleTouchStart);
-            window.removeEventListener("touchmove", handleTouchMove);
-            window.removeEventListener("touchend", handleTouchEnd);
-            window.removeEventListener("touchcancel", handleTouchEnd);
-            if (frameId) window.cancelAnimationFrame(frameId);
-            if (hideTimer) window.clearTimeout(hideTimer);
-            if (clearTimer) window.clearTimeout(clearTimer);
-        };
-    }, []);
-
-    return (
-        <svg
-            ref={svgRef}
-            aria-hidden="true"
-            className="touch-scroll-trail"
-            data-visible="false"
-            viewBox="0 0 1 1"
-            preserveAspectRatio="none"
-        >
-            <path ref={glowPathRef} className="touch-scroll-trail__glow" />
-            <path ref={linePathRef} className="touch-scroll-trail__line" />
-            <circle ref={endPointRef} className="touch-scroll-trail__point" r="3.5" />
-        </svg>
     );
 }
 
@@ -334,7 +256,6 @@ function App() {
     return (
         <>
             <CursorSpotlight />
-            <TouchScrollTrail />
             <ScrollProgress />
             <div className="mx-auto w-[calc(100%-32px)] max-w-[1200px] md:w-[calc(100%-48px)]">
                 <Navbar

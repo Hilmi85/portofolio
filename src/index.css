@@ -23,8 +23,6 @@
   --theme-accent: #078984;
   --timeline-accent: #007f77;
   --timeline-glow: rgb(0 193 174 / 82%);
-  --touch-trail-color: #008f5d;
-  --touch-trail-glow: rgb(0 170 110 / 42%);
   --theme-modal-backdrop: rgb(23 23 23 / 88%);
   --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-enter-duration: 680ms;
@@ -48,8 +46,6 @@
   --theme-accent: #1dc3ba;
   --timeline-accent: #66ffe6;
   --timeline-glow: rgb(102 255 230 / 90%);
-  --touch-trail-color: #5eead4;
-  --touch-trail-glow: rgb(94 234 212 / 44%);
   --theme-modal-backdrop: rgb(0 0 0 / 94%);
 }
 
@@ -105,84 +101,41 @@ h3 {
   opacity: 1;
 }
 
-.touch-scroll-trail {
-  position: fixed;
-  z-index: 45;
-  inset: 0;
-  display: none;
-  width: 100vw;
-  height: 100vh;
-  overflow: visible;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 360ms ease;
-}
-
-.touch-scroll-trail[data-visible="true"] {
-  opacity: 1;
-}
-
-.touch-scroll-trail__glow,
-.touch-scroll-trail__line {
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.touch-scroll-trail__glow {
-  stroke: var(--touch-trail-glow);
-  stroke-width: 12;
-  filter: blur(5px);
-}
-
-.touch-scroll-trail__line {
-  stroke: var(--touch-trail-color);
-  stroke-width: 2.5;
-}
-
-.touch-scroll-trail__point {
-  fill: var(--touch-trail-color);
-  filter: drop-shadow(0 0 6px var(--touch-trail-glow));
-}
-
-@media (max-width: 767px) {
-  .touch-scroll-trail {
-    display: block;
-    height: 100dvh;
-  }
-}
-
-@media (max-width: 767px) and (pointer: coarse) {
-  .site-cursor-spotlight {
-    display: none;
-  }
-}
-
 @media (pointer: coarse) {
   .site-cursor-spotlight {
-    top: -150px;
-    left: -150px;
-    width: 300px;
-    height: 300px;
+    top: -132px;
+    left: -132px;
+    width: 264px;
+    height: 264px;
+    background: radial-gradient(
+      circle at center,
+      rgb(8 167 160 / 28%),
+      rgb(8 167 160 / 12%) 43%,
+      transparent 76%
+    );
   }
 
   :root:not([data-theme="dark"]) .site-cursor-spotlight {
-    top: -170px;
-    left: -170px;
-    width: 340px;
-    height: 340px;
     background: radial-gradient(
       circle at center,
-      rgb(0 170 110 / 44%),
-      rgb(0 170 110 / 22%) 45%,
+      rgb(0 143 93 / 38%),
+      rgb(0 143 93 / 15%) 44%,
+      transparent 76%
+    );
+  }
+
+  :root[data-theme="dark"] .site-cursor-spotlight {
+    background: radial-gradient(
+      circle at center,
+      rgb(102 255 230 / 34%),
+      rgb(82 245 220 / 14%) 45%,
       transparent 76%
     );
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-cursor-spotlight,
-  .touch-scroll-trail {
+  .site-cursor-spotlight {
     display: none;
     transition: none;
   }
@@ -933,6 +886,60 @@ html[data-theme="dark"] [class~="focus-visible:outline-neutral-900"]:focus-visib
   }
 }
 
+@media (max-width: 767px) {
+  .education-row,
+  .experience-row {
+    opacity: 0.18;
+    filter: blur(4px);
+    transform: translate3d(8px, 12px, 0) scale(0.992);
+    transition-duration: 620ms, 620ms, 620ms;
+  }
+
+  .education-row.is-visible,
+  .experience-row.is-visible {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .education-row:nth-child(2) { transition-delay: 50ms; }
+  .education-row:nth-child(3) { transition-delay: 100ms; }
+  .education-row:nth-child(4) { transition-delay: 150ms; }
+
+  .experience-row {
+    transition-delay:
+      var(--row-delay-mobile, var(--row-delay, 0ms)),
+      var(--row-delay-mobile, var(--row-delay, 0ms)),
+      var(--row-delay-mobile, var(--row-delay, 0ms));
+  }
+
+  .education-timeline::after,
+  .experience-timeline::after {
+    filter: drop-shadow(0 0 4px var(--timeline-glow)) drop-shadow(0 0 9px var(--timeline-glow));
+  }
+
+  .experience-timeline::before,
+  .experience-timeline::after {
+    left: 15px;
+  }
+
+  .experience-row__marker {
+    width: 32px;
+    height: 32px;
+  }
+
+  .education-row__index,
+  .experience-row__marker {
+    transition-duration: 320ms, 320ms, 380ms, 460ms;
+  }
+
+  .education-row.is-visible .education-row__index,
+  .experience-row.is-visible .experience-row__marker {
+    transform: scale(1.04);
+    animation-duration: 680ms;
+  }
+}
+
 /* The six skills disciplines share a checkerboard-like editorial grid. */
 .skills-grid {
   grid-auto-rows: minmax(188px, auto);
@@ -1028,20 +1035,6 @@ html[data-theme="dark"] [class~="focus-visible:outline-neutral-900"]:focus-visib
     filter: blur(0);
     transform: translateY(0);
   }
-}
-
-.skills-tile__glow {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: radial-gradient(
-    300px circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
-    color-mix(in srgb, var(--theme-accent) 18%, transparent),
-    transparent 72%
-  );
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 280ms ease;
 }
 
 .skills-tile__content {
@@ -1154,11 +1147,6 @@ html[data-theme="dark"] [class~="focus-visible:outline-neutral-900"]:focus-visib
     box-shadow: 0 14px 34px rgb(10 18 16 / 9%);
     transform: translateY(-2px) scale(1);
     transition-delay: 0ms;
-  }
-
-  .skills-tile:hover .skills-tile__glow,
-  .skills-tile:focus-visible .skills-tile__glow {
-    opacity: 1;
   }
 
   .skill-chip:hover {

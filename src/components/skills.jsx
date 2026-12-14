@@ -250,8 +250,6 @@ function SkillIcon({ name }) {
 
 function Skills() {
   const gridRef = useRef(null);
-  const frameRef = useRef(0);
-  const pointerRef = useRef(null);
 
   useEffect(() => {
     const revealItems = gridRef.current?.querySelectorAll(".skills-tile, .text-reveal");
@@ -272,46 +270,9 @@ function Skills() {
       );
 
       revealItems.forEach((item) => observer.observe(item));
-      return () => {
-        observer.disconnect();
-        if (frameRef.current) window.cancelAnimationFrame(frameRef.current);
-      };
+      return () => observer.disconnect();
     }
-
-    return () => {
-      if (frameRef.current) window.cancelAnimationFrame(frameRef.current);
-    };
   }, []);
-
-  const handleCardPointer = (event) => {
-    if (event.pointerType === "touch") return;
-
-    pointerRef.current = {
-      target: event.currentTarget,
-      clientX: event.clientX,
-      clientY: event.clientY,
-    };
-    if (frameRef.current) return;
-
-    frameRef.current = window.requestAnimationFrame(() => {
-      frameRef.current = 0;
-      const pointer = pointerRef.current;
-      if (!pointer?.target.isConnected) return;
-      const bounds = pointer.target.getBoundingClientRect();
-      pointer.target.style.setProperty("--pointer-x", `${pointer.clientX - bounds.left}px`);
-      pointer.target.style.setProperty("--pointer-y", `${pointer.clientY - bounds.top}px`);
-    });
-  };
-
-  const resetCardPointer = (event) => {
-    if (frameRef.current) {
-      window.cancelAnimationFrame(frameRef.current);
-      frameRef.current = 0;
-    }
-    pointerRef.current = null;
-    event.currentTarget.style.removeProperty("--pointer-x");
-    event.currentTarget.style.removeProperty("--pointer-y");
-  };
 
   return (
     <section
@@ -341,12 +302,9 @@ function Skills() {
             <article
               key={group.category}
               tabIndex={0}
-              onPointerMove={handleCardPointer}
-              onPointerLeave={resetCardPointer}
               className={`skills-tile skills-tile--${index}`}
               style={{ "--tile-delay": `${index * 60}ms` }}
             >
-              <div className="skills-tile__glow" aria-hidden="true" />
               <div className="skills-tile__content">
                 <div className="skills-tile__eyebrow font-mono">
                   <span>{String(index + 1).padStart(2, "0")} / DISCIPLINE</span>
