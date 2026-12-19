@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import InteractiveLetters from "./interactive-letters";
 
 const projects = [
     {
@@ -141,6 +142,10 @@ const getProjectCount = (filterValue) =>
         : projects.filter((project) => project.filter === filterValue).length;
 
 function Projects() {
+    const projectTrackRef = useRef(null);
+    const projectRouteRef = useRef(null);
+    const projectProgressRef = useRef(null);
+    const projectDotRef = useRef(null);
     const [selectedImage, setSelectedImage] = useState(null);
     const [isModalClosing, setIsModalClosing] = useState(false);
     const [activeFilter, setActiveFilter] = useState("All");
@@ -220,6 +225,107 @@ function Projects() {
         return () => observer.disconnect();
     }, [activeFilter]);
 
+    useEffect(() => {
+        const track = projectTrackRef.current;
+        const route = projectRouteRef.current;
+        const progressPath = projectProgressRef.current;
+        const dot = projectDotRef.current;
+        if (!track || !route || !progressPath || !dot) return;
+
+        const anchors = [...track.querySelectorAll(".project-path-anchor")];
+        const nodes = [...route.querySelectorAll("[data-project-path-node]")];
+        const dotHalo = route.querySelector(".project-scroll-path__dot-halo");
+        if (anchors.length < 2) return;
+
+        let points = [];
+        let pathLength = 0;
+        let frameId = 0;
+
+        const updateProgress = () => {
+            if (!points.length || !pathLength) return;
+            const trackBounds = track.getBoundingClientRect();
+            const firstY = trackBounds.top + window.scrollY + points[0].y;
+            const lastY = trackBounds.top + window.scrollY + points[points.length - 1].y;
+            const start = firstY - window.innerHeight * 0.72;
+            const end = lastY - window.innerHeight * 0.42;
+            const progress = Math.max(0, Math.min(1, (window.scrollY - start) / Math.max(end - start, 1)));
+            const position = progressPath.getPointAtLength(pathLength * progress);
+
+            progressPath.style.strokeDashoffset = `${pathLength * (1 - progress)}`;
+            dot.setAttribute("cx", String(position.x));
+            dot.setAttribute("cy", String(position.y));
+            dot.style.opacity = progress > 0.002 ? "1" : "0";
+            dotHalo?.setAttribute("cx", String(position.x));
+            dotHalo?.setAttribute("cy", String(position.y));
+            if (dotHalo) dotHalo.style.opacity = progress > 0.002 ? "0.22" : "0";
+
+            nodes.forEach((node, index) => {
+                node.classList.toggle("is-active", progress >= index / (nodes.length - 1) - 0.025);
+            });
+        };
+
+        const measureRoute = () => {
+            const bounds = track.getBoundingClientRect();
+            points = anchors.map((anchor) => {
+                const anchorBounds = anchor.getBoundingClientRect();
+                return {
+                    x: anchorBounds.left - bounds.left + anchorBounds.width / 2,
+                    y: anchorBounds.top - bounds.top + track.scrollTop + anchorBounds.height / 2,
+                };
+            });
+
+            const amplitude = Math.min(18, Math.max(8, points[0].x * 0.5));
+            let pathData = `M ${points[0].x} ${points[0].y}`;
+            for (let index = 1; index < points.length; index += 1) {
+                const previous = points[index - 1];
+                const current = points[index];
+                const segment = current.y - previous.y;
+                const bend = index % 2 === 0 ? -amplitude : amplitude;
+                pathData += ` C ${previous.x + bend} ${previous.y + segment * 0.34}, ${current.x + bend} ${previous.y + segment * 0.66}, ${current.x} ${current.y}`;
+            }
+
+            route.setAttribute("viewBox", `0 0 ${Math.max(track.clientWidth, 1)} ${Math.max(track.scrollHeight, 1)}`);
+            route.querySelectorAll("path").forEach((path) => path.setAttribute("d", pathData));
+            nodes.forEach((node, index) => {
+                node.setAttribute("cx", String(points[index].x));
+                node.setAttribute("cy", String(points[index].y));
+            });
+            pathLength = progressPath.getTotalLength();
+            progressPath.style.strokeDasharray = String(pathLength);
+            progressPath.style.strokeDashoffset = String(pathLength);
+            route.style.visibility = "visible";
+
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                progressPath.style.strokeDashoffset = "0";
+                return;
+            }
+            updateProgress();
+        };
+
+        const scheduleProgress = () => {
+            if (frameId) return;
+            frameId = window.requestAnimationFrame(() => {
+                frameId = 0;
+                updateProgress();
+            });
+        };
+
+        const resizeObserver = "ResizeObserver" in window ? new ResizeObserver(measureRoute) : null;
+        resizeObserver?.observe(track);
+        window.addEventListener("resize", measureRoute);
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            window.addEventListener("scroll", scheduleProgress, { passive: true });
+        }
+        measureRoute();
+
+        return () => {
+            resizeObserver?.disconnect();
+            window.removeEventListener("resize", measureRoute);
+            window.removeEventListener("scroll", scheduleProgress);
+            if (frameId) window.cancelAnimationFrame(frameId);
+        };
+    }, [activeFilter]);
+
     return (
         <>
             <section
@@ -235,8 +341,8 @@ function Projects() {
                                 Selected Work
                             </p>
 
-                            <h2 className="text-4xl font-medium tracking-tight text-neutral-950 md:text-6xl">
-                                Projects
+                            <h2 aria-label="Projects" className="text-4xl font-medium tracking-tight text-neutral-950 md:text-6xl">
+                                <InteractiveLetters text="Projects" />
                             </h2>
                         </div>
 
@@ -279,15 +385,41 @@ function Projects() {
 
                     {/* PROJECT LIST */}
                     <div
+                        ref={projectTrackRef}
                         key={activeFilter}
-                        className="space-y-24 md:space-y-32"
+                        className="project-scroll-track relative pl-8 md:pl-14"
                     >
+                        {visibleProjects.length > 1 && (
+                            <svg
+                                ref={projectRouteRef}
+                                className="project-scroll-path"
+                                aria-hidden="true"
+                                preserveAspectRatio="none"
+                            >
+                                <path className="project-scroll-path__track" />
+                                <path
+                                    ref={projectProgressRef}
+                                    className="project-scroll-path__progress"
+                                />
+                                {visibleProjects.map((project) => (
+                                    <circle
+                                        key={project.number}
+                                        className="project-scroll-path__node"
+                                        data-project-path-node
+                                        r="4"
+                                    />
+                                ))}
+                                <circle className="project-scroll-path__dot-halo" r="12" />
+                                <circle ref={projectDotRef} className="project-scroll-path__dot" r="5" />
+                            </svg>
+                        )}
                         {visibleProjects.map((project, index) => (
                             <article
                                 key={project.number}
-                                className="scroll-reveal"
+                                className="scroll-reveal relative z-[1]"
                                 style={{ "--reveal-delay": `${index * 90}ms` }}
                             >
+                                <span className="project-path-anchor" aria-hidden="true" />
 
                                 {/* PROJECT META */}
                                 <div className="mb-6 flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.12em]">
@@ -741,8 +873,8 @@ function Projects() {
                                     {/* TITLE + DESCRIPTION + TAGS */}
                                     <div className="max-w-3xl">
 
-                                        <h3 className="text-3xl font-medium tracking-tight text-neutral-950 md:text-4xl">
-                                            {project.title}
+                                        <h3 aria-label={project.title} className="text-3xl font-medium tracking-tight text-neutral-950 md:text-4xl">
+                                            <InteractiveLetters text={project.title} />
                                         </h3>
 
                                         <p className="mt-4 max-w-2xl text-sm leading-6 text-neutral-500 md:text-base">

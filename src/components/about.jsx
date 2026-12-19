@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import useScrollTimeline from "../hooks/useScrollTimeline";
+import InteractiveLetters from "./interactive-letters";
 
 function About() {
   const aboutRef = useRef(null);
@@ -19,10 +20,16 @@ function About() {
       </div>
 
       <div>
-        <h2 className="about-intro max-w-3xl font-display text-[clamp(2.5rem,5vw,3.875rem)] font-medium leading-[1.05] tracking-[-0.05em]">
-          An Informatics Engineering graduate with experience in{" "}
-          <span className="text-neutral-400">
-            web development, IT support, customer service, and production operations.
+        <h2
+          aria-label="An Informatics Engineering graduate with experience in web development, IT support, customer service, and production operations."
+          className="about-intro max-w-3xl font-display text-[clamp(2.5rem,5vw,3.875rem)] font-medium leading-[1.05] tracking-[-0.05em]"
+        >
+          <span aria-hidden="true">
+            <InteractiveLetters text="An Informatics Engineering graduate with experience in" />{" "}
+            <InteractiveLetters
+              text="web development, IT support, customer service, and production operations."
+              className="text-neutral-400"
+            />
           </span>
         </h2>
 
@@ -50,6 +57,10 @@ function About() {
           </p>
 
           <div ref={educationRef} className="education-timeline border-t border-neutral-200">
+            <span
+              className="timeline-progress-dot education-timeline__progress-dot"
+              aria-hidden="true"
+            />
             <div className="education-row grid grid-cols-[36px_1fr] gap-x-4 gap-y-3 border-b border-neutral-200 py-7 md:grid-cols-[50px_180px_1fr] md:gap-8">
               <span className="education-row__index font-mono text-xs text-neutral-400">01</span>
 
@@ -58,8 +69,8 @@ function About() {
               </span>
 
               <div className="education-row__content">
-                <h3 className="education-row__institution font-display text-xl font-medium tracking-tight">
-                  Darul Ulum University, Jombang
+                <h3 aria-label="Darul Ulum University, Jombang" className="education-row__institution font-display text-xl font-medium tracking-tight">
+                  <InteractiveLetters text="Darul Ulum University, Jombang" />
                 </h3>
 
                 <p className="education-row__detail mt-2 text-sm leading-6 text-neutral-500">
@@ -76,8 +87,8 @@ function About() {
               </span>
 
               <div className="education-row__content">
-                <h3 className="education-row__institution font-display text-xl font-medium tracking-tight">
-                  SMA Negeri 2 Pasuruan
+                <h3 aria-label="SMA Negeri 2 Pasuruan" className="education-row__institution font-display text-xl font-medium tracking-tight">
+                  <InteractiveLetters text="SMA Negeri 2 Pasuruan" />
                 </h3>
               </div>
             </div>
@@ -90,8 +101,8 @@ function About() {
               </span>
 
               <div className="education-row__content">
-                <h3 className="education-row__institution font-display text-xl font-medium tracking-tight">
-                  SMP Negeri 4 Pasuruan
+                <h3 aria-label="SMP Negeri 4 Pasuruan" className="education-row__institution font-display text-xl font-medium tracking-tight">
+                  <InteractiveLetters text="SMP Negeri 4 Pasuruan" />
                 </h3>
               </div>
             </div>
@@ -104,8 +115,8 @@ function About() {
               </span>
 
               <div className="education-row__content">
-                <h3 className="education-row__institution font-display text-xl font-medium tracking-tight">
-                  SD Negeri Kebonagung
+                <h3 aria-label="SD Negeri Kebonagung" className="education-row__institution font-display text-xl font-medium tracking-tight">
+                  <InteractiveLetters text="SD Negeri Kebonagung" />
                 </h3>
               </div>
             </div>

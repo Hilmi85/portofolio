@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import InteractiveLetters from "./interactive-letters";
 
 function Contact() {
   const contactRef = useRef(null);
@@ -37,10 +38,12 @@ function Contact() {
         GET IN TOUCH
       </p>
 
-      <h2 className="contact-heading mt-12 font-display text-[clamp(3rem,8vw,6.25rem)] font-medium leading-[0.95] tracking-[-0.06em]">
-        <span className="contact-reveal-item">Let's build something</span>
-        <span className="contact-reveal-item text-neutral-400" style={{ "--contact-delay": "100ms" }}>
-          together.
+      <h2 aria-label="Let's build something together." className="contact-heading mt-12 font-display text-[clamp(3rem,8vw,6.25rem)] font-medium leading-[0.95] tracking-[-0.06em]">
+        <span className="contact-reveal-item" aria-hidden="true">
+          <InteractiveLetters text="Let's build something" />
+        </span>
+        <span className="contact-reveal-item text-neutral-400" aria-hidden="true" style={{ "--contact-delay": "100ms" }}>
+          <InteractiveLetters text="together." />
         </span>
       </h2>
 

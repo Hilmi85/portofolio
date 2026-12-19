@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import InteractiveLetters from "./interactive-letters";
 
 const skills = [
   {
@@ -285,8 +286,8 @@ function Skills() {
             <p className="mb-4 font-mono text-xs font-medium uppercase tracking-[0.2em] text-neutral-500">
               Expertise / 06 disciplines
             </p>
-            <h2 className="text-reveal text-4xl font-medium tracking-tight text-neutral-950 md:text-6xl">
-              Skills
+            <h2 aria-label="Skills" className="text-reveal text-4xl font-medium tracking-tight text-neutral-950 md:text-6xl">
+              <InteractiveLetters text="Skills" />
             </h2>
           </div>
           <p className="max-w-md text-sm leading-6 text-neutral-500 md:text-right">
@@ -310,7 +311,9 @@ function Skills() {
                   <span>{String(index + 1).padStart(2, "0")} / DISCIPLINE</span>
                   <span className="skills-tile__rule" aria-hidden="true" />
                 </div>
-                <h3>{group.category}</h3>
+                <h3 aria-label={group.category}>
+                  <InteractiveLetters text={group.category} />
+                </h3>
                 <ul className="skills-chip-grid">
                   {group.items.map((item) => (
                     <li key={item} className="skill-chip">

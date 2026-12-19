@@ -1,32 +1,163 @@
 import { useEffect, useRef } from "react";
+import InteractiveLetters from "./interactive-letters";
+
+const PHOTO_RIG_TOP_GAP = 124;
+
+function clamp(value, min, max) {
+    return Math.min(max, Math.max(min, value));
+}
+
+function updatePhotoStrapPath(rig, strapPaths, x, y, scrollY, rigSize, strapLength = PHOTO_RIG_TOP_GAP) {
+    if (!rig) return;
+
+    const bounds = rigSize || rig.getBoundingClientRect();
+    const scaleX = 1000 / Math.max(bounds.width, 1);
+    const scaleY = 1000 / Math.max(bounds.height, 1);
+    const anchorX = 500;
+    const deltaX = x * scaleX;
+    const endpointX = anchorX + deltaX;
+    const endpointY = (strapLength + scrollY + y) * scaleY;
+    const sag = Math.min(44, Math.hypot(x, y) * 0.18) * scaleY;
+    const path = [
+        `M ${anchorX} 0`,
+        `C ${anchorX + deltaX * 0.18} ${12 * scaleY + endpointY * 0.18 + sag * 0.65}`,
+        `${anchorX + deltaX * 0.82} ${endpointY * 0.82 + sag}`,
+        `${endpointX} ${endpointY}`,
+    ].join(" ");
+
+    strapPaths.forEach((strapPath) => strapPath?.setAttribute("d", path));
+}
 
 function Hero() {
     const heroRef = useRef(null);
     const photoRef = useRef(null);
+    const photoRigRef = useRef(null);
+    const photoStrapPathRef = useRef(null);
+    const photoStrapEdgeRef = useRef(null);
+    const photoStrapAccentRef = useRef(null);
+    const photoStrapStitchRef = useRef(null);
+    const photoStrapHitRef = useRef(null);
     const photoFrameRef = useRef(0);
+    const photoDragFrameRef = useRef(0);
     const pendingPhotoTiltRef = useRef(null);
+    const photoSwingFrameRef = useRef(0);
+    const photoDragRef = useRef(null);
+    const photoScrollYRef = useRef(0);
+    const photoStrapLengthRef = useRef(PHOTO_RIG_TOP_GAP);
+
+    const applyPhotoPose = (drag) => {
+        const photo = drag.target;
+        if (!photo?.isConnected) return;
+
+        const rotation = clamp(
+            (drag.x / drag.width) * 66 +
+            (drag.y / drag.height) * 12 +
+            (drag.velocityX || 0) * 5 -
+            (drag.velocityY || 0) * 3,
+            -28,
+            28
+        );
+        const tiltX = clamp((drag.x / drag.width) * 16, -8, 8);
+        const tiltY = clamp((drag.y / drag.height) * -20, -9, 9);
+
+        photo.style.setProperty("--hero-photo-drag-x", `${drag.x}px`);
+        photo.style.setProperty("--hero-photo-drag-y", `${drag.y}px`);
+        photo.style.setProperty("--hero-photo-swing", `${rotation}deg`);
+        photo.style.setProperty("--photo-tilt-x", `${tiltX}deg`);
+        photo.style.setProperty("--photo-tilt-y", `${tiltY}deg`);
+        updatePhotoStrapPath(
+            photoRigRef.current,
+            [
+                photoStrapPathRef.current,
+                photoStrapEdgeRef.current,
+                photoStrapAccentRef.current,
+                photoStrapStitchRef.current,
+                photoStrapHitRef.current,
+            ],
+            drag.x,
+            drag.y,
+            photoScrollYRef.current,
+            { width: drag.width, height: drag.rigHeight },
+            photoStrapLengthRef.current
+        );
+    };
+
+    const followPhotoPointer = (now) => {
+        photoDragFrameRef.current = 0;
+        const drag = photoDragRef.current;
+        if (!drag) return;
+
+        const elapsed = Math.min(32, Math.max(1, now - drag.lastFrameTime));
+        drag.lastFrameTime = now;
+        drag.velocityX += (drag.targetX - drag.x) * 0.0007 * elapsed;
+        drag.velocityY += (drag.targetY - drag.y) * 0.0007 * elapsed;
+        drag.velocityX *= Math.exp(-0.022 * elapsed);
+        drag.velocityY *= Math.exp(-0.022 * elapsed);
+        drag.x += drag.velocityX * elapsed;
+        drag.y += drag.velocityY * elapsed;
+
+        const caughtUp =
+            Math.hypot(drag.targetX - drag.x, drag.targetY - drag.y) < 0.35 &&
+            Math.hypot(drag.velocityX, drag.velocityY) < 0.015;
+        if (caughtUp) {
+            drag.x = drag.targetX;
+            drag.y = drag.targetY;
+            drag.velocityX = 0;
+            drag.velocityY = 0;
+        }
+
+        applyPhotoPose(drag);
+        if (!caughtUp) {
+            photoDragFrameRef.current = window.requestAnimationFrame(followPhotoPointer);
+        }
+    };
 
     useEffect(() => {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
         let frameId = 0;
-
         const updateParallax = () => {
             if (frameId) return;
 
             frameId = window.requestAnimationFrame(() => {
                 frameId = 0;
                 const progress = Math.min(1, window.scrollY / (window.innerHeight * 1.15));
+                const photoScrollY = progress * -12;
+                photoScrollYRef.current = photoScrollY;
+                photoStrapLengthRef.current = photoRef.current?.offsetTop || PHOTO_RIG_TOP_GAP;
+
                 heroRef.current?.style.setProperty(
                     "--hero-parallax-y",
                     `${progress * -22}px`
                 );
                 photoRef.current?.style.setProperty(
                     "--hero-photo-scroll-y",
-                    `${progress * -12}px`
+                    `${photoScrollY}px`
+                );
+
+                const drag = photoDragRef.current;
+                updatePhotoStrapPath(
+                    photoRigRef.current,
+                    [
+                        photoStrapPathRef.current,
+                        photoStrapEdgeRef.current,
+                        photoStrapAccentRef.current,
+                        photoStrapStitchRef.current,
+                        photoStrapHitRef.current,
+                    ],
+                    drag?.x || 0,
+                    drag?.y || 0,
+                    photoScrollY,
+                    undefined,
+                    photoStrapLengthRef.current
                 );
             });
         };
+
+        const resizeObserver = "ResizeObserver" in window
+            ? new ResizeObserver(updateParallax)
+            : null;
+        if (photoRigRef.current) resizeObserver?.observe(photoRigRef.current);
 
         updateParallax();
         window.addEventListener("scroll", updateParallax, { passive: true });
@@ -35,38 +166,207 @@ function Hero() {
         return () => {
             window.removeEventListener("scroll", updateParallax);
             window.removeEventListener("resize", updateParallax);
-            window.cancelAnimationFrame(frameId);
-            if (photoFrameRef.current) {
-                window.cancelAnimationFrame(photoFrameRef.current);
-            }
+            resizeObserver?.disconnect();
+            if (frameId) window.cancelAnimationFrame(frameId);
+            if (photoFrameRef.current) window.cancelAnimationFrame(photoFrameRef.current);
+            if (photoDragFrameRef.current) window.cancelAnimationFrame(photoDragFrameRef.current);
+            if (photoSwingFrameRef.current) window.cancelAnimationFrame(photoSwingFrameRef.current);
         };
     }, []);
 
-    const handlePhotoPointerMove = (event) => {
+    const handlePhotoPointerDown = (event) => {
+        const target = event.target instanceof Element ? event.target : null;
         if (
-            window.matchMedia("(pointer: coarse)").matches ||
-            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+            photoDragRef.current ||
+            !target?.closest(".hero-photo-stage, .hero-photo-strap__hit")
         ) {
             return;
         }
 
-        const bounds = event.currentTarget.getBoundingClientRect();
-        const pointerX = (event.clientX - bounds.left) / bounds.width - 0.5;
-        const pointerY = (event.clientY - bounds.top) / bounds.height - 0.5;
-        pendingPhotoTiltRef.current = { target: event.currentTarget, pointerX, pointerY };
+        const photo = photoRef.current;
+        const rig = photoRigRef.current;
+        if (!photo || !rig) return;
+
+        if (photoFrameRef.current) {
+            window.cancelAnimationFrame(photoFrameRef.current);
+            photoFrameRef.current = 0;
+        }
+        if (photoSwingFrameRef.current) {
+            window.cancelAnimationFrame(photoSwingFrameRef.current);
+            photoSwingFrameRef.current = 0;
+        }
+        if (photoDragFrameRef.current) {
+            window.cancelAnimationFrame(photoDragFrameRef.current);
+            photoDragFrameRef.current = 0;
+        }
+        photo.dataset.swinging = "false";
+        pendingPhotoTiltRef.current = null;
+
+        const rigBounds = rig.getBoundingClientRect();
+        const photoBounds = photo.getBoundingClientRect();
+        const initialX = Number.parseFloat(photo.style.getPropertyValue("--hero-photo-drag-x")) || 0;
+        const initialY = Number.parseFloat(photo.style.getPropertyValue("--hero-photo-drag-y")) || 0;
+        const now = performance.now();
+        const drag = {
+            target: photo,
+            pointerId: event.pointerId,
+            startX: event.clientX,
+            startY: event.clientY,
+            lastTime: now,
+            lastFrameTime: now,
+            initialX,
+            initialY,
+            x: initialX,
+            y: initialY,
+            targetX: initialX,
+            targetY: initialY,
+            width: Math.max(rigBounds.width, 1),
+            rigHeight: Math.max(rigBounds.height, 1),
+            height: Math.max(photoBounds.height, 1),
+            maxX: Math.min(
+                Math.max(rigBounds.width * 0.95, 170),
+                window.innerWidth * 0.44
+            ),
+            maxY: Math.min(
+                Math.max(rigBounds.height * 0.66, 180),
+                window.innerHeight * 0.4
+            ),
+            velocityX: 0,
+            velocityY: 0,
+            pointerVelocityX: 0,
+            pointerVelocityY: 0,
+        };
+
+        photoDragRef.current = drag;
+        photo.dataset.dragging = "true";
+        photo.dataset.swinging = "false";
+        rig.dataset.dragging = "true";
+        event.currentTarget.setPointerCapture(event.pointerId);
+        event.preventDefault();
+        applyPhotoPose(drag);
+    };
+
+    const handlePhotoPointerMove = (event) => {
+        const drag = photoDragRef.current;
+        if (drag?.pointerId === event.pointerId) {
+            const now = performance.now();
+            const elapsed = Math.max(8, now - drag.lastTime);
+            const nextX = clamp(
+                drag.initialX + event.clientX - drag.startX,
+                -drag.maxX,
+                drag.maxX
+            );
+            const nextY = clamp(
+                drag.initialY + event.clientY - drag.startY,
+                -drag.maxY,
+                drag.maxY
+            );
+
+            drag.pointerVelocityX = clamp((nextX - drag.targetX) / elapsed, -2.4, 2.4);
+            drag.pointerVelocityY = clamp((nextY - drag.targetY) / elapsed, -2.4, 2.4);
+            drag.targetX = nextX;
+            drag.targetY = nextY;
+            drag.lastTime = now;
+
+            if (!photoDragFrameRef.current) {
+                drag.lastFrameTime = now;
+                photoDragFrameRef.current = window.requestAnimationFrame(followPhotoPointer);
+            }
+            return;
+        }
+
+        const target = event.target instanceof Element ? event.target : null;
+        const photo = photoRef.current;
+        if (
+            !photo ||
+            !target?.closest(".hero-photo-stage") ||
+            window.matchMedia("(pointer: coarse)").matches ||
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+            photoSwingFrameRef.current
+        ) {
+            return;
+        }
+
+        const bounds = photo.getBoundingClientRect();
+        pendingPhotoTiltRef.current = {
+            target: photo,
+            pointerX: (event.clientX - bounds.left) / Math.max(bounds.width, 1) - 0.5,
+            pointerY: (event.clientY - bounds.top) / Math.max(bounds.height, 1) - 0.5,
+        };
         if (photoFrameRef.current) return;
 
         photoFrameRef.current = window.requestAnimationFrame(() => {
             photoFrameRef.current = 0;
             const tilt = pendingPhotoTiltRef.current;
-            if (!tilt?.target.isConnected) return;
+            if (!tilt?.target.isConnected || photoDragRef.current) return;
 
             tilt.target.style.setProperty("--photo-tilt-x", `${tilt.pointerX * 6}deg`);
             tilt.target.style.setProperty("--photo-tilt-y", `${tilt.pointerY * -6}deg`);
         });
     };
 
+    const handlePhotoPointerUp = (event) => {
+        const drag = photoDragRef.current;
+        if (!drag || drag.pointerId !== event.pointerId) return;
+
+        if (photoFrameRef.current) {
+            window.cancelAnimationFrame(photoFrameRef.current);
+            photoFrameRef.current = 0;
+        }
+        if (photoDragFrameRef.current) {
+            window.cancelAnimationFrame(photoDragFrameRef.current);
+            photoDragFrameRef.current = 0;
+        }
+        photoDragRef.current = null;
+        drag.target.dataset.dragging = "false";
+        drag.target.dataset.swinging = "true";
+        photoRigRef.current.dataset.dragging = "false";
+        applyPhotoPose(drag);
+
+        const releasedAt = performance.now();
+        const releaseMomentum = Math.exp(-Math.max(0, releasedAt - drag.lastTime) / 120);
+        let x = drag.x;
+        let y = drag.y;
+        let velocityX = clamp(drag.velocityX + drag.pointerVelocityX * 0.18 * releaseMomentum, -1.8, 1.8);
+        let velocityY = clamp(drag.velocityY + drag.pointerVelocityY * 0.18 * releaseMomentum, -1.8, 1.8);
+        let previousTime = releasedAt;
+
+        const settleSwing = (now) => {
+            const elapsed = Math.min(32, Math.max(1, now - previousTime));
+            previousTime = now;
+            velocityX += -x * 0.000085 * elapsed;
+            velocityY += -y * 0.000085 * elapsed;
+            velocityX *= Math.exp(-0.0042 * elapsed);
+            velocityY *= Math.exp(-0.0042 * elapsed);
+            x += velocityX * elapsed;
+            y += velocityY * elapsed;
+
+            const settled = Math.hypot(x, y) < 0.2 && Math.hypot(velocityX, velocityY) < 0.01;
+            if (settled) {
+                x = 0;
+                y = 0;
+            }
+            applyPhotoPose({ ...drag, x, y, velocityX, velocityY });
+
+            if (settled) {
+                drag.target.dataset.swinging = "false";
+                photoSwingFrameRef.current = 0;
+                return;
+            }
+            photoSwingFrameRef.current = window.requestAnimationFrame(settleSwing);
+        };
+
+        photoSwingFrameRef.current = window.requestAnimationFrame(settleSwing);
+    };
+
     const resetPhotoTilt = (event) => {
+        if (
+            photoDragRef.current?.pointerId === event.pointerId ||
+            photoSwingFrameRef.current
+        ) {
+            return;
+        }
         if (photoFrameRef.current) {
             window.cancelAnimationFrame(photoFrameRef.current);
             photoFrameRef.current = 0;
@@ -83,12 +383,16 @@ function Hero() {
                     INFORMATICS ENGINEERING GRADUATE
                 </p>
 
-                <h1 className="hero-title-parallax mt-20 font-display text-[clamp(4rem,10vw,8rem)] font-medium leading-[0.9] tracking-[-0.07em]">
-                    <span className="hero-title-line">
-                        <span className="hero-title-line__inner">Building things</span>
+                <h1 aria-label="Building things that matter" className="hero-title-parallax mt-20 font-display text-[clamp(4rem,10vw,8rem)] font-medium leading-[0.9] tracking-[-0.07em]">
+                    <span className="hero-title-line" aria-hidden="true">
+                        <span className="hero-title-line__inner">
+                            <InteractiveLetters text="Building things" />
+                        </span>
                     </span>
-                    <span className="hero-title-line text-neutral-400">
-                        <span className="hero-title-line__inner">that matter</span>
+                    <span className="hero-title-line text-neutral-400" aria-hidden="true">
+                        <span className="hero-title-line__inner">
+                            <InteractiveLetters text="that matter" />
+                        </span>
                     </span>
                 </h1>
             </div>
@@ -139,28 +443,82 @@ function Hero() {
                     </div>
                 </div>
 
-                <div className="hero-enter hero-enter--photo relative mx-auto w-56 shrink-0 md:mx-0 md:w-[19rem]">
+                <div className="hero-enter hero-enter--photo relative mx-auto w-[min(19rem,calc(100vw-3rem))] shrink-0 md:mx-0 md:w-[19rem]">
                     <div className="hero-photo-float">
                         <div
-                            ref={photoRef}
-                            className="hero-photo-stage"
+                            ref={photoRigRef}
+                            className="hero-photo-rig"
+                            onPointerDown={handlePhotoPointerDown}
                             onPointerMove={handlePhotoPointerMove}
-                            onPointerLeave={resetPhotoTilt}
+                            onPointerUp={handlePhotoPointerUp}
+                            onPointerCancel={handlePhotoPointerUp}
+                            onLostPointerCapture={handlePhotoPointerUp}
                         >
-                            <span className="hero-photo-halo" aria-hidden="true" />
-                            <img
-                                src="/images/ilham-hilmi.png"
-                                alt="Ilham Hilmi Hilmawan in a yellow blazer"
-                                className="hero-photo-image relative z-10 block h-auto w-full object-contain"
-                                style={{
-                                    maskImage:
-                                        "linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%), linear-gradient(to bottom, black 78%, transparent 100%)",
-                                    maskComposite: "intersect",
-                                    WebkitMaskImage:
-                                        "linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%), linear-gradient(to bottom, black 78%, transparent 100%)",
-                                    WebkitMaskComposite: "source-in",
-                                }}
-                            />
+                            <svg
+                                className="hero-photo-strap"
+                                viewBox="0 0 1000 1000"
+                                preserveAspectRatio="none"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    ref={photoStrapPathRef}
+                                    className="hero-photo-strap__line"
+                                    d="M 500 0 C 500 42 500 84 500 124"
+                                />
+                                <path
+                                    ref={photoStrapEdgeRef}
+                                    className="hero-photo-strap__edge"
+                                    d="M 500 0 C 500 42 500 84 500 124"
+                                />
+                                <path
+                                    ref={photoStrapAccentRef}
+                                    className="hero-photo-strap__accent"
+                                    d="M 500 0 C 500 42 500 84 500 124"
+                                />
+                                <path
+                                    ref={photoStrapStitchRef}
+                                    className="hero-photo-strap__stitch"
+                                    d="M 500 0 C 500 42 500 84 500 124"
+                                />
+                                <path
+                                    ref={photoStrapHitRef}
+                                    className="hero-photo-strap__hit"
+                                    d="M 500 0 C 500 42 500 84 500 124"
+                                />
+                            </svg>
+                            <div
+                                ref={photoRef}
+                                className="hero-photo-stage"
+                                onPointerLeave={resetPhotoTilt}
+                            >
+                                <span className="hero-photo-halo" aria-hidden="true" />
+                                <div className="hero-photo-portrait">
+                                    <span className="hero-photo-portrait__label">PROFILE <span>01</span></span>
+                                    <span className="hero-photo-portrait__status" aria-hidden="true" />
+                                    <img
+                                        src="/images/ilham-hilmi.png"
+                                        alt="Ilham Hilmi Hilmawan in a yellow blazer"
+                                        draggable="false"
+                                        className="hero-photo-image"
+                                    />
+                                </div>
+                                <div className="hero-photo-card__identity">
+                                    <p className="hero-photo-card__eyebrow">PERSONAL PORTFOLIO <span>· 2026</span></p>
+                                    <h2 aria-label="Ilham Hilmi Hilmawan">
+                                        <InteractiveLetters text="Ilham Hilmi" />
+                                        <br />
+                                        <InteractiveLetters text="Hilmawan" />
+                                    </h2>
+                                </div>
+                                <div className="hero-photo-card__footer">
+                                    <div>
+                                        <span className="hero-photo-card__footer-label">BASED IN</span>
+                                        <span className="hero-photo-card__location">SURABAYA, ID</span>
+                                    </div>
+                                    <span className="hero-photo-card__barcode" aria-hidden="true" />
+                                    <span className="hero-photo-card__serial">HH—26</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

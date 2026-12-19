@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import useScrollTimeline from "../hooks/useScrollTimeline";
+import InteractiveLetters from "./interactive-letters";
 
 const experiences = [
     {
@@ -57,8 +58,8 @@ function Experience() {
                             Career
                         </p>
 
-                        <h2 className="text-reveal text-4xl font-medium tracking-tight text-neutral-950 md:text-6xl">
-                            Experience
+                        <h2 aria-label="Experience" className="text-reveal text-4xl font-medium tracking-tight text-neutral-950 md:text-6xl">
+                            <InteractiveLetters text="Experience" />
                         </h2>
                     </div>
 
@@ -70,6 +71,10 @@ function Experience() {
 
                 {/* EXPERIENCE LIST */}
                 <div ref={experienceRef} className="experience-timeline border-t border-neutral-200">
+                    <span
+                        className="timeline-progress-dot experience-timeline__progress-dot"
+                        aria-hidden="true"
+                    />
                     {experiences.map((experience, index) => (
                         <article
                             key={`${experience.company}-${experience.period}`}
@@ -83,8 +88,8 @@ function Experience() {
 
                             {/* MAIN CONTENT */}
                             <div className="experience-row__content">
-                                <h3 className="text-2xl font-medium tracking-[-0.03em] text-neutral-950 md:text-3xl">
-                                    {experience.role}
+                                <h3 aria-label={experience.role} className="text-2xl font-medium tracking-[-0.03em] text-neutral-950 md:text-3xl">
+                                    <InteractiveLetters text={experience.role} />
                                 </h3>
 
                                 <h4 className="mt-2 text-sm text-neutral-500">

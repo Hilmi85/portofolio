@@ -46,11 +46,16 @@ function useScrollTimeline(timelineRef, rowSelector) {
           Math.max(0, (triggerLine - bounds.top) / Math.max(bounds.height, 1))
         );
         timeline.style.setProperty("--timeline-progress", progress.toFixed(3));
+        timeline.style.setProperty(
+          "--timeline-dot-position",
+          `${(progress * 99).toFixed(2)}%`
+        );
       });
     };
 
     if (prefersReducedMotion) {
       timeline.style.setProperty("--timeline-progress", "1");
+      timeline.style.setProperty("--timeline-dot-position", "99%");
     } else {
       updateProgress();
       window.addEventListener("scroll", updateProgress, { passive: true });
