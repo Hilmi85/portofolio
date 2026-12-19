@@ -89,8 +89,9 @@ function Hero() {
 
         const elapsed = Math.min(32, Math.max(1, now - drag.lastFrameTime));
         drag.lastFrameTime = now;
-        drag.velocityX += (drag.targetX - drag.x) * 0.0007 * elapsed;
-        drag.velocityY += (drag.targetY - drag.y) * 0.0007 * elapsed;
+        const followStrength = drag.pointerType === "touch" ? 0.00082 : 0.0007;
+        drag.velocityX += (drag.targetX - drag.x) * followStrength * elapsed;
+        drag.velocityY += (drag.targetY - drag.y) * followStrength * elapsed;
         drag.velocityX *= Math.exp(-0.022 * elapsed);
         drag.velocityY *= Math.exp(-0.022 * elapsed);
         drag.x += drag.velocityX * elapsed;
@@ -213,6 +214,7 @@ function Hero() {
         const drag = {
             target: photo,
             pointerId: event.pointerId,
+            pointerType: event.pointerType,
             startX: event.clientX,
             startY: event.clientY,
             lastTime: now,
@@ -266,8 +268,16 @@ function Hero() {
                 drag.maxY
             );
 
-            drag.pointerVelocityX = clamp((nextX - drag.targetX) / elapsed, -2.4, 2.4);
-            drag.pointerVelocityY = clamp((nextY - drag.targetY) / elapsed, -2.4, 2.4);
+            const sampleVelocityX = clamp((nextX - drag.targetX) / elapsed, -2.4, 2.4);
+            const sampleVelocityY = clamp((nextY - drag.targetY) / elapsed, -2.4, 2.4);
+            if (drag.pointerType === "touch") {
+                const smoothing = 1 - Math.exp(-elapsed / 36);
+                drag.pointerVelocityX += (sampleVelocityX - drag.pointerVelocityX) * smoothing;
+                drag.pointerVelocityY += (sampleVelocityY - drag.pointerVelocityY) * smoothing;
+            } else {
+                drag.pointerVelocityX = sampleVelocityX;
+                drag.pointerVelocityY = sampleVelocityY;
+            }
             drag.targetX = nextX;
             drag.targetY = nextY;
             drag.lastTime = now;
@@ -327,37 +337,13 @@ function Hero() {
         photoRigRef.current.dataset.dragging = "false";
         applyPhotoPose(drag);
 
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            drag.target.style.setProperty("--hero-photo-drag-x", "0px");
-            drag.target.style.setProperty("--hero-photo-drag-y", "0px");
-            drag.target.style.setProperty("--hero-photo-swing", "0deg");
-            drag.target.style.setProperty("--photo-tilt-x", "0deg");
-            drag.target.style.setProperty("--photo-tilt-y", "0deg");
-            drag.target.dataset.swinging = "false";
-            updatePhotoStrapPath(
-                photoRigRef.current,
-                [
-                    photoStrapPathRef.current,
-                    photoStrapEdgeRef.current,
-                    photoStrapAccentRef.current,
-                    photoStrapStitchRef.current,
-                    photoStrapHitRef.current,
-                ],
-                0,
-                0,
-                photoScrollYRef.current,
-                { width: drag.width, height: drag.rigHeight },
-                photoStrapLengthRef.current
-            );
-            return;
-        }
-
         const releasedAt = performance.now();
         const releaseMomentum = Math.exp(-Math.max(0, releasedAt - drag.lastTime) / 120);
+        const releaseResponse = drag.pointerType === "touch" ? 0.22 : 0.18;
         let x = drag.x;
         let y = drag.y;
-        let velocityX = clamp(drag.velocityX + drag.pointerVelocityX * 0.18 * releaseMomentum, -1.8, 1.8);
-        let velocityY = clamp(drag.velocityY + drag.pointerVelocityY * 0.18 * releaseMomentum, -1.8, 1.8);
+        let velocityX = clamp(drag.velocityX + drag.pointerVelocityX * releaseResponse * releaseMomentum, -1.8, 1.8);
+        let velocityY = clamp(drag.velocityY + drag.pointerVelocityY * releaseResponse * releaseMomentum, -1.8, 1.8);
         let previousTime = releasedAt;
 
         const settleSwing = (now) => {

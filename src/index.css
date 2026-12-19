@@ -531,6 +531,13 @@ html[data-theme="dark"] [class~="focus-visible:outline-neutral-900"]:focus-visib
   -webkit-user-select: none;
 }
 
+@media (max-width: 767px) {
+  .hero-photo-rig {
+    padding-top: 72px;
+    margin-top: -72px;
+  }
+}
+
 .hero-photo-strap {
   position: absolute;
   z-index: 1;
