@@ -113,16 +113,17 @@ function Hero() {
     };
 
     useEffect(() => {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         let frameId = 0;
         const updateParallax = () => {
             if (frameId) return;
 
             frameId = window.requestAnimationFrame(() => {
                 frameId = 0;
-                const progress = Math.min(1, window.scrollY / (window.innerHeight * 1.15));
-                const photoScrollY = progress * -12;
+                const progress = reduceMotion
+                    ? 0
+                    : Math.min(1, window.scrollY / (window.innerHeight * 1.15));
+                const photoScrollY = reduceMotion ? 0 : progress * -12;
                 photoScrollYRef.current = photoScrollY;
                 photoStrapLengthRef.current = photoRef.current?.offsetTop || PHOTO_RIG_TOP_GAP;
 
@@ -160,7 +161,9 @@ function Hero() {
         if (photoRigRef.current) resizeObserver?.observe(photoRigRef.current);
 
         updateParallax();
-        window.addEventListener("scroll", updateParallax, { passive: true });
+        if (!reduceMotion) {
+            window.addEventListener("scroll", updateParallax, { passive: true });
+        }
         window.addEventListener("resize", updateParallax);
 
         return () => {
@@ -177,7 +180,6 @@ function Hero() {
     const handlePhotoPointerDown = (event) => {
         const target = event.target instanceof Element ? event.target : null;
         if (
-            window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
             photoDragRef.current ||
             !target?.closest(".hero-photo-stage, .hero-photo-strap__hit")
         ) {
@@ -250,6 +252,7 @@ function Hero() {
     const handlePhotoPointerMove = (event) => {
         const drag = photoDragRef.current;
         if (drag?.pointerId === event.pointerId) {
+            if (event.cancelable) event.preventDefault();
             const now = performance.now();
             const elapsed = Math.max(8, now - drag.lastTime);
             const nextX = clamp(
@@ -323,6 +326,31 @@ function Hero() {
         drag.target.dataset.swinging = "true";
         photoRigRef.current.dataset.dragging = "false";
         applyPhotoPose(drag);
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            drag.target.style.setProperty("--hero-photo-drag-x", "0px");
+            drag.target.style.setProperty("--hero-photo-drag-y", "0px");
+            drag.target.style.setProperty("--hero-photo-swing", "0deg");
+            drag.target.style.setProperty("--photo-tilt-x", "0deg");
+            drag.target.style.setProperty("--photo-tilt-y", "0deg");
+            drag.target.dataset.swinging = "false";
+            updatePhotoStrapPath(
+                photoRigRef.current,
+                [
+                    photoStrapPathRef.current,
+                    photoStrapEdgeRef.current,
+                    photoStrapAccentRef.current,
+                    photoStrapStitchRef.current,
+                    photoStrapHitRef.current,
+                ],
+                0,
+                0,
+                photoScrollYRef.current,
+                { width: drag.width, height: drag.rigHeight },
+                photoStrapLengthRef.current
+            );
+            return;
+        }
 
         const releasedAt = performance.now();
         const releaseMomentum = Math.exp(-Math.max(0, releasedAt - drag.lastTime) / 120);
