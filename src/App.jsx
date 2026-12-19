@@ -185,6 +185,151 @@ function ScrollProgress() {
     );
 }
 
+function IntroLoader() {
+    const [progress, setProgress] = useState(0);
+    const [isExiting, setIsExiting] = useState(false);
+    const [isRemoved, setIsRemoved] = useState(false);
+
+    useEffect(() => {
+        const prefersReducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+        const previousOverflow = document.body.style.overflow;
+        const startedAt = performance.now();
+        let readyAt = 0;
+        let completionStartedAt = 0;
+        let completionStartProgress = 0;
+        let intervalId = 0;
+        let fallbackTimeoutId = 0;
+        let exitTimeoutId = 0;
+        let removeTimeoutId = 0;
+        let overflowRestored = false;
+
+        document.body.style.overflow = "hidden";
+
+        const restoreBodyOverflow = () => {
+            if (overflowRestored) return;
+            document.body.style.overflow = previousOverflow;
+            overflowRestored = true;
+        };
+
+        const markReady = () => {
+            Promise.resolve(document.fonts?.ready)
+                .catch(() => {})
+                .then(() => {
+                    if (!readyAt) readyAt = performance.now();
+                });
+        };
+
+        const handleLoad = () => markReady();
+        if (document.readyState === "complete") {
+            markReady();
+        } else {
+            window.addEventListener("load", handleLoad, { once: true });
+        }
+
+        fallbackTimeoutId = window.setTimeout(() => {
+            if (!readyAt) readyAt = performance.now();
+        }, 8000);
+
+        const updateProgress = () => {
+            const now = performance.now();
+            const loadingProgress = Math.min(
+                90,
+                Math.round(90 * Math.min(1, (now - startedAt) / 2200))
+            );
+            let nextProgress = prefersReducedMotion ? 0 : loadingProgress;
+
+            const finishAfter = readyAt
+                ? Math.max(readyAt + 350, startedAt + 2200)
+                : 0;
+            if (readyAt && now >= (prefersReducedMotion ? readyAt : finishAfter)) {
+                if (!completionStartedAt) {
+                    completionStartedAt = now;
+                    completionStartProgress = loadingProgress;
+                }
+
+                const ratio = prefersReducedMotion
+                    ? 1
+                    : Math.min(1, (now - completionStartedAt) / 800);
+                const easedRatio = 1 - Math.pow(1 - ratio, 3);
+                nextProgress = Math.round(
+                    completionStartProgress + (100 - completionStartProgress) * easedRatio
+                );
+            }
+
+            setProgress(nextProgress);
+            if (nextProgress < 100) return;
+
+            window.clearInterval(intervalId);
+            if (prefersReducedMotion) {
+                removeTimeoutId = window.setTimeout(() => {
+                    setIsExiting(true);
+                    setIsRemoved(true);
+                    restoreBodyOverflow();
+                }, 140);
+                return;
+            }
+
+            exitTimeoutId = window.setTimeout(() => {
+                setIsExiting(true);
+                removeTimeoutId = window.setTimeout(() => {
+                    setIsRemoved(true);
+                    restoreBodyOverflow();
+                }, 520);
+            }, 250);
+        };
+
+        intervalId = window.setInterval(updateProgress, 32);
+        updateProgress();
+
+        return () => {
+            window.removeEventListener("load", handleLoad);
+            window.clearInterval(intervalId);
+            window.clearTimeout(fallbackTimeoutId);
+            window.clearTimeout(exitTimeoutId);
+            window.clearTimeout(removeTimeoutId);
+            restoreBodyOverflow();
+        };
+    }, []);
+
+    if (isRemoved) return null;
+
+    return (
+        <div
+            aria-hidden="true"
+            className="intro-loader"
+            data-exiting={isExiting}
+        >
+            <div className="intro-loader__card">
+                <div className="intro-loader__header">
+                    <span>LOADING</span>
+                    <span className="intro-loader__percentage">{progress}%</span>
+                </div>
+
+                <div className="intro-loader__segments">
+                    {Array.from({ length: 22 }, (_, index) => {
+                        const segmentProgress = Math.min(
+                            100,
+                            Math.max(0, progress * 0.22 - index) * 100
+                        );
+
+                        return (
+                            <span className="intro-loader__segment" key={index}>
+                                <span style={{ width: `${segmentProgress}%` }} />
+                            </span>
+                        );
+                    })}
+                </div>
+
+                <div className="intro-loader__footer">
+                    PRESS START<span className="intro-loader__cursor">_</span>
+                </div>
+            </div>
+        </div>
+    );
+}
+
 function App() {
     const themeTransitionTimeoutRef = useRef(0);
     const [theme, setTheme] = useState(
@@ -255,6 +400,7 @@ function App() {
 
     return (
         <>
+            <IntroLoader />
             <CursorSpotlight />
             <ScrollProgress />
             <div className="mx-auto w-[calc(100%-32px)] max-w-[1200px] md:w-[calc(100%-48px)]">
