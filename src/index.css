@@ -533,8 +533,8 @@ html[data-theme="dark"] [class~="focus-visible:outline-neutral-900"]:focus-visib
 
 @media (max-width: 767px) {
   .hero-photo-rig {
-    padding-top: 72px;
-    margin-top: -72px;
+    padding-top: 60px;
+    margin-top: -60px;
   }
 }
 
