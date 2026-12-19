@@ -194,6 +194,13 @@ function IntroLoader() {
         const prefersReducedMotion = window.matchMedia(
             "(prefers-reduced-motion: reduce)"
         ).matches;
+        const isMobile = window.matchMedia(
+            "(max-width: 767px), (pointer: coarse)"
+        ).matches;
+        const reducedMotionFastPath = prefersReducedMotion && !isMobile;
+        const loadingDuration = isMobile ? 3200 : 2200;
+        const completionDuration = isMobile ? 1000 : 800;
+        const readyHoldDuration = isMobile ? 450 : 350;
         const previousOverflow = document.body.style.overflow;
         const startedAt = performance.now();
         let readyAt = 0;
@@ -236,22 +243,22 @@ function IntroLoader() {
             const now = performance.now();
             const loadingProgress = Math.min(
                 90,
-                Math.round(90 * Math.min(1, (now - startedAt) / 2200))
+                Math.round(90 * Math.min(1, (now - startedAt) / loadingDuration))
             );
-            let nextProgress = prefersReducedMotion ? 0 : loadingProgress;
+            let nextProgress = reducedMotionFastPath ? 0 : loadingProgress;
 
             const finishAfter = readyAt
-                ? Math.max(readyAt + 350, startedAt + 2200)
+                ? Math.max(readyAt + readyHoldDuration, startedAt + loadingDuration)
                 : 0;
-            if (readyAt && now >= (prefersReducedMotion ? readyAt : finishAfter)) {
+            if (readyAt && now >= (reducedMotionFastPath ? readyAt : finishAfter)) {
                 if (!completionStartedAt) {
                     completionStartedAt = now;
                     completionStartProgress = loadingProgress;
                 }
 
-                const ratio = prefersReducedMotion
+                const ratio = reducedMotionFastPath
                     ? 1
-                    : Math.min(1, (now - completionStartedAt) / 800);
+                    : Math.min(1, (now - completionStartedAt) / completionDuration);
                 const easedRatio = 1 - Math.pow(1 - ratio, 3);
                 nextProgress = Math.round(
                     completionStartProgress + (100 - completionStartProgress) * easedRatio
@@ -262,7 +269,7 @@ function IntroLoader() {
             if (nextProgress < 100) return;
 
             window.clearInterval(intervalId);
-            if (prefersReducedMotion) {
+            if (reducedMotionFastPath) {
                 removeTimeoutId = window.setTimeout(() => {
                     setIsExiting(true);
                     setIsRemoved(true);
